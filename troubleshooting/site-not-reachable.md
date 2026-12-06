@@ -28,10 +28,21 @@ Use this when your app also runs at a public address, such as a staging site or 
 
 1. Sign in to the [Muggle Test dashboard](https://www.muggle-ai.com/muggleTestV0/dashboard).
 2. In the sidebar, click **Projects**, then click your project's name. If a tour pops up, click **Skip**.
+
+   ![The Projects page lists your projects](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/projects-list.jpg)
+
 3. In the project header, click **Project Details**.
+
+   ![The project header with the Project Details button next to the project name](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/project-details-button.jpg)
+
 4. Under **Project Information**, replace the **Project URL** with the public address, for example `https://staging.example.com`.
+
+   ![The Project Details dialog with the Project URL field under Project Information](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/project-url-field.jpg)
+
 5. Click **Save**.
 6. To check, click **Project Details** again: the **Project URL** shows the new address.
+
+   ![Project Details reopened, showing the new Project URL](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/project-url-saved.jpg)
 
 Use cases and tests whose address sits under the old one move to the new address and keep their paths: a test of `http://localhost:3000/checkout` becomes a test of `https://staging.example.com/checkout`. A test you pointed at another address on purpose keeps it. The next time a moved test runs, it opens the public address.
 
