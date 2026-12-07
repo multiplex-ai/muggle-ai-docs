@@ -812,6 +812,14 @@
                             "relativePath": "troubleshooting/common-issues.zh-TW.md"
                         }
                     }
+                },
+                {
+                    "articleId": "site-not-reachable",
+                    "title": "When Muggle Test Can't Reach Your Site",
+                    "summary": "Test a local or private app with Muggle Works, or point your project at a public address, step by step.",
+                    "relativePath": "troubleshooting/site-not-reachable.md",
+                    "order": 2,
+                    "tags": ["troubleshooting", "localhost", "project-url", "unreachable"]
                 }
             ]
         }
