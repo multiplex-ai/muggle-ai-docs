@@ -1,6 +1,6 @@
 # Muggle Test in Cursor
 
-Install the Muggle Works package to let Cursor run real-browser E2E tests on your site and fix what breaks. Requires Node.js 22 or later.
+Install the Muggle Works package to let Cursor use your site in a real browser and fix what breaks. Requires Node.js 22 or later.
 
 ## Install
 

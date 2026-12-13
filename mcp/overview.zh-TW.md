@@ -1,6 +1,6 @@
 # MCP 總覽
 
-交付高品質的產品，而不只是程式碼。Muggle Test MCP 套件提供 AI 驅動的端對端（E2E）驗收測試，透過採用[模型上下文協定（Model Context Protocol，MCP）](https://modelcontextprotocol.io/)的 AI 助理，像真實使用者一樣驗證你的 Web 應用程式。
+Muggle AI 協助你更快交付，且不會有壞掉的流程。我們的 AI 代理程式框架 Muggle Works 透過[模型上下文協定（Model Context Protocol，MCP）](https://modelcontextprotocol.io/)將你的 AI 助理連接到 Muggle AI，讓你的代理程式像真實使用者一樣使用你的 Web 應用程式，你只需審閱已完成的工作。
 
 ## 本頁內容
 
@@ -17,14 +17,14 @@
 
 ## 什麼是 MCP 套件？
 
-`@muggleai/works` 套件是一個**整合式 MCP 伺服器**，讓 AI 程式設計代理程式在真實瀏覽器中對你的 Web 應用程式執行 E2E 驗收測試——用日常語言產生測試腳本、在 localhost 上重播、擷取螢幕截圖，並驗證註冊、結帳、儀表板等使用者流程。
+`@muggleai/works` 套件是一個**整合式 MCP 伺服器**，讓 AI 程式設計代理程式在真實瀏覽器中使用你的 Web 應用程式——用日常語言產生測試腳本、在 localhost 上重播、擷取螢幕截圖，並驗證註冊、結帳、儀表板等使用者流程。
 
 | 功能 | 說明 |
 | :------ | :---------- |
 | **本機測試** | 使用真實的 Electron 瀏覽器測試 localhost 與區域網路中的應用程式 |
 | **雲端 E2E** | 測試預覽、預備與正式環境 |
 | **AI 驅動的自動化** | 用日常語言描述要測試的內容——其餘交給 AI |
-| **單一安裝** | 一個套件滿足所有測試需求，可在 Claude Code、Cursor、Antigravity 及其他相容 MCP 的用戶端中使用 |
+| **單一安裝** | 一個套件同時支援本機與雲端執行，可在 Claude Code、Cursor、Antigravity 及其他相容 MCP 的用戶端中使用 |
 
 ## 快速安裝
 
@@ -88,7 +88,7 @@ flowchart LR
     end
     
     subgraph cloud["Muggle AI 雲端"]
-        C[測試平台]
+        C[執行服務]
         D[瀏覽器叢集]
     end
     
@@ -102,7 +102,7 @@ flowchart LR
     D -->|"HTTP"| E
 ```
 
-雲端 E2E 測試使用 Muggle AI 的基礎架構：
+雲端 E2E 模式使用 Muggle AI 的基礎架構：
 - 測試在雲端瀏覽器叢集上執行
 - 結果儲存在雲端儀表板中
 - 支援 CI/CD 整合
@@ -111,7 +111,7 @@ flowchart LR
 
 不加旗標執行 `muggle serve` 時，**兩種模式會同時啟用**：
 - 使用 `muggle-local-*` 工具進行本機測試
-- 使用 `muggle-remote-*` 工具進行雲端 E2E 測試
+- 使用 `muggle-remote-*` 工具進行雲端 E2E 執行
 - 將本機專案無縫發布到雲端
 
 ## 主要優勢
@@ -147,7 +147,7 @@ flowchart LR
 | :------- | ----: | :---------- |
 | **本機測試** | ~20 | 本機執行、結果、發布 |
 | **雲端 E2E** | ~80 | 專案、使用者旅程、工作流程、報告 |
-| **總計** | 100+ | 涵蓋所有瀏覽器 E2E 測試需求 |
+| **總計** | 100+ | 全部本機與雲端工具 |
 
 ### 本機工具（前綴：`muggle-local-`）
 

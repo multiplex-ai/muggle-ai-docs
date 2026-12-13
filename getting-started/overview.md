@@ -1,6 +1,8 @@
 # Muggle Test Overview
 
-Muggle Test is an acceptance test agent that keeps your AI agent team building to your taste. It runs real-browser E2E acceptance tests against your web app, discovers user flows, generates replayable test scripts from plain English, and validates that features like signup, checkout, and dashboards work correctly — with screenshots as evidence.
+Muggle AI (muggle-ai.com) helps you **ship faster without broken flows**. We make an acceptance loop that uses your product on your behalf and holds your AI accountable for anything wrong, so you only review finished work. Your taste profile gets applied to every project, agent and platform. Our own team went from **3 to 37 merged pull requests a day** with Muggle Works, our AI agent harness.
+
+In Muggle Test, the loop uses your web app in a real browser, discovers user flows, turns plain-English descriptions into replayable test scripts, and checks that features like signup, checkout, and dashboards work correctly — with screenshots as evidence.
 
 ## On This Page
 
@@ -15,8 +17,8 @@ Muggle Test is an acceptance test agent that keeps your AI agent team building t
 | Scenario                                     | Muggle Test Helps By                                |
 | :------------------------------------------- | :-------------------------------------------------- |
 | You ship changes weekly or faster            | Catching regressions before they reach users        |
-| You don't want to maintain E2E acceptance tests by hand | Auto-generating and updating test scripts           |
-| You care about realistic coverage            | Testing actual user journeys, not brittle selectors |
+| You don't want to maintain browser scripts by hand | Auto-generating and updating test scripts           |
+| You care about realistic coverage            | Using your product along real user journeys, not brittle selectors |
 
 ## What You Get
 

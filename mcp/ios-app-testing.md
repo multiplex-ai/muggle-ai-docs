@@ -1,6 +1,6 @@
 # iOS App Testing
 
-Muggle Test runs acceptance tests against iOS apps on cloud simulators. You upload a simulator build of your app, describe a goal in plain language, and an agent installs the build on a simulator and works through the app toward that goal, recording each step with a screenshot.
+Muggle Test uses iOS apps on cloud simulators the way a user would. You upload a simulator build of your app, describe a goal in plain language, and an agent installs the build on a simulator and works through the app toward that goal, recording each step with a screenshot.
 
 ## On This Page
 

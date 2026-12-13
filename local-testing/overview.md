@@ -18,7 +18,7 @@ Test your localhost applications directly from your AI assistant using Muggle Te
 
 ## What is Local Testing?
 
-Local Testing is a capability of the `@muggleai/works` package that enables AI coding agents (Claude Code, Cursor, Antigravity) to run real-browser end-to-end (E2E) acceptance tests against web applications on your development machine. A real Electron browser clicks buttons, fills forms, navigates pages, and captures screenshots to verify user flows work correctly. Unlike cloud E2E testing which tests publicly accessible URLs, local testing runs entirely on your computer and can access `localhost` URLs.
+Local Testing is a capability of the `@muggleai/works` package that enables AI coding agents (Claude Code, Cursor, Antigravity) to use web applications on your development machine the way a user would. A real Electron browser clicks buttons, fills forms, navigates pages, and captures screenshots to verify user flows work correctly. Unlike Cloud E2E, which reaches only publicly accessible URLs, local testing runs entirely on your computer and can access `localhost` URLs.
 
 ## When to Use Local vs Cloud Testing
 

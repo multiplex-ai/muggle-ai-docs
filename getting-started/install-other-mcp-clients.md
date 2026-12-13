@@ -1,6 +1,6 @@
 # Muggle Test in Windsurf and Other MCP Clients
 
-Register the Muggle Works MCP server to let Windsurf, or any other MCP client, run real-browser E2E tests on your site. These clients get the MCP tools only, without the skills or guardrail hooks. Requires Node.js 22 or later.
+Register the Muggle Works MCP server to let Windsurf, or any other MCP client, use your site in a real browser. These clients get the MCP tools only, without the skills or guardrail hooks. Requires Node.js 22 or later.
 
 ## Install
 
