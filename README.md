@@ -1,6 +1,6 @@
 # Muggle AI Documentation
 
-Muggle AI's customer-facing documentation repository for **Muggle Test** and related products. Muggle AI helps you **ship faster without broken flows**.
+Muggle AI's customer-facing documentation repository for **Muggle Test** and related products. Muggle AI helps you **ship faster to your taste without breaking anything**.
 
 This repo is consumed at runtime by the `muggle-prompt-ui` frontend, which:
 

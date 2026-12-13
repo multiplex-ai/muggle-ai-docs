@@ -1,6 +1,6 @@
 # MCP 概览
 
-Muggle AI 帮助你更快交付，且不会有坏掉的流程。我们的 AI 智能体框架 Muggle Works 通过[模型上下文协议（Model Context Protocol，MCP）](https://modelcontextprotocol.io/)将你的 AI 助手连接到 Muggle AI，让你的智能体像真实用户一样使用你的 Web 应用，你只需审阅已完成的工作。
+Muggle AI 帮助你更快交付，符合你的品味，且不破坏任何东西。我们的 AI 智能体框架 Muggle Works 通过[模型上下文协议（Model Context Protocol，MCP）](https://modelcontextprotocol.io/)将你的 AI 助手连接到 Muggle AI，让你的智能体像真实用户一样使用你的 Web 应用，你只需审阅已完成的工作。
 
 ## 本页内容
 

@@ -1,6 +1,6 @@
 # MCP 總覽
 
-Muggle AI 協助你更快交付，且不會有壞掉的流程。我們的 AI 代理程式框架 Muggle Works 透過[模型上下文協定（Model Context Protocol，MCP）](https://modelcontextprotocol.io/)將你的 AI 助理連接到 Muggle AI，讓你的代理程式像真實使用者一樣使用你的 Web 應用程式，你只需審閱已完成的工作。
+Muggle AI 協助你更快交付，符合你的品味，且不破壞任何東西。我們的 AI 代理程式框架 Muggle Works 透過[模型上下文協定（Model Context Protocol，MCP）](https://modelcontextprotocol.io/)將你的 AI 助理連接到 Muggle AI，讓你的代理程式像真實使用者一樣使用你的 Web 應用程式，你只需審閱已完成的工作。
 
 ## 本頁內容
 

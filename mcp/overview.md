@@ -1,6 +1,6 @@
 # MCP Overview
 
-Muggle AI helps you ship faster without broken flows. Muggle Works, our AI agent harness, connects your AI assistant to Muggle AI through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/), so your agent uses your web app the way a real user would and you only review finished work.
+Muggle AI helps you ship faster to your taste without breaking anything. Muggle Works, our AI agent harness, connects your AI assistant to Muggle AI through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/), so your agent uses your web app the way a real user would and you only review finished work.
 
 ## On This Page
 
