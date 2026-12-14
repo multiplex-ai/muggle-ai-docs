@@ -1,6 +1,6 @@
 # MCP 概览
 
-交付高质量的产品，而不只是代码。Muggle Test MCP 包提供 AI 驱动的端到端（E2E）验收测试，通过使用[模型上下文协议（Model Context Protocol，MCP）](https://modelcontextprotocol.io/)的 AI 助手，像真实用户一样验证你的 Web 应用。
+Muggle AI 帮助你更快交付，符合你的品味，且不破坏任何东西。我们的 AI 智能体框架 Muggle Works 通过[模型上下文协议（Model Context Protocol，MCP）](https://modelcontextprotocol.io/)将你的 AI 助手连接到 Muggle AI，让你的智能体像真实用户一样使用你的 Web 应用，你只需审阅已完成的工作。
 
 ## 本页内容
 
@@ -17,14 +17,14 @@
 
 ## 什么是 MCP 包？
 
-`@muggleai/works` 包是一个**统一的 MCP 服务器**，让 AI 编程智能体在真实浏览器中对你的 Web 应用运行 E2E 验收测试——用自然语言生成测试脚本、在 localhost 上回放、捕获截图，并验证注册、结账、控制台等用户流程。
+`@muggleai/works` 包是一个**统一的 MCP 服务器**，让 AI 编程智能体在真实浏览器中使用你的 Web 应用——用自然语言生成测试脚本、在 localhost 上回放、捕获截图，并验证注册、结账、控制台等用户流程。
 
 | 功能 | 说明 |
 | :------ | :---------- |
 | **本地测试** | 使用真实的 Electron 浏览器测试 localhost 和局域网中的应用 |
 | **云端 E2E** | 测试预览、预发布和生产环境 |
 | **AI 驱动的自动化** | 用自然语言描述要测试的内容——其余的交给 AI |
-| **一次安装** | 一个包满足所有测试需求，适用于 Claude Code、Cursor、Antigravity 及其他兼容 MCP 的客户端 |
+| **一次安装** | 一个包同时支持本地和云端运行，适用于 Claude Code、Cursor、Antigravity 及其他兼容 MCP 的客户端 |
 
 ## 快速安装
 
@@ -88,7 +88,7 @@ flowchart LR
     end
     
     subgraph cloud["Muggle AI 云端"]
-        C[测试平台]
+        C[运行服务]
         D[浏览器集群]
     end
     
@@ -102,7 +102,7 @@ flowchart LR
     D -->|"HTTP"| E
 ```
 
-云端 E2E 测试使用 Muggle AI 的基础设施：
+云端 E2E 模式使用 Muggle AI 的基础设施：
 - 测试在云端浏览器集群上运行
 - 结果存储在云端控制台中
 - 支持 CI/CD 集成
@@ -111,7 +111,7 @@ flowchart LR
 
 不带参数运行 `muggle serve` 时，**两种模式同时启用**：
 - 使用 `muggle-local-*` 工具进行本地测试
-- 使用 `muggle-remote-*` 工具进行云端 E2E 测试
+- 使用 `muggle-remote-*` 工具进行云端 E2E 运行
 - 将本地项目无缝发布到云端
 
 ## 主要优势
@@ -147,7 +147,7 @@ flowchart LR
 | :------- | ----: | :---------- |
 | **本地测试** | ~20 | 本地执行、结果、发布 |
 | **云端 E2E** | ~80 | 项目、用户旅程、工作流、报告 |
-| **合计** | 100+ | 覆盖所有浏览器 E2E 测试需求 |
+| **合计** | 100+ | 全部本地和云端工具 |
 
 ### 本地工具（前缀：`muggle-local-`）
 

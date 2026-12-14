@@ -1,6 +1,6 @@
 # MCP Installation
 
-The Muggle Test MCP package provides a unified server for both **cloud E2E acceptance testing** and **local E2E acceptance testing** through a single installation.
+The Muggle Test MCP package provides a unified server for both **cloud E2E runs** and **local runs** through a single installation.
 
 ## On This Page
 
@@ -90,7 +90,7 @@ Use Muggle AI's hosted MCP gateway for testing remote URLs. No installation requ
 
 ### Option 2: Local Installation (Recommended)
 
-Install locally to enable **both local and cloud E2E acceptance testing** through a single MCP server.
+Install locally to enable **both local and cloud E2E runs** through a single MCP server.
 
 #### Benefits
 
@@ -99,7 +99,7 @@ Install locally to enable **both local and cloud E2E acceptance testing** throug
 | **Local Testing** | Test localhost and local network URLs |
 | **Lower Latency** | No network round-trip to hosted gateway |
 | **Privacy** | Credentials stay on your machine |
-| **Unified Experience** | One server for all testing needs |
+| **Unified Experience** | One server for local and cloud runs |
 
 #### Prerequisites
 

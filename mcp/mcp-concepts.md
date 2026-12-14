@@ -18,7 +18,7 @@ Understanding how the `@muggleai/works` package works with Muggle Test.
 
 ## System Architecture
 
-The unified MCP package supports multiple modes: **cloud end-to-end (E2E) testing** (remote URLs), **local E2E testing** (localhost), or **both combined**.
+The unified MCP package supports multiple modes: **cloud end-to-end (E2E) runs** (remote URLs), **local E2E runs** (localhost), or **both combined**.
 
 ### Unified Package (Recommended)
 

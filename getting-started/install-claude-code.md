@@ -1,6 +1,6 @@
 # Muggle Test in Claude Code
 
-Install the Muggle Works plugin to let Claude Code run real-browser E2E tests on your site and fix what breaks. The plugin ships the skills, the MCP tools, the browser runner, and the guardrail hooks.
+Install the Muggle Works plugin to let Claude Code use your site in a real browser and fix what breaks. The plugin ships the skills, the MCP tools, the browser runner, and the guardrail hooks.
 
 ## Install
 

@@ -1,6 +1,6 @@
 # Muggle Test in Codex
 
-Install the Muggle Works plugin to let Codex run real-browser E2E tests on your site and fix what breaks. The plugin ships the skills, the MCP tools, and the guardrail hooks.
+Install the Muggle Works plugin to let Codex use your site in a real browser and fix what breaks. The plugin ships the skills, the MCP tools, and the guardrail hooks.
 
 ## Install
 

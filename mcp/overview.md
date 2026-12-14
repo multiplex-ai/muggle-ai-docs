@@ -1,6 +1,6 @@
 # MCP Overview
 
-Ship quality products, not just code. The Muggle Test MCP package provides AI-powered end-to-end (E2E) acceptance testing that validates your web app like a real user, through AI assistants using the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/).
+Muggle AI helps you ship faster to your taste without breaking anything. Muggle Works, our AI agent harness, connects your AI assistant to Muggle AI through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/), so your agent uses your web app the way a real user would and you only review finished work.
 
 ## On This Page
 
@@ -17,14 +17,14 @@ Ship quality products, not just code. The Muggle Test MCP package provides AI-po
 
 ## What is the MCP Package?
 
-The `@muggleai/works` package is a **unified MCP server** that lets AI coding agents run real-browser E2E acceptance tests on your web app — generate test scripts from plain English, replay them on localhost, capture screenshots, and validate user flows like signup, checkout, and dashboards.
+The `@muggleai/works` package is a **unified MCP server** that lets AI coding agents use your web app in a real browser — generate test scripts from plain English, replay them on localhost, capture screenshots, and validate user flows like signup, checkout, and dashboards.
 
 | Feature | Description |
 | :------ | :---------- |
 | **Local Testing** | Test localhost and local network applications with a real Electron browser |
 | **Cloud E2E** | Test preview, staging, and production environments |
 | **AI-Driven Automation** | Describe what to test in plain English — the AI handles the rest |
-| **Single Installation** | One package for all testing needs, works across Claude Code, Cursor, Antigravity, and other MCP-compatible clients |
+| **Single Installation** | One package for local and cloud runs, works across Claude Code, Cursor, Antigravity, and other MCP-compatible clients |
 
 ## Quick Install
 
@@ -88,7 +88,7 @@ flowchart LR
     end
     
     subgraph cloud["Muggle AI Cloud"]
-        C[Test Platform]
+        C[Run Service]
         D[Browser Farm]
     end
     
@@ -102,7 +102,7 @@ flowchart LR
     D -->|"HTTP"| E
 ```
 
-Cloud E2E testing uses Muggle AI's infrastructure:
+Cloud E2E mode uses Muggle AI's infrastructure:
 - Tests run on cloud browser farm
 - Results stored in cloud dashboard
 - Supports CI/CD integration
@@ -111,7 +111,7 @@ Cloud E2E testing uses Muggle AI's infrastructure:
 
 When you run `muggle serve` without flags, **both modes are active**:
 - Use `muggle-local-*` tools for local testing
-- Use `muggle-remote-*` tools for cloud E2E testing
+- Use `muggle-remote-*` tools for cloud E2E runs
 - Seamlessly publish local projects to cloud
 
 ## Key Benefits
@@ -147,7 +147,7 @@ Instead of navigating dashboards or writing scripts:
 | :------- | ----: | :---------- |
 | **Local Testing** | ~20 | Local execution, results, publishing |
 | **Cloud E2E** | ~80 | Projects, use cases, workflows, reporting |
-| **Total** | 100+ | All browser E2E testing needs covered |
+| **Total** | 100+ | Every local and cloud tool |
 
 ### Local Tools (prefix: `muggle-local-`)
 
