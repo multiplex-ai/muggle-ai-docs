@@ -15,35 +15,49 @@ The source applies only to runs on your computer. Cloud E2E runs always use Mugg
 
 ## Local or Self-Hosted Model
 
-### Requirements
+### One-Command Setup
+
+`muggle local setup` sets up a model on your computer and points Studio and Claude Code at it:
+
+1. Reads your GPU, memory and free disk, and recommends a model.
+2. Installs Ollama if it is missing.
+3. Downloads the model and sizes its context to fit your GPU.
+4. Checks the model generates at least 60 tokens a second, and stops before Studio or Claude Code use it when it does not.
+5. Installs Muggle Works into your coding agents.
+6. Sets Studio's model source to the local model.
+7. Sends Claude Code one prompt through the local model to confirm it answers.
+
+Before it changes anything, it shows a plan with the model, its download size and your free disk, and asks once. `--dry-run` shows the plan only. Running it again finishes any step still missing. From your AI assistant, run `/mlocalsetup`.
+
+| Your computer | Recommended model |
+| :------------ | :---------------- |
+| NVIDIA GPU with 24 GB or more | `qwen3.8:27b` |
+| Apple Silicon with 64 GB or more | `qwen3.8:27b`, not yet measured by Muggle on this hardware |
+| Anything else | None yet. Name a model with `--model`, or a model server on your network with `--base-url`. |
+
+Claude Code's own settings are not changed. Open Claude Code on the local model with `ollama launch claude --model <model>`; Claude Code started the usual way keeps its usual model.
+
+Available in `@muggleai/works` 5.39.0 and later.
+
+### Manual Setup
 
 | Requirement | Details |
 | :---------- | :------ |
-| `@muggleai/works` | 5.11.0 or later. Check with `muggle --version`. |
+| `@muggleai/works` | 5.26.0 or later. Check with `muggle --version`. |
 | Endpoint | A server exposing the OpenAI-compatible chat completions API under `/v1` — Ollama, LM Studio, vLLM, or Text Generation Inference |
-| Model | Must accept image input: Studio sends a screenshot with every step. Vision models include Llama 3.2 Vision, Qwen2.5-VL, LLaVA, and MiniCPM-V. |
+| Model | Must accept image input: Studio sends a screenshot with every step |
 
 Test quality depends on the model you choose.
 
-### Configuration
+Point Muggle at your endpoint and model:
 
-Add an `llmEnv` block to `~/.muggle-ai/preferences.json`, at the top level beside `preferences` — not inside it:
-
-```json
-{
-  "version": 1,
-  "preferences": {
-    "autoLogin": "ask"
-  },
-  "llmEnv": {
-    "MUGGLE_LLM_PROVIDER": "local",
-    "MUGGLE_LLM_BASE_URL": "http://localhost:11434/v1",
-    "MUGGLE_LLM_MODEL": "llama3.2-vision"
-  }
-}
+```sh
+muggle llm-source --use local-model --base-url http://localhost:11434/v1 --model qwen3.8:27b
 ```
 
-The next local run picks it up; your AI assistant does not need a restart. Changing preferences with `/muggle:preferences` keeps the block. Delete the block to return to your token wallet.
+Muggle checks that the endpoint answers and serves the model, and that the model accepts an image, before it saves the choice. From your AI assistant, `/mmodel` does the same. To return to your token wallet, run `muggle llm-source --use muggle-credit`.
+
+The choice is saved as an `llmEnv` block in `~/.muggle-ai/preferences.json`, at the top level beside `preferences`. Add any of the settings below to that block. Choosing a local model again keeps them; switching to another source removes them.
 
 | Setting | Required | Default | Description |
 | :------ | :------: | :------ | :---------- |
@@ -57,7 +71,7 @@ The next local run picks it up; your AI assistant does not need a restart. Chang
 | `MUGGLE_LLM_MAX_TOKENS` | | `8192` | Maximum tokens per reply |
 | `MUGGLE_LLM_TEMPERATURE` | | `0.1` | Sampling temperature |
 | `MUGGLE_LLM_TOP_P` | | endpoint default | Nucleus sampling |
-| `MUGGLE_LLM_TIMEOUT_MS` | | `60000` | Per-request timeout in milliseconds; raise it for slow models |
+| `MUGGLE_LLM_TIMEOUT_MS` | | `60000` | Per-request timeout in milliseconds. Most local hardware needs `300000`. |
 
 Every model you name must accept images. The image check covers only `MUGGLE_LLM_MODEL`.
 
@@ -86,22 +100,17 @@ Your AI assistant can read `preferences.json`. If your endpoint needs a key, set
 
 ### Data Handling
 
-Model calls go to your endpoint. Local mode does not take Studio offline:
+Every model call, including the screenshot sent with each step, goes to your endpoint. Muggle does not record the prompts or replies your endpoint serves.
 
-- Running a test still requires signing in to Muggle Test; Studio runs the test cases stored in your account.
-- Studio currently sends Muggle a text record of every model call — the prompt and the model's reply, without screenshots — including calls your endpoint serves.
-- Uploading local results follows the `autoPublishLocalResults` preference, as for any local run.
+A local model does not take Muggle Test offline. These still reach Muggle:
 
-### Known Issue
+- Signing in to Muggle Test
+- Your projects and test cases, and the scripts a run records
+- Run results, when you or your AI assistant publish them
+- Usage telemetry from Studio and the Muggle CLI
+- Muggle's test inboxes, phone numbers and captcha solving, when a test uses them
 
-Some internal calls request the model id `gpt-4o-mini-2024-07-18` instead of yours: repairing a malformed model reply, and recording run memory at the end of each run or when a step cannot reach its goal. An endpoint that does not serve that id rejects them with a 404. The run's memory is then not saved, and a step that cannot reach its goal reports the 404.
-
-Until a fix ships, serve your model under that id as well:
-
-| Runtime | Workaround |
-| :------ | :--------- |
-| Ollama | `ollama cp <your-model> gpt-4o-mini-2024-07-18` |
-| vLLM | Add `gpt-4o-mini-2024-07-18` to `--served-model-name` |
+The site you test is reached as usual.
 
 ### Troubleshooting
 
@@ -109,13 +118,12 @@ Errors from your endpoint can appear after the prefix `Failed to check or debit 
 
 | Symptom | Cause | Fix |
 | :------ | :---- | :-- |
-| Every run fails immediately: `Local LLM provider selected but no baseURL is configured` (or `no model`) | `MUGGLE_LLM_BASE_URL` or `MUGGLE_LLM_MODEL` missing | Add the setting |
+| Every run fails immediately: `Local LLM provider selected but no baseURL is configured` (or `no model`) | `MUGGLE_LLM_BASE_URL` or `MUGGLE_LLM_MODEL` missing | Run `muggle llm-source` again |
 | `Model "<id>" does not accept image input: Connection error` | Endpoint not running, or wrong URL | Start the server; check the URL ends in `/v1` |
 | `Model "<id>" does not accept image input: 404 …` | The endpoint does not serve that id | Use an id from `<base URL>/models` |
 | `Model "<id>" does not accept image input` with any other cause | The model has no vision support | Switch to a vision model |
-| 404 naming `gpt-4o-mini-2024-07-18` | [Known issue](#known-issue) | Apply the workaround |
-| Requests time out | Slow model or hardware | Raise `MUGGLE_LLM_TIMEOUT_MS` |
-| Runs still debit your token wallet | `llmEnv` placed inside `preferences`, `MUGGLE_LLM_PROVIDER` not `local`, or `@muggleai/works` older than 5.11.0 | Fix the block or upgrade |
+| Requests time out | Slow model or hardware | Set `MUGGLE_LLM_TIMEOUT_MS` to `300000` |
+| Runs still debit your token wallet | `llmEnv` placed inside `preferences`, `MUGGLE_LLM_PROVIDER` not `local`, or `@muggleai/works` older than 5.11.0 | Run `muggle llm-source` again, or upgrade |
 
 ## FAQ
 
