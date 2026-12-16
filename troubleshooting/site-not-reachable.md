@@ -21,6 +21,7 @@ Muggle Works runs the same checks in a browser on your machine, where your local
 | Claude Code  | [Install: Claude Code](getting-started/install-claude-code.md) |
 | Codex        | [Install: Codex](getting-started/install-codex.md) |
 | Cursor       | [Install: Cursor](getting-started/install-cursor.md) |
+| Grok Build   | [Install: Grok Build](getting-started/install-grok-build.md) |
 
 ## Change Your Project's Address
 

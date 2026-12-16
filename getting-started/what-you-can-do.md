@@ -16,7 +16,7 @@ flowchart LR
 
 | Task | Use |
 | :--- | :-- |
-| Install Muggle Works | [Claude Code](getting-started/install-claude-code.md), [Codex](getting-started/install-codex.md), [Cursor](getting-started/install-cursor.md), or [other MCP clients](getting-started/install-other-mcp-clients.md) |
+| Install Muggle Works | [Claude Code](getting-started/install-claude-code.md), [Codex](getting-started/install-codex.md), [Cursor](getting-started/install-cursor.md), [Grok Build](getting-started/install-grok-build.md), or [other MCP clients](getting-started/install-other-mcp-clients.md) |
 | Save your preferences and add the CI check | `/minit` |
 | Sign in | `/mlogin`, or sign in when the first protected call opens your browser |
 | Confirm the install is healthy | `/mstatus` |
