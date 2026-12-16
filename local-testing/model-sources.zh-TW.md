@@ -15,35 +15,49 @@ Studio 是執行你本機測試的瀏覽器引擎，它會呼叫 AI 模型來選
 
 ## 本機或自行託管模型
 
-### 需求
+### 一個指令完成設定
+
+`muggle local setup` 會在你的電腦上設定一個模型，並讓 Studio 與 Claude Code 都使用它：
+
+1. 讀取你的 GPU、記憶體與可用磁碟空間，並推薦一個模型。
+2. 如果尚未安裝 Ollama，就安裝它。
+3. 下載模型，並依你的 GPU 調整其上下文長度。
+4. 檢查模型每秒至少產生 60 個 token；達不到時，在 Studio 或 Claude Code 使用它之前停止。
+5. 將 Muggle Works 安裝到你的程式設計助理中。
+6. 將 Studio 的模型來源設為該本機模型。
+7. 透過本機模型傳送一則提示給 Claude Code，確認它能回答。
+
+在做出任何變更之前，它會先顯示一份計畫，列出模型、下載大小與你的可用磁碟空間，並只詢問一次。`--dry-run` 只顯示計畫。再次執行會完成尚未完成的步驟。在你的 AI 助理中，執行 `/mlocalsetup`。
+
+| 你的電腦 | 推薦模型 |
+| :------------ | :---------------- |
+| 顯示記憶體 24 GB 以上的 NVIDIA GPU | `qwen3.8:27b` |
+| 記憶體 64 GB 以上的 Apple Silicon | `qwen3.8:27b`，Muggle 尚未在這類硬體上測量 |
+| 其他 | 目前沒有推薦。用 `--model` 指定模型，或用 `--base-url` 指向你網路中的模型伺服器。 |
+
+Claude Code 本身的設定不會被變更。要讓 Claude Code 使用本機模型，請用 `ollama launch claude --model <model>` 開啟它；以一般方式啟動的 Claude Code 仍使用原本的模型。
+
+`@muggleai/works` 5.39.0 以上版本可用。
+
+### 手動設定
 
 | 需求 | 詳細資訊 |
 | :---------- | :------ |
-| `@muggleai/works` | 5.11.0 以上版本。可用 `muggle --version` 查看。 |
+| `@muggleai/works` | 5.26.0 以上版本。可用 `muggle --version` 查看。 |
 | 端點 | 在 `/v1` 下提供相容 OpenAI 的 Chat Completions API 的伺服器——Ollama、LM Studio、vLLM 或 Text Generation Inference |
-| 模型 | 必須支援影像輸入：Studio 每個步驟都會傳送一張螢幕截圖。視覺模型包括 Llama 3.2 Vision、Qwen2.5-VL、LLaVA 與 MiniCPM-V。 |
+| 模型 | 必須支援影像輸入：Studio 每個步驟都會傳送一張螢幕截圖 |
 
 測試品質取決於你選擇的模型。
 
-### 設定
+讓 Muggle 使用你的端點與模型：
 
-在 `~/.muggle-ai/preferences.json` 中新增 `llmEnv` 區塊，放在最上層、與 `preferences` 並列——不要放在它裡面：
-
-```json
-{
-  "version": 1,
-  "preferences": {
-    "autoLogin": "ask"
-  },
-  "llmEnv": {
-    "MUGGLE_LLM_PROVIDER": "local",
-    "MUGGLE_LLM_BASE_URL": "http://localhost:11434/v1",
-    "MUGGLE_LLM_MODEL": "llama3.2-vision"
-  }
-}
+```sh
+muggle llm-source --use local-model --base-url http://localhost:11434/v1 --model qwen3.8:27b
 ```
 
-下一次本機執行就會套用，不需要重新啟動你的 AI 助理。使用 `/muggle:preferences` 變更偏好設定時，會保留這個區塊。刪除此區塊即可改回使用你的 Token 錢包。
+在儲存之前，Muggle 會檢查端點是否能連線、是否提供該模型，以及該模型是否接受影像。在你的 AI 助理中，`/mmodel` 的作用相同。要改回使用你的 Token 錢包，請執行 `muggle llm-source --use muggle-credit`。
+
+這個選擇會以 `llmEnv` 區塊的形式儲存在 `~/.muggle-ai/preferences.json` 中，位於最上層、與 `preferences` 並列。你可以在該區塊中加入下列任何設定。再次選擇本機模型時會保留它們；切換到其他來源時會移除它們。
 
 | 設定 | 必填 | 預設值 | 說明 |
 | :------ | :------: | :------ | :---------- |
@@ -57,7 +71,7 @@ Studio 是執行你本機測試的瀏覽器引擎，它會呼叫 AI 模型來選
 | `MUGGLE_LLM_MAX_TOKENS` | | `8192` | 每次回覆的 Token 上限 |
 | `MUGGLE_LLM_TEMPERATURE` | | `0.1` | 取樣溫度 |
 | `MUGGLE_LLM_TOP_P` | | 端點預設值 | 核取樣 |
-| `MUGGLE_LLM_TIMEOUT_MS` | | `60000` | 每個請求的逾時時間（毫秒）；模型較慢時請調高 |
+| `MUGGLE_LLM_TIMEOUT_MS` | | `60000` | 每個請求的逾時時間（毫秒）。大多數本機硬體需要 `300000`。 |
 
 你指定的每個模型都必須支援影像輸入。影像檢查只涵蓋 `MUGGLE_LLM_MODEL`。
 
@@ -86,22 +100,17 @@ Studio 是執行你本機測試的瀏覽器引擎，它會呼叫 AI 模型來選
 
 ### 資料處理
 
-模型呼叫會傳送到你的端點。本機模式並不會讓 Studio 離線：
+每次模型呼叫（包括每個步驟傳送的螢幕截圖）都會傳送到你的端點。Muggle 不會記錄由你的端點處理的提示詞或回覆。
 
-- 執行測試仍須登入 Muggle Test；Studio 執行的是儲存在你帳戶中的測試案例。
-- Studio 目前會將每次模型呼叫的文字記錄（提示詞與模型的回覆，不含螢幕截圖）傳送給 Muggle，其中也包括由你的端點處理的呼叫。
-- 與任何本機執行相同，是否上傳本機結果取決於 `autoPublishLocalResults` 偏好設定。
+本機模型並不會讓 Muggle Test 離線執行。以下內容仍會傳送到 Muggle：
 
-### 已知問題
+- 登入 Muggle Test
+- 你的專案與測試案例，以及執行所記錄的腳本
+- 執行結果（當你或你的 AI 助理發布它們時）
+- 來自 Studio 與 Muggle CLI 的使用遙測資料
+- Muggle 的測試收件匣、電話號碼與驗證碼辨識（當測試用到它們時）
 
-部分內部呼叫請求的模型 ID 是 `gpt-4o-mini-2024-07-18`，而不是你的模型：包括修復格式錯誤的模型回覆，以及在每次執行結束時或某個步驟無法達成目標時記錄執行記憶。不提供該 ID 的端點會以 404 拒絕這些呼叫。此時該次執行的記憶不會儲存，而無法達成目標的步驟會回報這個 404 錯誤。
-
-在修正推出之前，請讓你的模型同時以該 ID 提供服務：
-
-| 執行環境 | 暫時解決方法 |
-| :------ | :--------- |
-| Ollama | `ollama cp <your-model> gpt-4o-mini-2024-07-18` |
-| vLLM | 將 `gpt-4o-mini-2024-07-18` 加入 `--served-model-name` |
+你所測試的網站照常連線。
 
 ### 疑難排解
 
@@ -109,13 +118,12 @@ Studio 是執行你本機測試的瀏覽器引擎，它會呼叫 AI 模型來選
 
 | 症狀 | 原因 | 解決方法 |
 | :------ | :---- | :-- |
-| 每次執行都立即失敗：`Local LLM provider selected but no baseURL is configured`（或 `no model`） | 缺少 `MUGGLE_LLM_BASE_URL` 或 `MUGGLE_LLM_MODEL` | 新增該設定 |
+| 每次執行都立即失敗：`Local LLM provider selected but no baseURL is configured`（或 `no model`） | 缺少 `MUGGLE_LLM_BASE_URL` 或 `MUGGLE_LLM_MODEL` | 重新執行 `muggle llm-source` |
 | `Model "<id>" does not accept image input: Connection error` | 端點未執行，或網址錯誤 | 啟動伺服器；確認網址以 `/v1` 結尾 |
 | `Model "<id>" does not accept image input: 404 …` | 端點不提供該 ID | 使用 `<base URL>/models` 中列出的 ID |
 | `Model "<id>" does not accept image input`，且為其他原因 | 該模型不支援視覺輸入 | 改用視覺模型 |
-| 提到 `gpt-4o-mini-2024-07-18` 的 404 錯誤 | [已知問題](#known-issue) | 套用暫時解決方法 |
-| 請求逾時 | 模型或硬體速度太慢 | 調高 `MUGGLE_LLM_TIMEOUT_MS` |
-| 執行仍從你的 Token 錢包扣款 | `llmEnv` 放在 `preferences` 內、`MUGGLE_LLM_PROVIDER` 不是 `local`，或 `@muggleai/works` 版本早於 5.11.0 | 修正該區塊或升級 |
+| 請求逾時 | 模型或硬體速度太慢 | 將 `MUGGLE_LLM_TIMEOUT_MS` 設為 `300000` |
+| 執行仍從你的 Token 錢包扣款 | `llmEnv` 放在 `preferences` 內、`MUGGLE_LLM_PROVIDER` 不是 `local`，或 `@muggleai/works` 版本早於 5.11.0 | 重新執行 `muggle llm-source`，或升級 |
 
 ## 常見問題
 
