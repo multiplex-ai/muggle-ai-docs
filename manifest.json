@@ -1,6 +1,6 @@
 {
-    "version": "v0.3.0",
-    "lastUpdatedAtUtc": "2026-11-18T00:00:00Z",
+    "version": "v0.3.1",
+    "lastUpdatedAtUtc": "2026-12-16T00:00:00Z",
     "sections": [
         {
             "sectionId": "getting-started",
@@ -158,6 +158,14 @@
                     "relativePath": "getting-started/what-you-can-do.md",
                     "order": 10,
                     "tags": ["skills", "commands", "workflow", "agents"]
+                },
+                {
+                    "articleId": "hands-on-workshop",
+                    "title": "Hands-On Workshop: Your First Acceptance Loop",
+                    "summary": "Run one real change through the acceptance loop on your laptop, with a paste-ready command for every step.",
+                    "relativePath": "getting-started/hands-on-workshop.md",
+                    "order": 11,
+                    "tags": ["workshop", "quickstart", "muggle-do", "tutorial"]
                 }
             ]
         },
