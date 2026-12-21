@@ -9,9 +9,23 @@
 | 钱包余额 | 结果 |
 | :------------- | :----- |
 | 大于零 | 工作照常运行，并在完成时扣费 |
-| 为零 | 在你补充 Token 之前，新的 AI 工作会被拒绝 |
+| 为零或低于零 | 在余额重新大于零之前，新的 AI 工作会被拒绝 |
 
-在余额大于零时开始的步骤会运行完毕，即使它使余额降到零以下。
+### 透支
+
+每个 AI 步骤开始前都会检查你的余额。在余额大于零时开始的步骤会运行完毕并被完整扣费，即使它的消耗超过你剩余的 Token，因此你的余额可能显示为负数。此时其他工作流中正在运行的步骤也会运行完毕，因此余额可能降得更低。之后每个工作流会在下一个 AI 步骤停止（测试运行会显示“Run stopped: insufficient balance”）；在余额重新大于零之前，新的 AI 工作会被拒绝。
+
+由于先扣除赠送余额，低于零的部分会记在你购买的余额上。
+
+| 之后的情况 | 对负余额的影响 |
+| :---------------- | :--------------------------- |
+| 你购买 Token（充值包或自动充值） | 购买的 Token 先补足负数部分，其余可供你使用 |
+| 每月赠送额度补足（入门版和专业版） | 赠送余额会补足到套餐额度，而购买余额中的负数仍计入你的总余额，因此你可使用的是套餐额度减去负数部分 |
+| 你使用免费版 | 赠送额度永不补充，只有购买 Token 才能补足负数部分 |
+
+### 免费版和入门版上的 Premium
+
+在免费版和入门版上，Premium 模型只使用购买的 Token，并且只在你购买的余额大于零时运行。当它为零或低于零时，Premium 工作会被拒绝，并提示你购买 Token 或升级套餐；它绝不会从套餐包含的 Token 中扣费。使用套餐包含 Token 的 Standard 工作不受影响。
 
 [订阅套餐](billing/subscription-plans.md)介绍了赠送额度如何补充、购买的 Token 如何运作，以及先消耗哪一部分余额。
 
@@ -64,7 +78,9 @@ flowchart LR
 
 | 消息 | 含义 | 解决方法 |
 | :------ | :------ | :------- |
-| “Your token balance is insufficient to complete this request” | 你的钱包余额为零 | 购买 Token 充值包或升级套餐 |
+| “Your token balance is used up. Top up your wallet, then try again.” | 你的钱包余额为零或低于零 | 购买 Token 充值包或升级套餐 |
+| “Run stopped: insufficient balance. Top up your Muggle Test balance, then run the test again.” | 运行期间你的余额降到零或低于零；正在进行的步骤已运行完毕并扣费 | 购买 Token 充值包，然后重新运行测试 |
+| “You can't use Premium on the Free or Starter plan without purchased tokens.” | 免费版或入门版上的 Premium 工作需要购买余额大于零 | 改用 Standard 运行、购买 Token 或升级套餐 |
 | “Never started: the account's concurrent workflow limit was saturated” | 在该运行可等待的 30 分钟内，所有并发槽位一直被占用 | 等正在运行的工作流结束后重新启动该运行，或升级套餐以获得更高的上限 |
 
 ## 常见问题
