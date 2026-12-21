@@ -1,6 +1,6 @@
 {
-    "version": "v0.3.1",
-    "lastUpdatedAtUtc": "2026-12-16T00:00:00Z",
+    "version": "v0.3.2",
+    "lastUpdatedAtUtc": "2026-12-20T00:00:00Z",
     "sections": [
         {
             "sectionId": "getting-started",
@@ -744,7 +744,7 @@
                     "summary": "How token metering and the concurrent workflow limit work, and what happens when you reach them.",
                     "relativePath": "billing/quotas-and-limits.md",
                     "order": 2,
-                    "tags": ["billing", "quotas", "limits", "usage", "tokens", "concurrency"],
+                    "tags": ["billing", "quotas", "limits", "usage", "tokens", "concurrency", "overdraft", "negative balance", "premium"],
                     "translations": {
                         "zh-CN": {
                             "title": "配额与限制",

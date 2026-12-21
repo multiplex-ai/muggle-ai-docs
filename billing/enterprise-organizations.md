@@ -90,7 +90,7 @@ Work on org projects runs on a prepaid token balance; there is no monthly allowa
 
 **Auto top-up** is on by default. When the balance falls below the low-balance level, the saved card is charged and the tokens are credited at once. The low-balance level starts at 20% of the most recent purchase, top-up or grant. Under **Low balance and auto top-up**, the Owner can set a fixed level, change the top-up amount (from $100) or switch auto top-up off.
 
-Every active Owner and Admin is emailed once when the balance falls below the level, and once when it reaches zero. At zero, new work on org projects is refused. Work already running finishes and is recorded in full, so the balance can dip below zero by that last run; the next purchase covers it.
+Every active Owner and Admin is emailed once when the balance falls below the level, and once when it reaches zero. At zero or below, new work on org projects is refused. An AI step already running finishes and is recorded in full, so the balance can dip below zero; each run stops at its next AI step, and the next purchase or auto top-up covers the negative amount first. See [Overdraft](billing/quotas-and-limits.md#overdraft).
 
 ## Inviting and Managing Members
 
