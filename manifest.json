@@ -1,6 +1,6 @@
 {
-    "version": "v0.3.3",
-    "lastUpdatedAtUtc": "2026-12-21T00:00:00Z",
+    "version": "v0.3.4",
+    "lastUpdatedAtUtc": "2026-12-22T00:00:00Z",
     "sections": [
         {
             "sectionId": "getting-started",
@@ -319,19 +319,35 @@
                     }
                 },
                 {
+                    "articleId": "project-login-method",
+                    "title": "Setting a Project's Login Method",
+                    "summary": "Set up how a project's tests sign in: store login credentials, connect Gmail inboxes, choose each test's account, and define test roles for multi-user flows.",
+                    "relativePath": "concepts/project-login-method.md",
+                    "order": 8,
+                    "tags": ["login", "credentials", "authentication", "project", "roles", "gmail", "sso"]
+                },
+                {
                     "articleId": "testing-two-factor-login",
                     "title": "Testing Two-Factor (2FA) Login",
                     "summary": "Sign in through emailed codes, magic links, authenticator apps, and texted codes — automatically for accounts Muggle Test creates, or for your own test account after connecting its Gmail inbox or storing its setup key.",
                     "relativePath": "concepts/testing-two-factor-login.md",
-                    "order": 8,
+                    "order": 9,
                     "tags": ["login", "2fa", "mfa", "otp", "totp", "authenticator", "sms", "magic-link", "gmail", "gated"]
+                },
+                {
+                    "articleId": "pinning-test-account",
+                    "title": "Pinning an Account to a Test",
+                    "summary": "Make a test always sign in as one saved account with Run as, control fresh sessions, and pin from your AI assistant.",
+                    "relativePath": "concepts/pinning-test-account.md",
+                    "order": 10,
+                    "tags": ["login", "pinning", "accounts", "run-as", "session", "credentials"]
                 },
                 {
                     "articleId": "testing-captcha-wall",
                     "title": "Testing Behind a CAPTCHA Wall",
                     "summary": "Test login and sign-up flows through CAPTCHAs — Muggle Test solves the common types automatically.",
                     "relativePath": "concepts/testing-captcha-wall.md",
-                    "order": 9,
+                    "order": 11,
                     "tags": ["captcha", "recaptcha", "hcaptcha", "signup", "gated", "automation"],
                     "translations": {
                         "zh-CN": {
@@ -351,7 +367,7 @@
                     "title": "Organization Roles and Project Access",
                     "summary": "How organization roles cascade into project access, how direct and team grants stack with the cascade, and how to look up a member's effective role on a project.",
                     "relativePath": "concepts/organization-roles-and-access.md",
-                    "order": 10,
+                    "order": 12,
                     "tags": ["organization", "roles", "access", "permissions", "cascade", "effective-role", "enterprise"],
                     "translations": {
                         "zh-CN": {
@@ -371,7 +387,7 @@
                     "title": "How Muggle Do Works",
                     "summary": "The autonomous build-test-PR workflow: requirements, implementation, real-browser acceptance tests, a visual PR, and review follow-up.",
                     "relativePath": "concepts/how-muggle-do-works.md",
-                    "order": 11,
+                    "order": 13,
                     "tags": ["muggle-do", "workflow", "automation", "pull-request", "concepts"],
                     "translations": {
                         "zh-CN": {

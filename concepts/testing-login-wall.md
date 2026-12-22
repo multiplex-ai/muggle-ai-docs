@@ -33,7 +33,9 @@ If sign-in keeps failing, see [Login Keeps Failing](troubleshooting/common-issue
 
 | Other gate                 | Guide                                                       |
 | :------------------------- | :--------------------------------------------------------- |
+| Project-wide login setup   | [Setting a Project's Login Method](project-login-method.md) |
 | Two-factor sign-in         | [Testing Two-Factor (2FA) Login](testing-two-factor-login.md) |
+| One account per test       | [Pinning an Account to a Test](pinning-test-account.md)    |
 | Paywall / checkout         | [Testing Behind a Payment Wall](testing-payment-wall.md)   |
 | Login form shows a CAPTCHA | [Testing Behind a CAPTCHA Wall](testing-captcha-wall.md)   |
 | More example instructions  | [Local Testing Examples](local-testing/examples.md)        |
