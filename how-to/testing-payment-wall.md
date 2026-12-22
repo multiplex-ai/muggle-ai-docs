@@ -56,6 +56,6 @@ To test the failure path, swap in a decline card and verify your app shows the r
 
 | Other gate                  | Guide                                                       |
 | :-------------------------- | :--------------------------------------------------------- |
-| App requires sign-in first  | [Testing Behind a Login Wall](testing-login-wall.md)       |
-| Checkout shows a CAPTCHA    | [Testing Behind a CAPTCHA Wall](testing-captcha-wall.md)   |
+| App requires sign-in first  | [Testing Behind a Login Wall](how-to/testing-login-wall.md)       |
+| Checkout shows a CAPTCHA    | [Testing Behind a CAPTCHA Wall](how-to/testing-captcha-wall.md)   |
 | More example instructions   | [Local Testing Examples](local-testing/examples.md)        |

@@ -86,7 +86,7 @@ A secret id that isn't in the project is rejected with `Pinned account secret <i
 
 ## Emailed Codes on a Pinned Account
 
-A test pinned to an account Muggle Test creates can read that account's inbox for codes and sign-in links. A test pinned to your own account can read its email only after you connect the address under **Project Details** → **Connected Gmail inboxes**. See [Testing Two-Factor (2FA) Login](testing-two-factor-login.md).
+A test pinned to an account Muggle Test creates can read that account's inbox for codes and sign-in links. A test pinned to your own account can read its email only after you connect the address under **Project Details** → **Connected Gmail inboxes**. See [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md).
 
 ## Troubleshooting
 
@@ -102,6 +102,6 @@ A test pinned to an account Muggle Test creates can read that account's inbox fo
 
 | Topic                          | Guide                                                              |
 | :----------------------------- | :----------------------------------------------------------------- |
-| How a project signs in         | [Setting a Project's Login Method](project-login-method.md)        |
-| Storing test credentials       | [Testing Behind a Login Wall](testing-login-wall.md)               |
-| Emailed, texted, and app codes | [Testing Two-Factor (2FA) Login](testing-two-factor-login.md)      |
+| How a project signs in         | [Setting a Project's Login Method](how-to/project-login-method.md)        |
+| Storing test credentials       | [Testing Behind a Login Wall](how-to/testing-login-wall.md)               |
+| Emailed, texted, and app codes | [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md)      |

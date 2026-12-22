@@ -11,8 +11,8 @@ Find your app's login method, then follow its row.
 | Email and password, new accounts        | Nothing; Muggle Test signs up with an account it creates                                                 |
 | Email and password, an existing account | [Store a login](#login-credentials), then [pin](#account-per-test) the tests that need it               |
 | Magic link or emailed code              | Nothing for accounts Muggle Test creates; for your own account, [connect its inbox](#inboxes)           |
-| Authenticator app (TOTP)                | See [Testing Two-Factor (2FA) Login](testing-two-factor-login.md#authenticator-app)                      |
-| Texted (SMS) code                       | See [Testing Two-Factor (2FA) Login](testing-two-factor-login.md#texted-codes-and-push-approvals)        |
+| Authenticator app (TOTP)                | See [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md#authenticator-app)                      |
+| Texted (SMS) code                       | See [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md#texted-codes-and-push-approvals)        |
 | Several kinds of user, such as admin and member | [Store one login per account](#login-credentials) and [pin each test](#account-per-test), or [define roles](#roles) |
 | SSO or social sign-in only (Google, Apple) | Not supported; point the project at a staging environment that also allows password login             |
 
@@ -40,7 +40,7 @@ Muggle Test reads emailed codes and sign-in links from two kinds of inbox:
 | An account Muggle Test creates          | None; each account comes with its own inbox                                           |
 | Your own account's Gmail address        | **Project Details** → **Connected Gmail inboxes** → **Connect Gmail**                 |
 
-Mail sent to any other provider can't be read. When a test's sign-in sends a code to an inbox Muggle Test cannot read, the test is held with a message saying so; add a login whose inbox it can read, or connect the Gmail inbox. Full steps: [Testing Two-Factor (2FA) Login](testing-two-factor-login.md#emailed-codes-and-sign-in-links).
+Mail sent to any other provider can't be read. When a test's sign-in sends a code to an inbox Muggle Test cannot read, the test is held with a message saying so; add a login whose inbox it can read, or connect the Gmail inbox. Full steps: [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md#emailed-codes-and-sign-in-links).
 
 ## Account per Test
 
@@ -51,7 +51,7 @@ Each test signs in as one of these:
 | **Not pinned**         | The account Muggle Test creates for the lane (**Local** or **Remote**)         |
 | Pinned to a saved login | Only that account                                                            |
 
-To pin, open the test's **Details** and choose the account under **Run as**. When a test's instruction names exactly one saved login, Muggle Test pins it automatically. Full steps: [Pinning an Account to a Test](pinning-test-account.md).
+To pin, open the test's **Details** and choose the account under **Run as**. When a test's instruction names exactly one saved login, Muggle Test pins it automatically. Full steps: [Pinning an Account to a Test](how-to/pinning-test-account.md).
 
 To see or replace the account Muggle Test creates, open a test's **Run settings · Remote** (or **Local**). Editors can click **Regenerate profile** to give the lane a brand-new account.
 
@@ -86,7 +86,7 @@ You rarely need to describe the login in a test's instruction. Name the account 
 
 | Topic                          | Guide                                                         |
 | :----------------------------- | :------------------------------------------------------------ |
-| Storing test credentials       | [Testing Behind a Login Wall](testing-login-wall.md)          |
-| Emailed, texted, and app codes | [Testing Two-Factor (2FA) Login](testing-two-factor-login.md) |
-| One account per test           | [Pinning an Account to a Test](pinning-test-account.md)       |
-| Login form shows a CAPTCHA     | [Testing Behind a CAPTCHA Wall](testing-captcha-wall.md)      |
+| Storing test credentials       | [Testing Behind a Login Wall](how-to/testing-login-wall.md)          |
+| Emailed, texted, and app codes | [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md) |
+| One account per test           | [Pinning an Account to a Test](how-to/pinning-test-account.md)       |
+| Login form shows a CAPTCHA     | [Testing Behind a CAPTCHA Wall](how-to/testing-captcha-wall.md)      |

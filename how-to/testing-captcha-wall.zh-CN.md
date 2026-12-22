@@ -14,7 +14,7 @@ Muggle Test 会在运行过程中检测验证码，并自动完成常见类型�
 
 > 💡 在预发布环境中，尽可能关闭验证码——运行更快、更可靠。在生产环境测试中保持开启，以验证真实的用户体验。
 
-完整的行为说明、支持的类型、回退流程和限制，请参见[自动处理验证码](automated-captcha-handling.md)。
+完整的行为说明、支持的类型、回退流程和限制，请参见[自动处理验证码](concepts/automated-captcha-handling.md)。
 
 ## 指令示例
 
@@ -24,6 +24,6 @@ Muggle Test 会在运行过程中检测验证码，并自动完成常见类型�
 
 | 其他关卡 | 指南 |
 | :------------------------ | :------------------------------------------------------- |
-| 需要登录 | [测试登录墙后的流程](testing-login-wall.md) |
-| 付费墙 / 结账 | [测试付费墙后的流程](testing-payment-wall.md) |
-| 深入了解验证码处理 | [自动处理验证码](automated-captcha-handling.md) |
+| 需要登录 | [测试登录墙后的流程](how-to/testing-login-wall.md) |
+| 付费墙 / 结账 | [测试付费墙后的流程](how-to/testing-payment-wall.md) |
+| 深入了解验证码处理 | [自动处理验证码](concepts/automated-captcha-handling.md) |

@@ -56,6 +56,6 @@ Stripe 在 [docs.stripe.com/testing](https://docs.stripe.com/testing) 维护着�
 
 | 其他关卡 | 指南 |
 | :-------------------------- | :--------------------------------------------------------- |
-| 应用需要先登录 | [测试登录墙后的流程](testing-login-wall.md) |
-| 结账时出现验证码 | [测试验证码后的流程](testing-captcha-wall.md) |
+| 应用需要先登录 | [测试登录墙后的流程](how-to/testing-login-wall.md) |
+| 结账时出现验证码 | [测试验证码后的流程](how-to/testing-captcha-wall.md) |
 | 更多指令示例 | [本地测试示例](local-testing/examples.md) |

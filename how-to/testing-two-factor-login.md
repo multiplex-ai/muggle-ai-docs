@@ -52,7 +52,7 @@ To see the profile, open a test case and go to **Run Settings** → **Run settin
 
 ## Your Own Test Account
 
-Use a dedicated test account, never a real user's. Store its email and password as described in [Testing Behind a Login Wall](testing-login-wall.md), then set up its second factor below.
+Use a dedicated test account, never a real user's. Store its email and password as described in [Testing Behind a Login Wall](how-to/testing-login-wall.md), then set up its second factor below.
 
 ### Emailed Codes and Sign-In Links
 
@@ -136,8 +136,8 @@ To run these tests in the cloud, switch the test account's second factor to emai
 
 | Topic                      | Guide                                                    |
 | :------------------------- | :------------------------------------------------------- |
-| Storing test credentials   | [Testing Behind a Login Wall](testing-login-wall.md)     |
-| Project-wide login setup   | [Setting a Project's Login Method](project-login-method.md) |
-| One account per test       | [Pinning an Account to a Test](pinning-test-account.md)  |
-| Login form shows a CAPTCHA | [Testing Behind a CAPTCHA Wall](testing-captcha-wall.md) |
+| Storing test credentials   | [Testing Behind a Login Wall](how-to/testing-login-wall.md)     |
+| Project-wide login setup   | [Setting a Project's Login Method](how-to/project-login-method.md) |
+| One account per test       | [Pinning an Account to a Test](how-to/pinning-test-account.md)  |
+| Login form shows a CAPTCHA | [Testing Behind a CAPTCHA Wall](how-to/testing-captcha-wall.md) |
 | More example instructions  | [Local Testing Examples](local-testing/examples.md)      |

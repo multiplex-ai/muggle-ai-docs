@@ -14,7 +14,7 @@ When a challenge can't be solved automatically, the run pauses and asks for help
 
 > 💡 On staging, disable CAPTCHA where you can — runs are faster and more reliable. Keep it enabled in production tests to validate the real user experience.
 
-For the full behavior, supported types, fallback flow, and limitations, see [Automated CAPTCHA Handling](automated-captcha-handling.md).
+For the full behavior, supported types, fallback flow, and limitations, see [Automated CAPTCHA Handling](concepts/automated-captcha-handling.md).
 
 ## Example Instruction
 
@@ -24,6 +24,6 @@ For the full behavior, supported types, fallback flow, and limitations, see [Aut
 
 | Other gate                | Guide                                                     |
 | :------------------------ | :------------------------------------------------------- |
-| Sign-in required          | [Testing Behind a Login Wall](testing-login-wall.md)     |
-| Paywall / checkout        | [Testing Behind a Payment Wall](testing-payment-wall.md) |
-| CAPTCHA handling in depth | [Automated CAPTCHA Handling](automated-captcha-handling.md) |
+| Sign-in required          | [Testing Behind a Login Wall](how-to/testing-login-wall.md)     |
+| Paywall / checkout        | [Testing Behind a Payment Wall](how-to/testing-payment-wall.md) |
+| CAPTCHA handling in depth | [Automated CAPTCHA Handling](concepts/automated-captcha-handling.md) |

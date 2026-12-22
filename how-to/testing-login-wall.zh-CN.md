@@ -19,11 +19,11 @@ Muggle Test 会使用你存储在项目中的凭据登录受保护的区域，�
 
 ## SSO 与双重验证账户
 
-Muggle Test 可以完成通过邮件、身份验证器应用和短信发送的 2FA 验证码，详见 [Testing Two-Factor (2FA) Login](testing-two-factor-login.md)（英文）。自动登录无法完成交互式 SSO 重定向。
+Muggle Test 可以完成通过邮件、身份验证器应用和短信发送的 2FA 验证码，详见 [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md)（英文）。自动登录无法完成交互式 SSO 重定向。
 
 | 情况 | 建议 |
 | :------------------------- | :------------------------------------------------------------------------ |
-| 测试账户开启了 2FA | 按照 [Testing Two-Factor (2FA) Login](testing-two-factor-login.md)（英文）进行设置 |
+| 测试账户开启了 2FA | 按照 [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md)（英文）进行设置 |
 | 仅支持 SSO 登录 | 让 Muggle Test 指向允许密码登录的预发布环境 |
 | 账户被锁定或已过期 | 重置或重新创建测试账户 |
 
@@ -33,6 +33,6 @@ Muggle Test 可以完成通过邮件、身份验证器应用和短信发送的 2
 
 | 其他关卡 | 指南 |
 | :------------------------- | :--------------------------------------------------------- |
-| 付费墙 / 结账 | [测试付费墙后的流程](testing-payment-wall.md) |
-| 登录表单出现验证码 | [测试验证码后的流程](testing-captcha-wall.md) |
+| 付费墙 / 结账 | [测试付费墙后的流程](how-to/testing-payment-wall.md) |
+| 登录表单出现验证码 | [测试验证码后的流程](how-to/testing-captcha-wall.md) |
 | 更多指令示例 | [本地测试示例](local-testing/examples.md) |
