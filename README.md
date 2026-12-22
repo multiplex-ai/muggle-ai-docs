@@ -13,6 +13,7 @@ This repo is consumed at runtime by the `muggle-prompt-ui` frontend, which:
 | :----------------- | :----------------------------------------------------- |
 | `getting-started/` | Onboarding and first-run guides                        |
 | `concepts/`        | Deeper explanations of how Muggle Test works           |
+| `how-to/`          | Step-by-step guides for login, 2FA, accounts, and other gated flows |
 | `mcp/`             | Remote testing via MCP for AI assistant integration    |
 | `local-testing/`   | Testing localhost apps via MCP from your AI assistant  |
 | `api/`             | API usage, authentication, and examples                |

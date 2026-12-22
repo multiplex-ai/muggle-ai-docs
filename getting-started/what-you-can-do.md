@@ -27,7 +27,7 @@ flowchart LR
 | :--- | :-- |
 | Import existing tests, PRDs, or specs | `/mimport` |
 | Scan a live site for test cases | **Ask your agent** (`muggle-remote-workflow-start-website-scan`) |
-| Store test logins | **Ask your agent** (`muggle-remote-secret-create`); see [Testing Behind a Login Wall](concepts/testing-login-wall.md) |
+| Store test logins | **Ask your agent** (`muggle-remote-secret-create`); see [Testing Behind a Login Wall](how-to/testing-login-wall.md) |
 
 ## Testing and Building
 

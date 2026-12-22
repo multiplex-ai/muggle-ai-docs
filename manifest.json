@@ -1,5 +1,5 @@
 {
-    "version": "v0.3.4",
+    "version": "v0.4.0",
     "lastUpdatedAtUtc": "2026-12-22T00:00:00Z",
     "sections": [
         {
@@ -279,95 +279,11 @@
                     }
                 },
                 {
-                    "articleId": "testing-payment-wall",
-                    "title": "Testing Behind a Payment Wall",
-                    "summary": "Test checkout with Stripe test mode and test cards — success, decline, and 3D Secure — without charging a real card.",
-                    "relativePath": "concepts/testing-payment-wall.md",
-                    "order": 6,
-                    "tags": ["payment", "stripe", "test-cards", "gated", "checkout", "billing"],
-                    "translations": {
-                        "zh-CN": {
-                            "title": "测试付费墙后的流程",
-                            "summary": "使用 Stripe 测试模式和测试卡测试结账流程（成功、被拒和 3D Secure），无需从真实银行卡扣款。",
-                            "relativePath": "concepts/testing-payment-wall.zh-CN.md"
-                        },
-                        "zh-TW": {
-                            "title": "測試付費牆後的流程",
-                            "summary": "使用 Stripe 測試模式與測試卡測試結帳流程（成功、遭拒與 3D Secure），不會向真實信用卡收費。",
-                            "relativePath": "concepts/testing-payment-wall.zh-TW.md"
-                        }
-                    }
-                },
-                {
-                    "articleId": "testing-login-wall",
-                    "title": "Testing Behind a Login Wall",
-                    "summary": "Test authenticated flows by storing test-account credentials — Login Credentials, project secrets, or the autoLogin preference — with SSO and 2FA guidance.",
-                    "relativePath": "concepts/testing-login-wall.md",
-                    "order": 7,
-                    "tags": ["login", "credentials", "authentication", "autologin", "sso", "2fa", "gated"],
-                    "translations": {
-                        "zh-CN": {
-                            "title": "测试登录墙后的流程",
-                            "summary": "存储测试账户凭据来测试需要登录的流程（可使用“登录凭据”、项目密钥或 autoLogin 偏好设置），并附 SSO 和 2FA 指南。",
-                            "relativePath": "concepts/testing-login-wall.zh-CN.md"
-                        },
-                        "zh-TW": {
-                            "title": "測試登入牆後的流程",
-                            "summary": "儲存測試帳戶憑證來測試需要登入的流程（可使用「登入憑證」、專案密鑰或 autoLogin 偏好設定），並附上 SSO 與 2FA 指引。",
-                            "relativePath": "concepts/testing-login-wall.zh-TW.md"
-                        }
-                    }
-                },
-                {
-                    "articleId": "project-login-method",
-                    "title": "Setting a Project's Login Method",
-                    "summary": "Set up how a project's tests sign in: store login credentials, connect Gmail inboxes, choose each test's account, and define test roles for multi-user flows.",
-                    "relativePath": "concepts/project-login-method.md",
-                    "order": 8,
-                    "tags": ["login", "credentials", "authentication", "project", "roles", "gmail", "sso"]
-                },
-                {
-                    "articleId": "testing-two-factor-login",
-                    "title": "Testing Two-Factor (2FA) Login",
-                    "summary": "Sign in through emailed codes, magic links, authenticator apps, and texted codes — automatically for accounts Muggle Test creates, or for your own test account after connecting its Gmail inbox or storing its setup key.",
-                    "relativePath": "concepts/testing-two-factor-login.md",
-                    "order": 9,
-                    "tags": ["login", "2fa", "mfa", "otp", "totp", "authenticator", "sms", "magic-link", "gmail", "gated"]
-                },
-                {
-                    "articleId": "pinning-test-account",
-                    "title": "Pinning an Account to a Test",
-                    "summary": "Make a test always sign in as one saved account with Run as, control fresh sessions, and pin from your AI assistant.",
-                    "relativePath": "concepts/pinning-test-account.md",
-                    "order": 10,
-                    "tags": ["login", "pinning", "accounts", "run-as", "session", "credentials"]
-                },
-                {
-                    "articleId": "testing-captcha-wall",
-                    "title": "Testing Behind a CAPTCHA Wall",
-                    "summary": "Test login and sign-up flows through CAPTCHAs — Muggle Test solves the common types automatically.",
-                    "relativePath": "concepts/testing-captcha-wall.md",
-                    "order": 11,
-                    "tags": ["captcha", "recaptcha", "hcaptcha", "signup", "gated", "automation"],
-                    "translations": {
-                        "zh-CN": {
-                            "title": "测试验证码后的流程",
-                            "summary": "测试带验证码的登录和注册流程——Muggle Test 会自动完成常见类型的验证码。",
-                            "relativePath": "concepts/testing-captcha-wall.zh-CN.md"
-                        },
-                        "zh-TW": {
-                            "title": "測試驗證碼後的流程",
-                            "summary": "測試含驗證碼的登入與註冊流程——Muggle Test 會自動完成常見類型的驗證碼。",
-                            "relativePath": "concepts/testing-captcha-wall.zh-TW.md"
-                        }
-                    }
-                },
-                {
                     "articleId": "organization-roles-and-access",
                     "title": "Organization Roles and Project Access",
                     "summary": "How organization roles cascade into project access, how direct and team grants stack with the cascade, and how to look up a member's effective role on a project.",
                     "relativePath": "concepts/organization-roles-and-access.md",
-                    "order": 12,
+                    "order": 6,
                     "tags": ["organization", "roles", "access", "permissions", "cascade", "effective-role", "enterprise"],
                     "translations": {
                         "zh-CN": {
@@ -387,7 +303,7 @@
                     "title": "How Muggle Do Works",
                     "summary": "The autonomous build-test-PR workflow: requirements, implementation, real-browser acceptance tests, a visual PR, and review follow-up.",
                     "relativePath": "concepts/how-muggle-do-works.md",
-                    "order": 13,
+                    "order": 7,
                     "tags": ["muggle-do", "workflow", "automation", "pull-request", "concepts"],
                     "translations": {
                         "zh-CN": {
@@ -405,13 +321,108 @@
             ]
         },
         {
+            "sectionId": "how-to",
+            "label": "How-To Guides",
+            "translations": {
+                "zh-CN": { "label": "操作指南" },
+                "zh-TW": { "label": "操作指南" }
+            },
+            "order": 3,
+            "articles": [
+                {
+                    "articleId": "project-login-method",
+                    "title": "Setting a Project's Login Method",
+                    "summary": "Set up how a project's tests sign in: store login credentials, connect Gmail inboxes, choose each test's account, and define test roles for multi-user flows.",
+                    "relativePath": "how-to/project-login-method.md",
+                    "order": 1,
+                    "tags": ["login", "credentials", "authentication", "project", "roles", "gmail", "sso"]
+                },
+                {
+                    "articleId": "testing-login-wall",
+                    "title": "Testing Behind a Login Wall",
+                    "summary": "Test authenticated flows by storing test-account credentials — Login Credentials, project secrets, or the autoLogin preference — with SSO and 2FA guidance.",
+                    "relativePath": "how-to/testing-login-wall.md",
+                    "order": 2,
+                    "tags": ["login", "credentials", "authentication", "autologin", "sso", "2fa", "gated"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "测试登录墙后的流程",
+                            "summary": "存储测试账户凭据来测试需要登录的流程（可使用“登录凭据”、项目密钥或 autoLogin 偏好设置），并附 SSO 和 2FA 指南。",
+                            "relativePath": "how-to/testing-login-wall.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "測試登入牆後的流程",
+                            "summary": "儲存測試帳戶憑證來測試需要登入的流程（可使用「登入憑證」、專案密鑰或 autoLogin 偏好設定），並附上 SSO 與 2FA 指引。",
+                            "relativePath": "how-to/testing-login-wall.zh-TW.md"
+                        }
+                    }
+                },
+                {
+                    "articleId": "testing-two-factor-login",
+                    "title": "Testing Two-Factor (2FA) Login",
+                    "summary": "Sign in through emailed codes, magic links, authenticator apps, and texted codes — automatically for accounts Muggle Test creates, or for your own test account after connecting its Gmail inbox or storing its setup key.",
+                    "relativePath": "how-to/testing-two-factor-login.md",
+                    "order": 3,
+                    "tags": ["login", "2fa", "mfa", "otp", "totp", "authenticator", "sms", "magic-link", "gmail", "gated"]
+                },
+                {
+                    "articleId": "pinning-test-account",
+                    "title": "Pinning an Account to a Test",
+                    "summary": "Make a test always sign in as one saved account with Run as, control fresh sessions, and pin from your AI assistant.",
+                    "relativePath": "how-to/pinning-test-account.md",
+                    "order": 4,
+                    "tags": ["login", "pinning", "accounts", "run-as", "session", "credentials"]
+                },
+                {
+                    "articleId": "testing-captcha-wall",
+                    "title": "Testing Behind a CAPTCHA Wall",
+                    "summary": "Test login and sign-up flows through CAPTCHAs — Muggle Test solves the common types automatically.",
+                    "relativePath": "how-to/testing-captcha-wall.md",
+                    "order": 5,
+                    "tags": ["captcha", "recaptcha", "hcaptcha", "signup", "gated", "automation"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "测试验证码后的流程",
+                            "summary": "测试带验证码的登录和注册流程——Muggle Test 会自动完成常见类型的验证码。",
+                            "relativePath": "how-to/testing-captcha-wall.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "測試驗證碼後的流程",
+                            "summary": "測試含驗證碼的登入與註冊流程——Muggle Test 會自動完成常見類型的驗證碼。",
+                            "relativePath": "how-to/testing-captcha-wall.zh-TW.md"
+                        }
+                    }
+                },
+                {
+                    "articleId": "testing-payment-wall",
+                    "title": "Testing Behind a Payment Wall",
+                    "summary": "Test checkout with Stripe test mode and test cards — success, decline, and 3D Secure — without charging a real card.",
+                    "relativePath": "how-to/testing-payment-wall.md",
+                    "order": 6,
+                    "tags": ["payment", "stripe", "test-cards", "gated", "checkout", "billing"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "测试付费墙后的流程",
+                            "summary": "使用 Stripe 测试模式和测试卡测试结账流程（成功、被拒和 3D Secure），无需从真实银行卡扣款。",
+                            "relativePath": "how-to/testing-payment-wall.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "測試付費牆後的流程",
+                            "summary": "使用 Stripe 測試模式與測試卡測試結帳流程（成功、遭拒與 3D Secure），不會向真實信用卡收費。",
+                            "relativePath": "how-to/testing-payment-wall.zh-TW.md"
+                        }
+                    }
+                }
+            ]
+        },
+        {
             "sectionId": "mcp",
             "label": "Remote Testing with MCP",
             "translations": {
                 "zh-CN": { "label": "使用 MCP 进行远程测试" },
                 "zh-TW": { "label": "使用 MCP 進行遠端測試" }
             },
-            "order": 3,
+            "order": 4,
             "articles": [
                 {
                     "articleId": "mcp-overview",
@@ -530,7 +541,7 @@
                 "zh-CN": { "label": "使用 MCP 进行本地测试" },
                 "zh-TW": { "label": "使用 MCP 進行本機測試" }
             },
-            "order": 4,
+            "order": 5,
             "articles": [
                 {
                     "articleId": "anthropic-api-key",
@@ -689,7 +700,7 @@
                 "zh-CN": { "label": "使用 API" },
                 "zh-TW": { "label": "使用 API" }
             },
-            "order": 5,
+            "order": 6,
             "articles": [
                 {
                     "articleId": "api-overview",
@@ -740,7 +751,7 @@
                 "zh-CN": { "label": "账单与限制" },
                 "zh-TW": { "label": "帳單與限制" }
             },
-            "order": 6,
+            "order": 7,
             "articles": [
                 {
                     "articleId": "subscription-plans",
@@ -831,7 +842,7 @@
                 "zh-CN": { "label": "故障排除" },
                 "zh-TW": { "label": "疑難排解" }
             },
-            "order": 7,
+            "order": 8,
             "articles": [
                 {
                     "articleId": "common-issues",

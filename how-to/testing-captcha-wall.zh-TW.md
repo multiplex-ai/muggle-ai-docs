@@ -14,7 +14,7 @@ Muggle Test 會在執行過程中偵測驗證碼，並自動完成常見類型�
 
 > 💡 在預備環境中，盡可能停用驗證碼——執行速度更快、也更可靠。在正式環境的測試中則保持啟用，以驗證真實的使用者體驗。
 
-完整的行為說明、支援的類型、備援流程與限制，請參閱[自動處理驗證碼](automated-captcha-handling.md)。
+完整的行為說明、支援的類型、備援流程與限制，請參閱[自動處理驗證碼](concepts/automated-captcha-handling.md)。
 
 ## 指示範例
 
@@ -24,6 +24,6 @@ Muggle Test 會在執行過程中偵測驗證碼，並自動完成常見類型�
 
 | 其他關卡 | 指南 |
 | :------------------------ | :------------------------------------------------------- |
-| 需要登入 | [測試登入牆後的流程](testing-login-wall.md) |
-| 付費牆 / 結帳 | [測試付費牆後的流程](testing-payment-wall.md) |
-| 深入了解驗證碼處理 | [自動處理驗證碼](automated-captcha-handling.md) |
+| 需要登入 | [測試登入牆後的流程](how-to/testing-login-wall.md) |
+| 付費牆 / 結帳 | [測試付費牆後的流程](how-to/testing-payment-wall.md) |
+| 深入了解驗證碼處理 | [自動處理驗證碼](concepts/automated-captcha-handling.md) |

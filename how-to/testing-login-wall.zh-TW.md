@@ -19,11 +19,11 @@ Muggle Test 會使用你儲存在專案中的憑證登入受保護的區域，�
 
 ## SSO 與雙重驗證帳戶
 
-Muggle Test 可以完成透過電子郵件、驗證器應用程式和簡訊傳送的 2FA 驗證碼，詳見 [Testing Two-Factor (2FA) Login](testing-two-factor-login.md)（英文）。自動登入無法完成互動式 SSO 重新導向。
+Muggle Test 可以完成透過電子郵件、驗證器應用程式和簡訊傳送的 2FA 驗證碼，詳見 [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md)（英文）。自動登入無法完成互動式 SSO 重新導向。
 
 | 情況 | 建議 |
 | :------------------------- | :------------------------------------------------------------------------ |
-| 測試帳戶啟用了 2FA | 依照 [Testing Two-Factor (2FA) Login](testing-two-factor-login.md)（英文）進行設定 |
+| 測試帳戶啟用了 2FA | 依照 [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md)（英文）進行設定 |
 | 僅支援 SSO 登入 | 將 Muggle Test 指向允許密碼登入的預備環境 |
 | 帳戶遭鎖定或已過期 | 重設或重新建立測試帳戶 |
 
@@ -33,6 +33,6 @@ Muggle Test 可以完成透過電子郵件、驗證器應用程式和簡訊傳�
 
 | 其他關卡 | 指南 |
 | :------------------------- | :--------------------------------------------------------- |
-| 付費牆 / 結帳 | [測試付費牆後的流程](testing-payment-wall.md) |
-| 登入表單出現驗證碼 | [測試驗證碼後的流程](testing-captcha-wall.md) |
+| 付費牆 / 結帳 | [測試付費牆後的流程](how-to/testing-payment-wall.md) |
+| 登入表單出現驗證碼 | [測試驗證碼後的流程](how-to/testing-captcha-wall.md) |
 | 更多指示範例 | [本機測試範例](local-testing/examples.md) |

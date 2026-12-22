@@ -56,6 +56,6 @@ Stripe 在 [docs.stripe.com/testing](https://docs.stripe.com/testing) 提供完�
 
 | 其他關卡 | 指南 |
 | :-------------------------- | :--------------------------------------------------------- |
-| 應用程式需要先登入 | [測試登入牆後的流程](testing-login-wall.md) |
-| 結帳時出現驗證碼 | [測試驗證碼後的流程](testing-captcha-wall.md) |
+| 應用程式需要先登入 | [測試登入牆後的流程](how-to/testing-login-wall.md) |
+| 結帳時出現驗證碼 | [測試驗證碼後的流程](how-to/testing-captcha-wall.md) |
 | 更多指示範例 | [本機測試範例](local-testing/examples.md) |
