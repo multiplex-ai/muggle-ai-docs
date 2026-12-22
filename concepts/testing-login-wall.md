@@ -19,11 +19,11 @@ Stored credentials are reused across runs, so you set them once. The [`autoLogin
 
 ## SSO and Two-Factor Accounts
 
-Automated sign-in cannot complete an interactive SSO redirect or a one-time 2FA code. For gated flows that normally require these:
+Muggle Test completes emailed, authenticator-app, and texted 2FA codes; see [Testing Two-Factor (2FA) Login](testing-two-factor-login.md). It cannot complete an interactive SSO redirect.
 
 | Situation                  | Recommendation                                                            |
 | :------------------------- | :------------------------------------------------------------------------ |
-| 2FA on the test account    | Disable 2FA on the test account, or use a test environment without it     |
+| 2FA on the test account    | Follow [Testing Two-Factor (2FA) Login](testing-two-factor-login.md)      |
 | SSO-only login             | Point Muggle Test at a staging environment that allows password login     |
 | Locked or expired account  | Reset or recreate the test account                                        |
 
@@ -33,6 +33,7 @@ If sign-in keeps failing, see [Login Keeps Failing](troubleshooting/common-issue
 
 | Other gate                 | Guide                                                       |
 | :------------------------- | :--------------------------------------------------------- |
+| Two-factor sign-in         | [Testing Two-Factor (2FA) Login](testing-two-factor-login.md) |
 | Paywall / checkout         | [Testing Behind a Payment Wall](testing-payment-wall.md)   |
 | Login form shows a CAPTCHA | [Testing Behind a CAPTCHA Wall](testing-captcha-wall.md)   |
 | More example instructions  | [Local Testing Examples](local-testing/examples.md)        |
