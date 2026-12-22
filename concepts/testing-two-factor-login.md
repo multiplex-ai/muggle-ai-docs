@@ -137,5 +137,7 @@ To run these tests in the cloud, switch the test account's second factor to emai
 | Topic                      | Guide                                                    |
 | :------------------------- | :------------------------------------------------------- |
 | Storing test credentials   | [Testing Behind a Login Wall](testing-login-wall.md)     |
+| Project-wide login setup   | [Setting a Project's Login Method](project-login-method.md) |
+| One account per test       | [Pinning an Account to a Test](pinning-test-account.md)  |
 | Login form shows a CAPTCHA | [Testing Behind a CAPTCHA Wall](testing-captcha-wall.md) |
 | More example instructions  | [Local Testing Examples](local-testing/examples.md)      |
