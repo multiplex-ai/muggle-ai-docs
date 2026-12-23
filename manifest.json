@@ -868,6 +868,26 @@
                             "relativePath": "billing/billing-suspension-and-recovery.zh-TW.md"
                         }
                     }
+                },
+                {
+                    "articleId": "topping-up",
+                    "title": "Topping Up and Auto Top-Up",
+                    "summary": "Top up a personal or organization wallet, set up auto top-up, and fix a declined card.",
+                    "relativePath": "billing/topping-up.md",
+                    "order": 5,
+                    "tags": ["billing", "top up", "auto top-up", "tokens", "wallet", "payment method", "declined card", "out of balance"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "充值与自动充值",
+                            "summary": "为个人或组织钱包充值、设置自动充值，以及处理被拒的银行卡。",
+                            "relativePath": "billing/topping-up.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "加值與自動加值",
+                            "summary": "為個人或組織錢包加值、設定自動加值，以及處理遭拒的信用卡。",
+                            "relativePath": "billing/topping-up.zh-TW.md"
+                        }
+                    }
                 }
             ]
         },
