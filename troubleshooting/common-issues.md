@@ -28,8 +28,10 @@ This page lists frequent issues and quick checks to resolve them.
 | Check                | Solution                                               |
 | :------------------- | :----------------------------------------------------- |
 | Base URL correct?    | Verify URL is reachable from public internet           |
-| Credentials current? | Update under **Login Credentials** in project settings |
-| SSO/2FA enabled?     | Point to staging environment without these             |
+| Credentials current? | Update under **Credentials**; see [Setting a Project's Login Method](how-to/project-login-method.md) |
+| 2FA enabled?         | Follow [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md) |
+| SSO-only login?      | Point to a staging environment that allows password login |
+| Wrong account?       | Check the test's **Run as** pin; see [Pinning an Account to a Test](how-to/pinning-test-account.md) |
 | Account locked?      | Reset test account or create new one                   |
 
 ## Pages Not Discovered by Website Scan
