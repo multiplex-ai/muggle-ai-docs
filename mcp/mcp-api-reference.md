@@ -14,6 +14,7 @@ Complete reference for cloud E2E acceptance tools in the `@muggleai/works` packa
 | [PRD File Tools](#prd-file-tools) | Upload and process PRD documents |
 | [iOS App Tools](#ios-app-tools) | Upload iOS simulator builds, run and read iOS tests |
 | [Secret Tools](#secret-tools) | Manage encrypted test credentials |
+| [Login Profile Tools](#login-profile-tools) | Manage the account Muggle Test creates for each lane |
 | [Wallet Tools](#wallet-tools) | Payment methods and credits |
 | [Use Case Tools](#use-case-tools) | Discover, generate, create, and approve use cases |
 | [Test Case Tools](#test-case-tools) | Generate, create, and update test cases |
@@ -652,6 +653,47 @@ Delete a secret.
 
 ---
 
+## Login Profile Tools
+
+Each project lane (`local` or `remote`) has one login profile: the account Muggle Test creates and signs up with, including its own email inbox. See [Testing Two-Factor (2FA) Login](how-to/testing-two-factor-login.md).
+
+### muggle-remote-managed-profile-field-set
+
+Point one field of a lane's login profile at an existing project secret, such as the authenticator (TOTP) setup key of a test account. Creates the lane's next run settings version.
+
+**Input:**
+
+```json
+{
+  "projectId": "proj_abc123",
+  "baseProjectResourcesId": "res_def456",
+  "fieldName": "managed_profile_totp_secret",
+  "secretId": "sec_ghi789",
+  "runEnvironmentType": "remote"
+}
+```
+
+| Field                    | Type   | Required | Description                                                              |
+| :----------------------- | :----- | :------: | :----------------------------------------------------------------------- |
+| `projectId`              | string |    ✓     | Project ID                                                               |
+| `baseProjectResourcesId` | string |    ✓     | Run settings version to build on, usually the one the run executes under |
+| `fieldName`              | string |    ✓     | Profile field: `managed_profile_email`, `managed_profile_first_name`, `managed_profile_last_name`, `managed_profile_date_of_birth`, `managed_profile_username`, `managed_profile_password`, `managed_profile_phone`, or `managed_profile_totp_secret` |
+| `secretId`               | string |    ✓     | Secret holding the field's value                                         |
+| `runEnvironmentType`     | string |          | `remote` (default) or `local`                                            |
+| `workflowRunId`          | string |          | Run that asked for the change; that run moves onto the new version       |
+
+### muggle-remote-managed-profile-regenerate
+
+Replace a lane's login profile with a new identity: a new email, password, and other profile fields. Tests then act as a new account, so data the old account built up is no longer reached.
+
+| Field                | Type   | Required | Description                                                        |
+| :------------------- | :----- | :------: | :----------------------------------------------------------------- |
+| `projectId`          | string |    ✓     | Project ID                                                         |
+| `runEnvironmentType` | string |          | `remote` (default) or `local`                                      |
+| `workflowRunId`      | string |          | Run that asked for the change; that run moves onto the new version |
+
+---
+
 ## Wallet Tools
 
 Wallet tools help set up billing methods and top up credits.
@@ -862,9 +904,15 @@ Generate one or more test cases for a use case from a natural-language prompt.
 
 Update a test case's fields.
 
-| Field        | Type   | Required | Description         |
-| :----------- | :----- | :------: | :------------------ |
-| `testCaseId` | string |    ✓     | Test case to update |
+Pass only the fields to change.
+
+| Field                      | Type           | Required | Description                                                                                  |
+| :------------------------- | :------------- | :------: | :------------------------------------------------------------------------------------------- |
+| `testCaseId`               | string         |    ✓     | Test case to update                                                                          |
+| `pinnedAccount`            | object \| null |          | `{ emailSecretId, passwordSecretId }` of the account the test signs in as; `null` unpins      |
+| `alwaysStartsFreshSession` | boolean        |          | Start every run in a new browser session with nothing signed in                              |
+
+`pinnedAccount` and `alwaysStartsFreshSession` apply from the next script generation, not to existing scripts. See [Pinning an Account to a Test](how-to/pinning-test-account.md).
 
 > Read-only test case tools (`muggle-remote-test-case-list`, `-get`, `-list-by-use-case`) are documented under [Artifact Tools](#artifact-tools).
 

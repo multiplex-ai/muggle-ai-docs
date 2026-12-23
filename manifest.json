@@ -1,6 +1,6 @@
 {
-    "version": "v0.4.0",
-    "lastUpdatedAtUtc": "2026-12-22T00:00:00Z",
+    "version": "v0.4.1",
+    "lastUpdatedAtUtc": "2026-12-23T00:00:00Z",
     "sections": [
         {
             "sectionId": "getting-started",
@@ -335,7 +335,19 @@
                     "summary": "Set up how a project's tests sign in: store login credentials, connect Gmail inboxes, choose each test's account, and define test roles for multi-user flows.",
                     "relativePath": "how-to/project-login-method.md",
                     "order": 1,
-                    "tags": ["login", "credentials", "authentication", "project", "roles", "gmail", "sso"]
+                    "tags": ["login", "credentials", "authentication", "project", "roles", "gmail", "sso"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "设置项目的登录方式",
+                            "summary": "设置项目中测试的登录方式：存储登录凭据、连接 Gmail 收件箱、选择每个测试的账户，并为多用户流程定义测试角色。",
+                            "relativePath": "how-to/project-login-method.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "設定專案的登入方式",
+                            "summary": "設定專案中測試的登入方式：儲存登入憑證、連線 Gmail 收件匣、選擇每個測試的帳戶，並為多使用者流程定義測試角色。",
+                            "relativePath": "how-to/project-login-method.zh-TW.md"
+                        }
+                    }
                 },
                 {
                     "articleId": "testing-login-wall",
@@ -363,7 +375,19 @@
                     "summary": "Sign in through emailed codes, magic links, authenticator apps, and texted codes — automatically for accounts Muggle Test creates, or for your own test account after connecting its Gmail inbox or storing its setup key.",
                     "relativePath": "how-to/testing-two-factor-login.md",
                     "order": 3,
-                    "tags": ["login", "2fa", "mfa", "otp", "totp", "authenticator", "sms", "magic-link", "gmail", "gated"]
+                    "tags": ["login", "2fa", "mfa", "otp", "totp", "authenticator", "sms", "magic-link", "gmail", "gated"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "测试双重验证 (2FA) 登录",
+                            "summary": "通过邮件验证码、魔法链接、身份验证器应用和短信验证码完成登录——Muggle Test 创建的账户自动完成；你自己的测试账户在连接其 Gmail 收件箱或存储其设置密钥后即可完成。",
+                            "relativePath": "how-to/testing-two-factor-login.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "測試雙重驗證 (2FA) 登入",
+                            "summary": "透過電子郵件驗證碼、魔法連結、驗證器應用程式和簡訊驗證碼完成登入——Muggle Test 建立的帳戶自動完成；你自己的測試帳戶在連線其 Gmail 收件匣或儲存其設定金鑰後即可完成。",
+                            "relativePath": "how-to/testing-two-factor-login.zh-TW.md"
+                        }
+                    }
                 },
                 {
                     "articleId": "pinning-test-account",
@@ -371,7 +395,19 @@
                     "summary": "Make a test always sign in as one saved account with Run as, control fresh sessions, and pin from your AI assistant.",
                     "relativePath": "how-to/pinning-test-account.md",
                     "order": 4,
-                    "tags": ["login", "pinning", "accounts", "run-as", "session", "credentials"]
+                    "tags": ["login", "pinning", "accounts", "run-as", "session", "credentials"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "为测试固定账户",
+                            "summary": "通过“运行身份”让测试始终以同一个已保存的账户登录，控制全新会话，并通过 AI 助手固定账户。",
+                            "relativePath": "how-to/pinning-test-account.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "為測試固定帳戶",
+                            "summary": "透過「執行身分」讓測試一律以同一個已儲存的帳戶登入，控制全新工作階段，並透過 AI 助理固定帳戶。",
+                            "relativePath": "how-to/pinning-test-account.zh-TW.md"
+                        }
+                    }
                 },
                 {
                     "articleId": "testing-captcha-wall",
