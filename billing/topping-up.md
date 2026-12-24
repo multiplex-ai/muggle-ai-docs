@@ -25,13 +25,38 @@ When your balance falls below the level, the saved card is charged and the token
 
 ## When an Auto Top-Up Is Declined
 
-A declined card is reported at the moment the charge fails, with the reminder "Your card was declined for the auto top-up."
+A declined card is reported at the moment the charge fails, with the reminder "Your card was declined for the auto top-up." An auto top-up that cannot be attempted, for example because no card is saved, is reported the same way. For an organization, every Owner and Admin is emailed about it, whether or not low-balance emails are switched on.
 
 1. Open **Billing**.
 2. Click **Add Payment Method** and save a working card.
 3. Select that card under **Payment method** and click **Save Settings**.
 
 If your balance is already at zero, top up once by hand as well, so runs can start before the next auto top-up.
+
+## Low-Balance Alerts
+
+A low-balance alert opens when your balance falls below its alert threshold, so you can top up before runs stop. Runs keep working while the balance is low.
+
+| Wallet | Default threshold | Who is alerted |
+| :----- | :---------------- | :------------- |
+| Personal | $2 | You, the wallet owner |
+| Organization | 20% of the most recent purchase, top-up or grant, unless an Owner set a level | Every Owner and Admin |
+
+The alert shows in the notification bell, by email, and in Hagrid: a notice when you open the panel on a project the wallet pays for, and a dot on the launcher while the panel is closed. Each drop below the threshold alerts once; runs that use more tokens while the balance stays low add no new alert. An organization's low-balance email is sent only while the Owner has low-balance emails switched on.
+
+The alert clears when you top the balance back up above the threshold, or lower the threshold below the balance. The next drop alerts again.
+
+### Alert Threshold
+
+The threshold is set in US dollars. Set it, or switch alerts off, in any of three ways:
+
+- **Dashboard:** open **Billing**. For a personal wallet, change the threshold or switch alerts off in the **Low-balance alert** section. For an organization, an Owner sets the level under **Low balance and auto top-up**; the same level triggers auto top-up. Other members see it read-only.
+- **Hagrid:** ask, for example, "Alert me when my balance is below $10". Hagrid asks you to confirm, then sets the threshold of the wallet that pays for the current project. Only the wallet owner, or an Owner for an organization wallet, can change it; anyone else is told who can.
+- **Muggle Works MCP:** your AI assistant calls `muggle-remote-wallet-low-balance-alert-get` to read the threshold and `muggle-remote-wallet-low-balance-alert-update` to change it. Both act on your personal wallet, or, if you are an Owner, on an organization's wallet given its id.
+
+A new threshold takes effect when it is saved: a balance already below it alerts at once, and a balance at or above it clears an open alert.
+
+Switching alerts off stops low-balance alerts only. A declined auto top-up and an empty balance still alert you.
 
 ## Organization Wallets
 
