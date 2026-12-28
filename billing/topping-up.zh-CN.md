@@ -52,7 +52,7 @@
 
 - **控制台：** 打开 **Billing**。个人钱包在 **Low-balance alert** 部分修改阈值或关闭提醒。组织钱包由 Owner 在 **Low balance and auto top-up** 中设置水平，这一水平同时触发自动充值；其他成员只能查看。
 - **Hagrid：** 例如告诉它“当我的余额低于 $10 时提醒我”。Hagrid 会请你确认，然后为当前项目的付费钱包设置阈值。只有钱包所有者（组织钱包则为 Owner）可以修改；其他人会被告知谁可以修改。
-- **Muggle Works MCP：** 你的 AI 助手调用 `muggle-remote-wallet-low-balance-alert-get` 读取阈值，调用 `muggle-remote-wallet-low-balance-alert-update` 修改阈值。两者都作用于你的个人钱包；如果你是 Owner，提供组织 ID 即可作用于该组织的钱包。
+- **Muggle Works MCP：** 你的 AI 助手调用 `muggle-remote-wallet-low-balance-alert-get` 读取个人钱包的阈值，调用 `muggle-remote-organization-wallet-settings-get` 读取组织钱包的阈值（任何成员都可以读取）。修改两者都调用 `muggle-remote-wallet-low-balance-alert-update`；修改组织钱包的阈值需要你是 Owner。
 
 新阈值保存后立即生效：余额已低于新阈值时会立即提醒，余额达到或高于新阈值时，未解除的提醒会随之解除。
 
