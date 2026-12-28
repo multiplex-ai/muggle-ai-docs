@@ -52,7 +52,7 @@
 
 - **主控台：** 開啟 **Billing**。個人錢包在 **Low-balance alert** 區段修改門檻或關閉提醒。組織錢包由 Owner 在 **Low balance and auto top-up** 中設定水準，這個水準同時觸發自動加值；其他成員只能檢視。
 - **Hagrid：** 例如告訴它「當我的餘額低於 $10 時提醒我」。Hagrid 會請你確認，然後為目前專案的付費錢包設定門檻。只有錢包擁有者（組織錢包則為 Owner）可以修改；其他人會被告知誰可以修改。
-- **Muggle Works MCP：** 你的 AI 助理呼叫 `muggle-remote-wallet-low-balance-alert-get` 讀取門檻，呼叫 `muggle-remote-wallet-low-balance-alert-update` 修改門檻。兩者都作用於你的個人錢包；如果你是 Owner，提供組織 ID 即可作用於該組織的錢包。
+- **Muggle Works MCP：** 你的 AI 助理呼叫 `muggle-remote-wallet-low-balance-alert-get` 讀取個人錢包的門檻，呼叫 `muggle-remote-organization-wallet-settings-get` 讀取組織錢包的門檻（任何成員都可以讀取）。修改兩者都呼叫 `muggle-remote-wallet-low-balance-alert-update`；修改組織錢包的門檻需要你是 Owner。
 
 新門檻儲存後立即生效：餘額已低於新門檻時會立即提醒，餘額達到或高於新門檻時，未解除的提醒會隨之解除。
 

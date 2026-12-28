@@ -52,7 +52,7 @@ The threshold is set in US dollars. Set it, or switch alerts off, in any of thre
 
 - **Dashboard:** open **Billing**. For a personal wallet, change the threshold or switch alerts off in the **Low-balance alert** section. For an organization, an Owner sets the level under **Low balance and auto top-up**; the same level triggers auto top-up. Other members see it read-only.
 - **Hagrid:** ask, for example, "Alert me when my balance is below $10". Hagrid asks you to confirm, then sets the threshold of the wallet that pays for the current project. Only the wallet owner, or an Owner for an organization wallet, can change it; anyone else is told who can.
-- **Muggle Works MCP:** your AI assistant calls `muggle-remote-wallet-low-balance-alert-get` to read the threshold and `muggle-remote-wallet-low-balance-alert-update` to change it. Both act on your personal wallet, or, if you are an Owner, on an organization's wallet given its id.
+- **Muggle Works MCP:** your AI assistant reads your personal wallet's threshold with `muggle-remote-wallet-low-balance-alert-get` and an organization's with `muggle-remote-organization-wallet-settings-get`, which any member can use. It changes either with `muggle-remote-wallet-low-balance-alert-update`; for an organization's wallet, you must be an Owner.
 
 A new threshold takes effect when it is saved: a balance already below it alerts at once, and a balance at or above it clears an open alert.
 
