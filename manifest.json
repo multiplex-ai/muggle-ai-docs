@@ -1,6 +1,6 @@
 {
-    "version": "v0.4.1",
-    "lastUpdatedAtUtc": "2026-12-23T00:00:00Z",
+    "version": "v0.4.2",
+    "lastUpdatedAtUtc": "2026-12-29T00:00:00Z",
     "sections": [
         {
             "sectionId": "getting-started",
@@ -586,6 +586,26 @@
                     "relativePath": "local-testing/anthropic-api-key.md",
                     "order": 8,
                     "tags": ["model", "llm", "anthropic", "api-key", "billing", "local"]
+                },
+                {
+                    "articleId": "docker",
+                    "title": "Run Muggle Works in Docker",
+                    "summary": "Build a Linux Docker image that runs full Muggle Works with Studio headless, for any MCP client or agent on your machine or in CI.",
+                    "relativePath": "local-testing/docker.md",
+                    "order": 9,
+                    "tags": ["docker", "container", "ci", "headless", "linux", "mcp", "api-key", "github-actions", "local"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "在 Docker 中运行 Muggle Works",
+                            "summary": "构建一个以无头方式运行 Studio 的完整 Muggle Works Linux Docker 镜像，供你本地或 CI 中的任何 MCP 客户端或智能体使用。",
+                            "relativePath": "local-testing/docker.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "在 Docker 中執行 Muggle Works",
+                            "summary": "建置一個以無頭方式執行 Studio 的完整 Muggle Works Linux Docker 映像檔，供你本機或 CI 中的任何 MCP 用戶端或代理程式使用。",
+                            "relativePath": "local-testing/docker.zh-TW.md"
+                        }
+                    }
                 },
                 {
                     "articleId": "overview",
