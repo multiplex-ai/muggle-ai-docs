@@ -195,6 +195,14 @@ jobs:
             -d "{\"projectId\": \"${PROJECT_ID}\", \"exportFormat\": \"html\", \"channels\": []}"
 ```
 
+## iOS App Builds
+
+在 GitHub Actions 中執行 [iOS 模擬器測試](mcp/ios-app-testing.md)時，請使用 [iOS 工作流程範例（英文）](https://github.com/multiplex-ai/muggle-ai-docs/blob/main/mcp/mcp-cicd-integration.md#ios-app-builds)。將範例儲存到 `.github/workflows/muggle-ios.yml`。
+
+1. 在存放庫的 **Secrets** 中新增 `MUGGLE_AI_API_KEY`，在 **Variables** 中新增 `MUGGLE_PROJECT_ID`。
+2. 依照你的應用程式修改 Xcode scheme、`BUNDLE_ID`、`DEVICE_TYPE` 和 `TASK`，再提交工作流程。
+3. 等待執行結束。只有 `verdict` 為 `passed` 時，工作才應通過。可用 `GET /v1/protected/ios-pool/runs/{runId}/steps` 查看步驟和螢幕截圖。
+
 ## Azure DevOps 與 GitLab CI
 
 這兩個平台都遵循上方所示的三階段模式：**觸發 → 等待 `runBatchId` → 輪詢 `/run-batch/{id}/summary` → 計算通過率**。

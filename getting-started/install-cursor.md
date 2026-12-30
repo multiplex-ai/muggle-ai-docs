@@ -1,51 +1,53 @@
-# Muggle Test in Cursor
+# Check a page with Muggle Test in Cursor
 
-Install the Muggle Works package to let Cursor use your site in a real browser and fix what breaks. Requires Node.js 22 or later.
+Install Muggle Works, then check one heading in a real browser. You can start without changing any code.
 
 ## Install
+
+In a terminal, check for Node.js 22 or later.
+
+```bash
+node --version
+```
+
+Install in the terminal. The installer registers Muggle in supported clients it detects.
 
 ```bash
 npm install -g @muggleai/works
 ```
 
-The postinstall writes the `muggle` MCP server into `~/.cursor/mcp.json` and syncs the `muggle-*` skills into `~/.cursor/skills/`. Restart Cursor.
-
-## Setup
-
-```bash
-muggle init
-```
-
-`muggle init` explains how the harness works, saves your preferences, and offers to install the pull-request walkthrough check. Then confirm the install is healthy:
+Restart your client, then run both checks in the terminal.
 
 ```bash
 muggle doctor
+muggle host list
 ```
 
-If something is broken, run `muggle setup --force`.
+Check the runner and sign-in status. If the runner is missing, run `muggle setup --force`. Check the host list before adding a server yourself.
+
+Look for the `muggle` server in Cursor’s MCP settings. The installer updates `~/.cursor/mcp.json` and copies skills to `~/.cursor/skills/`. If you installed Cursor later, run `muggle host install --host cursor` and restart Cursor.
+
+## Before the first run
+
+1. Start your app and open its folder in your agent. Check that the page opens on your computer. No app yet? [Try the sample project](getting-started/hands-on-workshop.md).
+2. Sign in to Muggle when prompted in the browser. If the app itself requires login, use a [separate test account](how-to/testing-login-wall.md). Keep passwords out of prompts.
+3. Confirm the project and address. Review [preferences](local-testing/preferences.md) for publishing results, screenshots and pull requests. To set preferences in a terminal, run `muggle init`. Adding the CI check is optional.
+4. The browser runs on your computer. Model calls use Muggle AI credit by default. Review [model choices](local-testing/model-sources.md) before running.
 
 ## First Test
 
-Ask Cursor's agent to run the `muggle-test` skill:
+Replace the URL and heading with your own. Send the request in the agent.
 
-> "Use muggle-test to test my changes"
+```
+Use muggle-test-feature-local to open http://localhost:3000 and confirm that the heading “Welcome” is visible. Show the result and screenshot. Leave the code unchanged.
+```
 
-`muggle-test` detects your changes (local diff, branch, or PR), maps them to the user flows they affect, and drives a real browser through those flows on localhost or a preview URL.
+Open the run result and find “Welcome” in the final screenshot. If the page never opened, [check the address and port](troubleshooting/site-not-reachable.md). If the text differs, inspect the first unexpected step. Confirm the expected text before trying again.
 
-## Fixing What Breaks
+Once the script is ready, ask your agent to **replay the same saved case**. Compare the two screenshots. You can repeat the check after a change.
 
-Ask Cursor's agent to run the `muggle-do` skill with your request:
+## Check a change or request a build
 
-> "Use muggle-do to add a logout button to the header"
+For an existing diff, use `muggle-test` to check affected journeys. To make a change, request a [build](concepts/how-muggle-do-works.md) with `muggle-do` and describe the expected result. If a design pull request opens, review and merge it to approve the build. After unit tests, the implementation pull request opens before browser checks finish. Wait for the walkthrough and screenshots.
 
-`muggle-do` takes a request from requirements to a pull request: it builds the change, runs the unit tests, runs browser acceptance on the affected flows, repairs failures, and opens the PR with screenshots attached.
-
-## Sign-In
-
-The first protected call opens a browser with a verification code. Sign in, and the call continues. Credentials persist in `~/.muggle-ai/`. To sign in ahead of time, run `muggle login`.
-
-## Next Steps
-
-- **[Agent Skills](local-testing/skills.md)** — Every skill and when to use it
-- **[Local Testing Setup](local-testing/setup.md)** — MCP configuration options and CLI commands
-- **[Common Issues](troubleshooting/common-issues.md)** — Fixes for frequent problems
+[Browse agent skills](local-testing/skills.md) · [Troubleshoot setup](troubleshooting/common-issues.md)

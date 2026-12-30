@@ -1,59 +1,37 @@
-# When Muggle Test Can't Reach Your Site
+# When Muggle Test can't reach your site
 
-Muggle Test runs your tests in a browser in our cloud. That browser can only open addresses that are reachable from the public internet. If your project points at an address that only opens on your own machine or network, such as `http://localhost:3000`, `http://192.168.1.20:8080` or `http://myapp.local`, the tests can't reach it.
-
-There are two ways around it.
-
-## On This Page
-
-| Section | Description |
-| :------ | :---------- |
-| [Test on Your Own Machine](#test-on-your-own-machine) | Run the same checks locally with Muggle Works |
-| [Change Your Project's Address](#change-your-projects-address) | Point the project at a public address, step by step |
-| [Getting More Help](#getting-more-help) | Support channels |
+Check the scheme, host and port in your project's URL. The cloud browser needs a publicly reachable address. If the page only opens on your computer, private network or VPN, use the local browser. You can keep the site private.
 
 ## Test on Your Own Machine
 
-Muggle Works runs the same checks in a browser on your machine, where your local address opens. Install it in your coding agent, then ask the agent to **"test my changes"**.
+[Choose your coding agent](getting-started/mcp-quickstart.md) and install Muggle Works on a computer that can open the app. Replace the address and heading with yours.
 
-| Coding agent | Install guide |
-| :----------- | :------------ |
-| Claude Code  | [Install: Claude Code](getting-started/install-claude-code.md) |
-| Codex        | [Install: Codex](getting-started/install-codex.md) |
-| Cursor       | [Install: Cursor](getting-started/install-cursor.md) |
-| Grok Build   | [Install: Grok Build](getting-started/install-grok-build.md) |
+> Use Muggle to open http://localhost:3000 and confirm that the heading “Welcome” is visible. Show the result and the screenshot. Leave the code unchanged.
+
+Compare the screenshot with the heading you expected. If the browser cannot connect, confirm the app is running and that the address opens on the same computer.
 
 ## Change Your Project's Address
 
-Use this when your app also runs at a public address, such as a staging site or a preview link.
+If the app also has a public staging or preview URL, check which tests will move before saving. A case under the old address keeps its path, so `http://localhost:3000/checkout` becomes `https://staging.example.com/checkout`. Tests aimed at a different site keep their target.
 
-1. Sign in to the [Muggle Test dashboard](https://www.muggle-ai.com/muggleTestV0/dashboard).
-2. In the sidebar, click **Projects**, then click your project's name. If a tour pops up, click **Skip**.
+1. Sign in and open [Projects](https://muggle-ai.com/muggleTestV0/dashboard/projects). Select the project name.
 
-   ![The Projects page lists your projects](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/projects-list.jpg)
+   ![List of saved projects](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/projects-list.jpg)
 
-3. In the project header, click **Project Details**.
+2. Select **Project Details** in the header.
 
-   ![The project header with the Project Details button next to the project name](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/project-details-button.jpg)
+   ![Project Details next to the project name](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/project-details-button.jpg)
 
-4. Under **Project Information**, replace the **Project URL** with the public address, for example `https://staging.example.com`.
+3. Under **Project Information**, enter the public address in **Project URL**.
 
-   ![The Project Details dialog with the Project URL field under Project Information](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/project-url-field.jpg)
+   ![Project URL field](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/project-url-field.jpg)
 
-5. Click **Save**.
-6. To check, click **Project Details** again: the **Project URL** shows the new address.
+4. Select **Save**. Reopen **Project Details** and check the new address.
 
-   ![Project Details reopened, showing the new Project URL](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/project-url-saved.jpg)
+   ![Saved project address](https://raw.githubusercontent.com/multiplex-ai/muggle-ai-docs/main/troubleshooting/images/site-not-reachable/project-url-saved.jpg)
 
-Use cases and tests whose address sits under the old one move to the new address and keep their paths: a test of `http://localhost:3000/checkout` becomes a test of `https://staging.example.com/checkout`. A test you pointed at another address on purpose keeps it. The next time a moved test runs, it opens the public address.
-
-If the public address sits behind a sign-in, add a test account under **Credentials** in the same project header so the tests can get in.
+If the site requires sign-in, [set up a test account](how-to/project-login-method.md). [Run one case](getting-started/quickstart-running-tests.md) and check that the first screenshot shows the intended site.
 
 ## Getting More Help
 
-| Resource                  | When to Use                     |
-| :------------------------ | :------------------------------ |
-| **In-app chat**           | Quick questions, account issues |
-| **support@muggle-ai.com** | Detailed technical issues       |
-
-Include your project ID and the address you tried, so we can check what our cloud sees.
+Use in-app chat or email **support@muggle-ai.com** with your project ID and the address you tried. Remove private query parameters and credentials first.

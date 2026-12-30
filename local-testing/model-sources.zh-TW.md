@@ -4,14 +4,14 @@ Studio 是執行你本機測試的瀏覽器引擎，它會呼叫 AI 模型來選
 
 ## 來源
 
+執行 `muggle llm-source --json` 查看目前版本支援的選項。首次執行建議選擇 **Muggle AI credit**。本機瀏覽器也能使用託管模型。登入後可將案例儲存在專案中。雲端執行一律使用 Muggle AI 額度。
+
 | 來源 | 模型 | 付費者 | 狀態 |
 | :----- | :---- | :------- | :----- |
 | Token 錢包（預設） | Muggle 指定的模型 | 從你的 Token 錢包扣除 | ✅ 可用 |
 | 本機或自行託管模型 | 你的相容 OpenAI 端點 | 你自己——不會從你的 Token 錢包扣除任何費用 | ✅ `@muggleai/works` 5.11.0 以上版本可用 |
-| 你自己的 Anthropic API 金鑰 | Muggle 指定的模型，使用你的金鑰 | 由 Anthropic 向你收費 | 尚未推出 |
-| Claude Pro 或 Max 訂閱 | — | — | ❌ 不提供——請參閱[常見問題](#faq) |
-
-模型來源僅適用於在你電腦上進行的執行。雲端 E2E 執行一律使用 Muggle 指定的模型與你的 Token 錢包。
+| 你自己的 Anthropic API 金鑰 | Muggle 指定的模型，使用你的金鑰 | 由 Anthropic 向你收費 | 若可選 |
+| Your Claude Code | Claude Code | Claude 方案上限 | 若可選 |
 
 ## 本機或自行託管模型
 
@@ -127,16 +127,7 @@ muggle llm-source --use local-model --base-url http://localhost:11434/v1 --model
 
 ## 常見問題
 
-**我可以使用自己的 Claude Pro 或 Max 訂閱嗎？**
-目前不行。Anthropic 的條款禁止第三方產品處理訂閱憑證：「Anthropic 不允許第三方開發人員在自己的應用程式中提供 Claude.ai 登入，也不允許代表其使用者透過 Free、Pro 或 Max 方案的憑證轉送請求」，而且開發人員「不得收集、儲存或中介 Claude.ai 憑證或工作階段權杖」（[Claude Code 法律與法規遵循](https://code.claude.com/docs/en/legal-and-compliance)）。Muggle Test 絕不會要求你登入 Claude 或提供工作階段權杖。
-
-相同條款允許你以自己的訂閱登入未經修改的 Claude Code。不過，Muggle Test 的模型呼叫目前並不會透過它執行。
-
-**我可以使用自己的 Anthropic API 金鑰嗎？**
-目前還不行。相關支援仍在開發中，尚未包含在任何已發布的 `@muggleai/works` 版本中。
-
-**本機模型適用於雲端 E2E 執行嗎？**
-不適用。雲端 E2E 執行一律使用 Muggle 指定的模型與你的 Token 錢包。
+僅在目前版本提供 **Your Claude Code** 且本機已登入 Claude Code 時選擇此項。請勿在提示中貼上工作階段權杖。如需由模型供應商直接計費，請參閱[使用 Anthropic API 金鑰](local-testing/anthropic-api-key.md)。
 
 ## 後續步驟
 

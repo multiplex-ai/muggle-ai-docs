@@ -1,24 +1,24 @@
 # MCP 安裝
 
-Muggle Test MCP 套件只需安裝一次，就能透過單一整合式伺服器同時支援**雲端 E2E 執行**與**本機執行**。
+首次執行請先[選擇程式助理](getting-started/mcp-quickstart.md)。本頁供手動設定時查閱。如果外掛程式可用，請跳過全域安裝和手動註冊。
 
 ## 本頁內容
 
 | 章節 | 說明 |
 | :------ | :---------- |
-| [套件總覽](#package-overview) | 套件內含的項目 |
-| [快速安裝](#quick-install) | 為 Claude Code、Cursor 或 Antigravity 安裝 |
-| [部署選項](#deployment-options) | 託管閘道與本機安裝比較 |
-| [用戶端設定](#client-configuration) | 各平台的 MCP 設定方式 |
-| [工具選擇](#tool-selection) | 使用旗標限制工具範圍 |
-| [CLI 指令](#cli-commands) | 可用的命令列工具 |
-| [環境變數](#environment-variables) | 自訂行為 |
-| [身分驗證](#authentication) | 裝置碼流程與 API 金鑰 |
-| [驗證安裝](#verifying-installation) | 確認一切正常運作 |
-| [架構](#architecture) | 各元件如何搭配運作 |
-| [資料儲存](#data-storage) | 本機資料的存放位置 |
-| [疑難排解](#troubleshooting) | 常見問題與解決方法 |
-| [後續步驟](#next-steps) | 延伸閱讀 |
+| [套件總覽](#套件總覽) | 套件內含的項目 |
+| [快速安裝](#快速安裝) | 為 Claude Code、Cursor 或 Antigravity 安裝 |
+| [部署選項](#部署選項) | 託管閘道與本機安裝比較 |
+| [用戶端設定](#用戶端設定) | 各平台的 MCP 設定方式 |
+| [工具選擇](#工具選擇) | 使用旗標限制工具範圍 |
+| [CLI 指令](#cli-指令) | 可用的命令列工具 |
+| [環境變數](#環境變數) | 自訂行為 |
+| [身分驗證](#身分驗證) | 裝置碼流程與 API 金鑰 |
+| [驗證安裝](#驗證安裝-1) | 確認一切正常運作 |
+| [架構](#架構) | 各元件如何搭配運作 |
+| [資料儲存](#資料儲存) | 本機資料的存放位置 |
+| [疑難排解](#疑難排解) | 常見問題與解決方法 |
+| [後續步驟](#後續步驟) | 延伸閱讀 |
 
 ## 套件總覽
 
@@ -147,24 +147,6 @@ muggle doctor
 
 驗證方式：執行 `muggle doctor`，確認「Cursor MCP Config」顯示為通過。
 
-**選填：新增 API 金鑰以使用雲端功能**
-
-編輯 `~/.cursor/mcp.json` 以新增環境變數：
-
-```json
-{
-  "mcpServers": {
-    "muggle": {
-      "command": "muggle",
-      "args": ["serve"],
-      "env": {
-        "MCP_API_KEY": "mai_sk_your_api_key_here"
-      }
-    }
-  }
-}
-```
-
 ### Antigravity
 
 編輯 `~/.gemini/antigravity/mcp_config.json`（或開啟 Agent 面板 → **MCP Servers** → **Manage MCP Servers** → **View raw config**）：
@@ -175,22 +157,6 @@ muggle doctor
     "muggle": {
       "command": "muggle",
       "args": ["serve"]
-    }
-  }
-}
-```
-
-**使用 API 金鑰（用於雲端功能）：**
-
-```json
-{
-  "mcpServers": {
-    "muggle": {
-      "command": "muggle",
-      "args": ["serve"],
-      "env": {
-        "MCP_API_KEY": "mai_sk_your_api_key_here"
-      }
     }
   }
 }
@@ -210,10 +176,7 @@ muggle doctor
   "mcpServers": {
     "muggle": {
       "command": "muggle",
-      "args": ["serve"],
-      "env": {
-        "MCP_API_KEY": "mai_sk_your_api_key_here"
-      }
+      "args": ["serve"]
     }
   }
 }
@@ -264,14 +227,11 @@ muggle doctor
 
 | 變數 | 必填 | 說明 | 預設值 |
 | :------- | :------: | :---------- | :------ |
-| `MCP_API_KEY` | 否* | 你的 Muggle Test API 金鑰 | - |
+| `MUGGLE_API_KEY` | 否* | 你的 Muggle Test API 金鑰 | - |
 | `PROMPT_SERVICE_BASE_URL` | 否 | 覆寫 API 端點 | 正式環境網址 |
 | `ELECTRON_APP_PATH` | 否 | 自訂瀏覽器引擎路徑 | 自動下載 |
 | `LOG_LEVEL` | 否 | 記錄詳細程度 | `info` |
 
-*使用雲端功能時需要 API 金鑰。本機測試不需身分驗證即可運作。
-
----
 
 ## 身分驗證
 
@@ -287,12 +247,7 @@ muggle doctor
 
 ### 選項 B：手動設定 API 金鑰
 
-1. 登入 [Muggle Test 儀表板](https://www.muggle-ai.com)
-2. 前往 **設定** → **API 金鑰**
-3. 建立並複製你的 API 金鑰
-4. 將其加入你的 MCP 設定
-
----
+在瀏覽器中登入後即可使用已儲存的專案。無人值守執行 `muggle serve` 時，透過金鑰管理工具提供 `MUGGLE_API_KEY`，或將金鑰透過管線傳入 `muggle login --api-key-stdin`。環境變數優先於已儲存的登入資訊。如果金鑰過期，請移除舊值並重新啟動用戶端，再重新登入。託管閘道使用 `x-api-key` 標頭。請勿在聊天中傳送金鑰或提交到程式碼存放庫。
 
 ## 驗證安裝
 
@@ -300,7 +255,7 @@ muggle doctor
 
 | 平台 | 驗證方式 |
 | :------- | :------------ |
-| **Claude Code** | 執行 `/muggle:status` |
+| **Claude Code** | 執行 `/muggle:muggle-status` |
 | **Cursor** | 重新啟動 Cursor，然後提問：**「檢查 Muggle Test 狀態」** |
 | **Antigravity** | 重新啟動 Antigravity，然後提問：**「檢查 Muggle Test 狀態」** |
 | **Claude Desktop** | 重新啟動應用程式，然後提問：**「檢查 Muggle Test 狀態」** |
@@ -311,31 +266,7 @@ muggle doctor
 
 ## 架構
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        Your Computer                                │
-│                                                                     │
-│  ┌────────────────┐          ┌─────────────────────────────────┐   │
-│  │ Cursor or      │  spawns  │ @muggleai/works                   │   │
-│  │ Claude Desktop │─────────►│ (runs as child process)         │   │
-│  │                │          │                                 │   │
-│  │                │  stdin   │ Local Tools → Browser Engine    │   │
-│  │ "Test my app"  │─────────►│ Cloud Tools → Muggle API        │   │
-│  │                │          │                                 │   │
-│  │                │  stdout  │ Returns results                 │   │
-│  │ ◄──────────────│──────────│                                 │   │
-│  └────────────────┘          └─────────────────────────────────┘   │
-│                                          │                         │
-└──────────────────────────────────────────│─────────────────────────┘
-                                           │ HTTPS (cloud tools only)
-                                           ▼
-                              ┌─────────────────────────┐
-                              │ Muggle Test Platform    │
-                              │ (promptservice.muggle-ai.com)│
-                              └─────────────────────────┘
-```
-
----
+本機用戶端在你的電腦上啟動 Muggle Works。託管閘道在雲端執行，無法開啟 localhost。
 
 ## 資料儲存
 

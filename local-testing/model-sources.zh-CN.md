@@ -4,14 +4,14 @@ Studio 是运行你本地测试的浏览器引擎，它会调用 AI 模型来选
 
 ## 来源
 
+运行 `muggle llm-source --json` 查看当前版本支持的选项。首次运行建议选择 **Muggle AI credit**。本地浏览器也能使用托管模型。登录后可将用例保存在项目中。云端运行始终使用 Muggle AI 额度。
+
 | 来源 | 模型 | 付费方 | 状态 |
 | :----- | :---- | :------- | :----- |
 | Token 钱包（默认） | Muggle 指定的模型 | 从你的 Token 钱包中扣除 | ✅ 可用 |
 | 本地或自托管模型 | 你的 OpenAI 兼容端点 | 你自己——不会从你的 Token 钱包中扣除任何费用 | ✅ 在 `@muggleai/works` 5.11.0 及更高版本中可用 |
-| 你自己的 Anthropic API 密钥 | Muggle 指定的模型，使用你的密钥 | 由 Anthropic 向你收费 | 尚未发布 |
-| Claude Pro 或 Max 订阅 | — | — | ❌ 不提供——参见[常见问题](#faq) |
-
-模型来源仅适用于在你计算机上进行的运行。云端 E2E 运行始终使用 Muggle 指定的模型和你的 Token 钱包。
+| 你自己的 Anthropic API 密钥 | Muggle 指定的模型，使用你的密钥 | 由 Anthropic 向你收费 | 若可选 |
+| Your Claude Code | Claude Code | Claude 套餐限额 | 若可选 |
 
 ## 本地或自托管模型
 
@@ -127,16 +127,7 @@ muggle llm-source --use local-model --base-url http://localhost:11434/v1 --model
 
 ## 常见问题
 
-**我可以使用自己的 Claude Pro 或 Max 订阅吗？**
-目前不行。Anthropic 的条款禁止第三方产品处理订阅凭据：“Anthropic 不允许第三方开发者在其自己的应用中提供 Claude.ai 登录，也不允许代表其用户通过 Free、Pro 或 Max 套餐的凭据转发请求”，并且开发者“不得收集、存储或中转 Claude.ai 凭据或会话令牌”（[Claude Code 法律与合规](https://code.claude.com/docs/en/legal-and-compliance)）。Muggle Test 绝不会要求你登录 Claude 或提供会话令牌。
-
-同一条款允许你使用自己的订阅登录未经修改的 Claude Code。但 Muggle Test 的模型调用目前并不经由它运行。
-
-**我可以使用自己的 Anthropic API 密钥吗？**
-暂时不行。相关支持正在开发中，尚未包含在任何已发布的 `@muggleai/works` 版本中。
-
-**本地模型适用于云端 E2E 运行吗？**
-不适用。云端 E2E 运行始终使用 Muggle 指定的模型和你的 Token 钱包。
+仅在当前版本提供 **Your Claude Code** 且本机已登录 Claude Code 时选择此项。请勿在提示词中粘贴会话令牌。若要由模型提供商直接计费，请参阅[使用 Anthropic API 密钥](local-testing/anthropic-api-key.md)。
 
 ## 后续步骤
 

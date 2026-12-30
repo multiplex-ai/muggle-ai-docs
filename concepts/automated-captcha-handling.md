@@ -53,7 +53,7 @@ If a CAPTCHA cannot be solved automatically (e.g., unsupported type or service u
 
 | Recommendation                          | Reason                                                  |
 | :-------------------------------------- | :------------------------------------------------------ |
-| Test on staging with CAPTCHAs disabled  | Faster test execution when protection isn't needed      |
+| Keep CAPTCHA enabled in staging | Check the same verification step your visitors see |
 | Use automated handling for production   | Validates the real user experience including CAPTCHAs   |
 | Review failed CAPTCHA steps             | May indicate new CAPTCHA types or configuration issues  |
 

@@ -4,14 +4,14 @@ Studio, the browser engine that runs your local tests, calls an AI model to choo
 
 ## Sources
 
+Run `muggle llm-source --json` to see the choices supported by your version. For a first run choose **Muggle AI credit**. A local browser can use a hosted model. Sign in to keep cases in your project. Cloud runs always use Muggle AI credit.
+
 | Source | Model | Who pays | Status |
 | :----- | :---- | :------- | :----- |
 | Token wallet (default) | Muggle's designated models | Debited from your token wallet | ✅ Available |
 | Local or self-hosted model | Your OpenAI-compatible endpoint | You — nothing is debited from your token wallet | ✅ Available in `@muggleai/works` 5.11.0 and later |
-| Your own Anthropic API key | Muggle's designated models, on your key | Anthropic bills you | Not yet released |
-| Claude Pro or Max subscription | — | — | ❌ Not offered — see [FAQ](#faq) |
-
-The source applies only to runs on your computer. Cloud E2E runs always use Muggle's designated models and your token wallet.
+| Your own Anthropic API key | Muggle's designated models, on your key | Anthropic bills you | If listed |
+| Your Claude Code | Claude Code | Claude plan limits | If listed |
 
 ## Local or Self-Hosted Model
 
@@ -127,16 +127,7 @@ Errors from your endpoint can appear after the prefix `Failed to check or debit 
 
 ## FAQ
 
-**Can I use my Claude Pro or Max subscription?**
-Not today. Anthropic's terms bar third-party products from handling subscription credentials: "Anthropic does not permit third-party developers to offer Claude.ai login into their own applications, or to route requests through Free, Pro, or Max plan credentials on behalf of their users," and developers "may not collect, store, or intermediate Claude.ai credentials or session tokens" ([Claude Code legal and compliance](https://code.claude.com/docs/en/legal-and-compliance)). Muggle Test never asks for a Claude sign-in or session token.
-
-The same terms let you sign in to the unmodified Claude Code with your own subscription. Muggle Test's model calls do not currently run through it.
-
-**Can I use my own Anthropic API key?**
-Not yet. Support is in development and not in any released version of `@muggleai/works`.
-
-**Does a local model apply to cloud E2E runs?**
-No. Cloud E2E runs always use Muggle's designated models and your token wallet.
+Only select **Your Claude Code** if your version offers it and you have signed in to Claude Code on this computer. Never paste session tokens into a prompt. For direct provider billing, see [Use your Anthropic API key](local-testing/anthropic-api-key.md).
 
 ## Next Steps
 

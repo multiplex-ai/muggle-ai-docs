@@ -1,82 +1,62 @@
-# What You Can Do with Muggle Works
+# What you can do with Muggle Works
 
-Every task on the path from install to daily use, with the skill or command for each. Where the table says **Ask your agent**, describe the task in plain English and your agent uses the listed Muggle tools.
+[Check one page first](getting-started/mcp-quickstart.md) or [try the sample project](getting-started/hands-on-workshop.md). Use the table when you know which task comes next.
 
-```mermaid
-flowchart LR
-    install["Install"] --> project["Set up a project"]
-    project --> test["Test and build"]
-    test --> pr["Pull request"]
-    pr --> automate["Automate"]
-    automate --> maintain["Maintain"]
-    maintain --> test
-```
+Copy the command for your agent. In Cursor and Grok Build, ask the agent to use the named skill. With other MCP clients, describe the task and the result you expect.
 
 ## Install
 
-| Task | Use |
-| :--- | :-- |
-| Install Muggle Works | [Claude Code](getting-started/install-claude-code.md), [Codex](getting-started/install-codex.md), [Cursor](getting-started/install-cursor.md), [Grok Build](getting-started/install-grok-build.md), or [other MCP clients](getting-started/install-other-mcp-clients.md) |
-| Save your preferences and add the CI check | `/minit` |
-| Sign in | `/mlogin`, or sign in when the first protected call opens your browser |
-| Confirm the install is healthy | `/mstatus` |
+[Claude Code](getting-started/install-claude-code.md) · [Codex](getting-started/install-codex.md) · [Cursor](getting-started/install-cursor.md) · [Grok Build](getting-started/install-grok-build.md) · [Windsurf / MCP](getting-started/install-other-mcp-clients.md)
 
-## Project Setup
+| Task | Claude Code | Codex | Cursor / Grok Build |
+| :--- | :--- | :--- | :--- |
+| Check the installation | `/muggle:muggle-status` | `$muggle:muggle-status` | `muggle-status` |
+| Sign in to Muggle | `/muggle:muggle-login` | `$muggle:muggle-login` | `muggle-login` |
+| Save preferences and optionally add CI | `/muggle:muggle-init` | `$muggle:muggle-init` | `muggle-init` |
 
-| Task | Use |
-| :--- | :-- |
-| Import existing tests, PRDs, or specs | `/mimport` |
-| Scan a live site for test cases | **Ask your agent** (`muggle-remote-workflow-start-website-scan`) |
-| Store test logins | **Ask your agent** (`muggle-remote-secret-create`); see [Testing Behind a Login Wall](how-to/testing-login-wall.md) |
+## Project setup
 
-## Testing and Building
+| Task | Claude Code | Codex | Cursor / Grok Build |
+| :--- | :--- | :--- | :--- |
+| Create a project | `/muggle:muggle-project-create` | `$muggle:muggle-project-create` | `muggle-project-create` |
+| Import existing tests | `/muggle:muggle-test-import` | `$muggle:muggle-test-import` | `muggle-test-import` |
+| Import requirements | `/muggle:muggle-prd-import` | `$muggle:muggle-prd-import` | `muggle-prd-import` |
 
-| Task | Use |
-| :--- | :-- |
-| Start your local services | `/mtestprep` |
-| Test your recent changes | `/mtest` |
-| Test one flow on localhost | `/mtestlocal` |
-| Run the whole suite | **Ask your agent** (`muggle-remote-workflow-start-test-script-replay-bulk`) |
-| Build a change and open a pull request | `/mdo` |
+## Testing and building
 
-## Pull Requests
+| Task | Claude Code | Codex | Cursor / Grok Build |
+| :--- | :--- | :--- | :--- |
+| Check local services | `/muggle:muggle-test-prepare` | `$muggle:muggle-test-prepare` | `muggle-test-prepare` |
+| Check one local journey without editing code | `/muggle:muggle-test-feature-local` | `$muggle:muggle-test-feature-local` | `muggle-test-feature-local` |
+| Test an existing diff | `/muggle:muggle-test` | `$muggle:muggle-test` | `muggle-test` |
+| Open a local run result | `/muggle:muggle-run-view` | `$muggle:muggle-run-view` | `muggle-run-view` |
+| Flag an incorrect step | `/muggle:muggle-feedback` | `$muggle:muggle-feedback` | `muggle-feedback` |
+| Generate missing scripts | `/muggle:muggle-test-regenerate-missing` | `$muggle:muggle-test-regenerate-missing` | `muggle-test-regenerate-missing` |
+| Request a code change and pull request | `/muggle:muggle-do` | `$muggle:muggle-do` | `muggle-do` |
 
-| Task | Use |
-| :--- | :-- |
-| Post screenshots and results to a pull request | `/mpr` |
-| Have reviews, red CI, and a stale base handled for you | `/mprfollowup` |
-| Fail pull requests with a missing or failed walkthrough | `/mci` |
+## Pull requests
 
-## Automation
+| Task | Claude Code | Codex | Cursor / Grok Build |
+| :--- | :--- | :--- | :--- |
+| Post results with screenshots | `/muggle:muggle-pr-visual-walkthrough` | `$muggle:muggle-pr-visual-walkthrough` | `muggle-pr-visual-walkthrough` |
+| Follow up on reviews and CI | `/muggle:muggle-pr-followup` | `$muggle:muggle-pr-followup` | `muggle-pr-followup` |
+| Install the CI walkthrough check | `/muggle:muggle-ci-install` | `$muggle:muggle-ci-install` | `muggle-ci-install` |
 
-| Task | Use |
-| :--- | :-- |
-| Run tests from your CI pipeline | [MCP CI/CD Integration](mcp/mcp-cicd-integration.md) |
-| Plan a test schedule | **Ask your agent** (`muggle-remote-recommend-schedule`) |
+## Account and maintenance
 
-## Test Maintenance
+| Task | Claude Code | Codex | Cursor / Grok Build |
+| :--- | :--- | :--- | :--- |
+| Check a balance or review top-up options | `/muggle:muggle-billing` | `$muggle:muggle-billing` | `muggle-billing` |
+| Change preferences | `/muggle:muggle-preferences` | `$muggle:muggle-preferences` | `muggle-preferences` |
+| Repair an installation | `/muggle:muggle-repair` | `$muggle:muggle-repair` | `muggle-repair` |
+| Update Muggle Works | `/muggle:muggle-upgrade` | `$muggle:muggle-upgrade` | `muggle-upgrade` |
+| Remove old runner versions | `/muggle:muggle-cleanup` | `$muggle:muggle-cleanup` | `muggle-cleanup` |
+| Sign out | `/muggle:muggle-logout` | `$muggle:muggle-logout` | `muggle-logout` |
 
-| Task | Use |
-| :--- | :-- |
-| Flag a script or step that did the wrong thing | `/mfeedback` |
-| Generate scripts for test cases without one | `/mregen` |
-| Edit or delete a test case | **Ask your agent** (`muggle-remote-test-case-update`, `muggle-remote-test-case-delete`) |
-| Open the results of a local run | `/mrun` |
+## Other tasks
 
-## Account and Team
+Ask your agent to scan a site you can test, edit a case, run a suite or suggest a schedule. Confirm the scope and credit before starting bulk runs. Use a [dedicated test login](how-to/testing-login-wall.md) for protected pages. Keep credentials out of chat.
 
-| Task | Use |
-| :--- | :-- |
-| Add funds to your wallet | **Ask your agent** (`muggle-remote-wallet-topup`) |
-| Invite teammates | **Organization → Members**; see [Enterprise Organizations](billing/enterprise-organizations.md) |
-
-## Upkeep
-
-| Task | Use |
-| :--- | :-- |
-| Change how Muggle behaves | `/mprefs` |
-| Fix a broken install | `/mrepair`; see [Common Issues](troubleshooting/common-issues.md) |
-| Update to the latest version | `/mupgrade` |
-| Remove old runner versions | `/mcleanup` |
-| Sign out | `/mlogout` |
-| Find any other command | `/muggle` |
+- [Run tests from CI](mcp/mcp-cicd-integration.md)
+- [Invite teammates under Organization → Members](billing/enterprise-organizations.md)
+- [Resolve a setup problem](troubleshooting/common-issues.md)

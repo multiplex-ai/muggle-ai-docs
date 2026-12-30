@@ -4,13 +4,22 @@ Muggle AI（muggle-ai.com）協助你**更快交付，符合你的品味，且�
 
 在 Muggle Test 中，這個迴圈會在真實瀏覽器中使用你的 Web 應用程式，探索使用者流程，依據日常語言描述產生可重播的測試腳本，並檢查註冊、結帳、儀表板等功能是否正常運作——同時附上螢幕截圖作為佐證。
 
+## 試著執行一項測試
+
+| 你手邊有 | 從這裡開始 |
+| :--- | :--- |
+| 郵件中的報告或測試連結 | [開啟報告](getting-started/open-a-report.md)，查看已儲存的螢幕截圖，複查修正結果。 |
+| 可從網際網路存取的網站或預覽網址 | [執行一項網站測試](getting-started/quickstart-running-tests.md)，核准一條使用者旅程，在雲端重播一個測試案例。 |
+| 在本機或內部網路執行的應用程式 | [選擇程式設計代理程式](getting-started/mcp-quickstart.md)，在能存取應用程式的電腦上執行瀏覽器。 |
+| 還沒有專案 | [試用範例專案](getting-started/hands-on-workshop.md)，先測試本機網頁，再嘗試修改。 |
+
 ## 本頁內容
 
 | 章節 | 說明 |
 | :------ | :---------- |
-| [何時使用 Muggle Test](#when-to-use-muggle-test) | Muggle Test 能派上用場的情境 |
-| [你會得到什麼](#what-you-get) | 自動探索的流程、測試腳本、報告 |
-| [如何融入你的工作流程](#how-it-fits-into-your-workflow) | 開發、預備與正式環境 |
+| [何時使用 Muggle Test](#何時使用-muggle-test) | Muggle Test 能派上用場的情境 |
+| [你會得到什麼](#你會得到什麼) | 自動探索的流程、測試腳本、報告 |
+| [如何融入你的工作流程](#如何融入你的工作流程) | 開發、預備與正式環境 |
 
 ## 何時使用 Muggle Test
 

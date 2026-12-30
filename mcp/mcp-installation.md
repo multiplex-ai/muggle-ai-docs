@@ -1,6 +1,6 @@
 # MCP Installation
 
-The Muggle Test MCP package provides a unified server for both **cloud E2E runs** and **local runs** through a single installation.
+For a first run, [choose your coding agent](getting-started/mcp-quickstart.md). Use this reference for manual setup. If your plugin works, skip the global install and manual registration.
 
 ## On This Page
 
@@ -147,24 +147,6 @@ No manual config needed — install via the plugin system:
 
 To verify: run `muggle doctor` and check that "Cursor MCP Config" shows as passing.
 
-**Optional: Add an API key for cloud features**
-
-Edit `~/.cursor/mcp.json` to add environment variables:
-
-```json
-{
-  "mcpServers": {
-    "muggle": {
-      "command": "muggle",
-      "args": ["serve"],
-      "env": {
-        "MCP_API_KEY": "mai_sk_your_api_key_here"
-      }
-    }
-  }
-}
-```
-
 ### Antigravity
 
 Edit `~/.gemini/antigravity/mcp_config.json` (or open the Agent panel → **MCP Servers** → **Manage MCP Servers** → **View raw config**):
@@ -175,22 +157,6 @@ Edit `~/.gemini/antigravity/mcp_config.json` (or open the Agent panel → **MCP 
     "muggle": {
       "command": "muggle",
       "args": ["serve"]
-    }
-  }
-}
-```
-
-**With API key (for cloud features):**
-
-```json
-{
-  "mcpServers": {
-    "muggle": {
-      "command": "muggle",
-      "args": ["serve"],
-      "env": {
-        "MCP_API_KEY": "mai_sk_your_api_key_here"
-      }
     }
   }
 }
@@ -210,10 +176,7 @@ Edit your Claude Desktop configuration:
   "mcpServers": {
     "muggle": {
       "command": "muggle",
-      "args": ["serve"],
-      "env": {
-        "MCP_API_KEY": "mai_sk_your_api_key_here"
-      }
+      "args": ["serve"]
     }
   }
 }
@@ -264,14 +227,11 @@ By default, the server enables **all tools** (both local and cloud). Use flags t
 
 | Variable | Required | Description | Default |
 | :------- | :------: | :---------- | :------ |
-| `MCP_API_KEY` | No* | Your Muggle Test API key | - |
+| `MUGGLE_API_KEY` | No | Your Muggle Test API key | - |
 | `PROMPT_SERVICE_BASE_URL` | No | Override API endpoint | Production URL |
 | `ELECTRON_APP_PATH` | No | Custom browser engine path | Auto-downloaded |
 | `LOG_LEVEL` | No | Logging verbosity | `info` |
 
-*API key is required for cloud features. Local testing works without authentication.
-
----
 
 ## Authentication
 
@@ -287,12 +247,7 @@ Let your AI assistant help you authenticate:
 
 ### Option B: Manual API Key
 
-1. Log in to [Muggle Test Dashboard](https://www.muggle-ai.com)
-2. Navigate to **Settings** → **API Keys**
-3. Create and copy your API key
-4. Add to your MCP configuration
-
----
+Sign in through the browser to use your saved projects. For unattended runs with `muggle serve`, supply `MUGGLE_API_KEY` through a secret manager or pipe a key into `muggle login --api-key-stdin`. An environment key overrides the saved login. Remove an expired value and restart the client before signing in again. The hosted gateway uses the `x-api-key` header. Keep keys out of chat and version control.
 
 ## Verifying Installation
 
@@ -300,7 +255,7 @@ After configuring your MCP client:
 
 | Platform | How to verify |
 | :------- | :------------ |
-| **Claude Code** | Run `/muggle:status` |
+| **Claude Code** | Run `/muggle:muggle-status` |
 | **Cursor** | Restart Cursor, then ask: **"Check the Muggle Test status"** |
 | **Antigravity** | Restart Antigravity, then ask: **"Check the Muggle Test status"** |
 | **Claude Desktop** | Restart the app, then ask: **"Check the Muggle Test status"** |
@@ -311,31 +266,7 @@ If you see errors, run `muggle doctor` to diagnose.
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        Your Computer                                │
-│                                                                     │
-│  ┌────────────────┐          ┌─────────────────────────────────┐   │
-│  │ Cursor or      │  spawns  │ @muggleai/works                   │   │
-│  │ Claude Desktop │─────────►│ (runs as child process)         │   │
-│  │                │          │                                 │   │
-│  │                │  stdin   │ Local Tools → Browser Engine    │   │
-│  │ "Test my app"  │─────────►│ Cloud Tools → Muggle API        │   │
-│  │                │          │                                 │   │
-│  │                │  stdout  │ Returns results                 │   │
-│  │ ◄──────────────│──────────│                                 │   │
-│  └────────────────┘          └─────────────────────────────────┘   │
-│                                          │                         │
-└──────────────────────────────────────────│─────────────────────────┘
-                                           │ HTTPS (cloud tools only)
-                                           ▼
-                              ┌─────────────────────────┐
-                              │ Muggle Test Platform    │
-                              │ (promptservice.muggle-ai.com)│
-                              └─────────────────────────┘
-```
-
----
+The local client starts Muggle Works on your computer. The hosted gateway runs in the cloud and cannot open localhost.
 
 ## Data Storage
 

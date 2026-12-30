@@ -4,7 +4,7 @@ Preferences control how Muggle Test behaves during testing — whether it reuses
 
 ## Setting Values
 
-Ask your AI assistant, or use the `/muggle:preferences` skill:
+Ask your AI assistant, or use the `/muggle:muggle-preferences` skill:
 
 > "Show my muggle preferences"
 >
@@ -43,7 +43,7 @@ A few preferences use a different value set, noted in the table.
 | `autoUseWorktree` | always / ask / never | ask | Create a git worktree to isolate non-trivial work |
 | `autoRebase` | always / ask / never | ask | Rebase onto the default branch before running dev servers or tests |
 | `autoCleanup` | always / ask / never | ask | After a PR merges, remove the worktree, delete branches, clear artifacts |
-| `autoE2ETest` | always / ask | always | Run E2E acceptance at the end of every `/muggle:do` cycle |
+| `autoE2ETest` | always / ask | always | Run E2E acceptance at the end of every `/muggle:muggle-do` cycle |
 
 ## Resetting
 

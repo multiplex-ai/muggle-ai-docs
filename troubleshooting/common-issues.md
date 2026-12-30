@@ -1,6 +1,15 @@
 # Common Issues & Fixes
 
-This page lists frequent issues and quick checks to resolve them.
+If you received a link, [open your saved report](getting-started/open-a-report.md). For a new check, start with [one website test](getting-started/quickstart-running-tests.md). A run that stops before reaching the feature cannot confirm a defect in it.
+
+| What you see | What to try |
+| :--- | :--- |
+| The scan cannot open the site | Check the scheme, host and port. [Run locally or correct the saved URL](troubleshooting/site-not-reachable.md). |
+| The first step is a sign-in screen | Set up a [test login](how-to/testing-login-wall.md). Check support for [verification codes](how-to/testing-two-factor-login.md) or [CAPTCHA](how-to/testing-captcha-wall.md). Keep secrets out of prompts. |
+| The wallet or plan prevents a run | Check [limits](billing/quotas-and-limits.md) and [billing status](billing/billing-suspension-and-recovery.md) for the current workspace. If the balance is too low, [review top-up options](billing/topping-up.md). |
+| Recording failed | Check the starting page, account and instructions. Correct them and regenerate the script before replaying. |
+| Replay failed | Find the first unexpected screen. Check the URL and test data. If the problem repeats with the correct setup, share what you expected, what happened and a screenshot of that step. |
+| The check passed | Compare the final screenshot with the expected screen. Keep the case to replay after a change. |
 
 ## On This Page
 
@@ -115,23 +124,11 @@ This page lists frequent issues and quick checks to resolve them.
 
 ## CAPTCHA Blocking Tests
 
-**Symptoms:**
-
-- Tests fail on pages with CAPTCHA challenges
-- Agent requests user intervention for CAPTCHA
-
-**Diagnosis & Solutions:**
-
-| Check                       | Solution                                                              |
-| :-------------------------- | :-------------------------------------------------------------------- |
-| Supported CAPTCHA type?     | See [Automated CAPTCHA Handling](concepts/automated-captcha-handling.md) for supported types |
-| Slider or audio CAPTCHA?    | These are not yet supported; consider testing on staging without them |
-| New CAPTCHA implementation? | Contact support with details about the CAPTCHA type                   |
-| Frequent CAPTCHA triggers?  | Your test account may be flagged; try a new account or whitelist IP   |
-
-**Tip:** If possible, disable CAPTCHAs on your staging environment for faster, more reliable test execution.
+Keep login protections enabled. [Check which challenges are supported](how-to/testing-captcha-wall.md) and review the [CAPTCHA guide](concepts/automated-captcha-handling.md). If a supported challenge blocks the run, send support the run ID and challenge type.
 
 ## MCP & Local Testing Issues
+
+Check the [guide for your agent](getting-started/mcp-quickstart.md) first. In Claude Code use `/muggle:muggle-status`. In Codex use `$muggle:muggle-status`. The terminal commands below assume the global CLI. With a plugin alone, replace `muggle` with `npx -y @muggleai/works`, for example `npx -y @muggleai/works doctor`.
 
 ### Electron-app Not Found
 
@@ -147,7 +144,6 @@ This page lists frequent issues and quick checks to resolve them.
 | Installation complete? | Run `muggle doctor` to check status |
 | Download failed? | Run `muggle setup` to retry |
 | Network blocked? | Check firewall/proxy settings |
-| Custom binary? | Set `ELECTRON_APP_PATH` environment variable |
 
 ### Download Failed with 404
 
@@ -162,7 +158,6 @@ This page lists frequent issues and quick checks to resolve them.
 | :---- | :------- |
 | Release published? | Check [releases page](https://github.com/multiplex-ai/muggle-ai-works/releases) |
 | Version mismatch? | Ensure package version matches available releases |
-| Development version? | Build from source (see [setup docs](local-testing/setup.md)) |
 
 ### MCP Tools Not Appearing
 
@@ -175,7 +170,6 @@ This page lists frequent issues and quick checks to resolve them.
 
 | Check | Solution |
 | :---- | :------- |
-| Package installed? | Run `npm list -g @muggleai/works` |
 | Config correct? | Verify JSON syntax in your platform's config file |
 | Client restarted? | Restart your MCP client after config changes |
 | Node version? | Ensure Node.js 22+ is installed |
@@ -198,19 +192,7 @@ This page lists frequent issues and quick checks to resolve them.
 
 ### Authentication Issues
 
-**Symptoms:**
-
-- "Not authenticated" errors
-- Cloud features unavailable
-
-**Diagnosis & Solutions:**
-
-| Check | Solution |
-| :---- | :------- |
-| Auth status? | Run `muggle status` to check |
-| Credentials expired? | Run `muggle login` to re-authenticate |
-| API key configured? | Set `MCP_API_KEY` in your MCP config |
-| Network issues? | Check firewall/proxy settings |
+Sign in to Muggle AI in the browser when prompted, or run `muggle login`. Your app’s [test login](how-to/project-login-method.md) is separate. For unattended `muggle serve`, supply `MUGGLE_API_KEY` from a secret store or use `muggle login --api-key-stdin`. A stale environment value can override a saved sign-in. Check the proxy and firewall if sign-in cannot connect. The [remote gateway](mcp/mcp-installation.md) uses the `x-api-key` header. Never paste secrets into a prompt or support ticket.
 
 ## Getting More Help
 

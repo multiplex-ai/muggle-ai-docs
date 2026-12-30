@@ -1,128 +1,34 @@
-# Quickstart: Running Your First Tests
+# Run one website check
 
-This guide walks you from zero to your first successful test run in a few minutes.
+Can a visitor open Pricing and see the plan names? Use that question for your first check, or choose a similar read-only journey on your site. If you already received a test link, [open your report](getting-started/open-a-report.md) and use the saved tests.
 
-## Overview
+## Before you start
 
-```mermaid
-flowchart LR
-    A["1. Create Project"] --> B["2. Website Scan"]
-    B --> C["3. Generate Tests"]
-    C --> D["4. Run Tests"]
-    D --> E["5. Review Results"]
-```
+- Choose a site you have permission to test. The cloud browser needs a publicly reachable URL. For localhost, a VPN or an internal site, [run locally](getting-started/mcp-quickstart.md) on a computer with access.
+- Scanning and running tests use tokens. Check the project owner’s balance under **Billing** before you start.
+- Keep login protections enabled. Start with a public page or [set up a test account](how-to/testing-login-wall.md) for a protected page.
 
-## Step 1: Create a Project
+## Record a journey and replay one case
 
-1. Go to **Dashboard → Projects → New Project**
-2. Enter the **base URL** of the environment you want to test
-3. Optionally add **login credentials** for authenticated flows
+1. [Open website setup](https://muggle-ai.com/muggleTestV0/dashboard/projects/create/website?quickStart=1). Sign in if prompted. Check the address and select **Start the scan**. In the full setup form, choose website testing if asked. You can skip project context and leave login details blank for a public page. If scanning has started, find your project under [Projects](https://muggle-ai.com/muggleTestV0/dashboard/projects).
+2. In **User Journeys**, approve one candidate that opens Pricing and checks the plan names. Approval starts generating test cases and scripts. One journey may produce several cases. If no candidate matches, [describe the journey](concepts/generating-from-instructions.md) and include the names you expect to see.
+3. Open **Test Cases**, expand the journey and select one case with a ready script. Choose **Run tests (1)**, under **Actions** on mobile. A successful recording can already show a pass. Replaying checks whether the saved steps work again.
+4. Open the latest run for that case. Look for the expected plan names in the final screenshot. A screenshot of the homepage alone cannot establish that Pricing opened. For a project summary, open **Test Report**.
+5. After the next change, select the same case and run it again. Compare the same step in both runs before deciding whether the change worked.
 
-### Recommendations
+## Read the result
 
-| Setting           | Recommendation                                        |
-| :---------------- | :---------------------------------------------------- |
-| **Environment**   | Use a stable staging environment                      |
-| **2FA / CAPTCHA** | Disable on test environment for reliable automation   |
-| **Test account**  | Create a dedicated account with necessary permissions |
+| What you see | What to try |
+| :--- | :--- |
+| The scan cannot open the site | Check the scheme, host and port. [Run locally or correct the saved URL](troubleshooting/site-not-reachable.md). |
+| The first step is a sign-in screen | Set up a [test login](how-to/testing-login-wall.md). Check support for [verification codes](how-to/testing-two-factor-login.md) or [CAPTCHA](how-to/testing-captcha-wall.md). Keep secrets out of prompts. |
+| The wallet or plan prevents a run | Check [limits](billing/quotas-and-limits.md) and [billing status](billing/billing-suspension-and-recovery.md) for the current workspace. If the balance is too low, [review top-up options](billing/topping-up.md). |
+| Recording failed | Check the starting page, account and instructions. Correct them and regenerate the script before replaying. |
+| Replay failed | Find the first unexpected screen. Check the URL and test data. If the problem repeats with the correct setup, share what you expected, what happened and a screenshot of that step. |
+| The check passed | Compare the final screenshot with the expected screen. Keep the case to replay after a change. |
 
-## Step 2: Add Use Cases
+An incomplete run alone cannot establish a product defect. For more help, [troubleshoot a run](troubleshooting/common-issues.md).
 
-You have two options to populate your project with test scenarios:
+## Expand coverage
 
-### Option A: Website Scan (Automatic Discovery)
-
-Start a **Website Scan** to let the AI agent explore your site and discover key user flows.
-
-| Flow Type        | Examples                           |
-| :--------------- | :--------------------------------- |
-| Authentication   | Login, logout, password reset      |
-| CRUD operations  | Create, read, update, delete items |
-| Search & filters | Search bars, faceted navigation    |
-| Dashboards       | Analytics, reports, admin panels   |
-
-### Option B: Upload PRD (From Documentation)
-
-If you have existing requirements documents, upload them to extract test scenarios automatically.
-
-1. Click **Add Use Cases from PRD**
-2. Upload your PRD file (PDF, DOC, DOCX, or TXT)
-3. Wait for AI to extract scenarios
-4. Review and approve the generated use cases
-
-| When to Use PRD Upload              | Benefit                         |
-| :---------------------------------- | :------------------------------ |
-| You have detailed requirements docs | Faster than manual entry        |
-| Testing specific features           | Focused test coverage           |
-| Onboarding a new project            | Leverage existing documentation |
-
-See [Uploading PRD Files](concepts/prd-upload.md) for detailed guidance.
-
-### Option C: Generate from Instruction
-
-Describe what you want to test in plain language and let AI generate use cases.
-
-1. Click **Add Use Case** and select **Generate from Instruction**
-2. Write a description of the user flow (e.g., "User logs in, views dashboard, and updates profile")
-3. Click **Generate Preview**
-4. Review and edit the generated use case
-5. Click **Add to test plan**
-
-See [Generating from Instructions](concepts/generating-from-instructions.md) for detailed guidance.
-
-### Managing Discovered Flows
-
-| Action         | When to Use                        |
-| :------------- | :--------------------------------- |
-| **Rename**     | Match your domain language         |
-| **Disable**    | Exclude flows you don't care about |
-| **Prioritize** | Mark critical business flows       |
-
-## Step 3: Generate and Run Tests
-
-1. Select the flows you care about most
-2. Click **Generate Tests**
-3. When scripts are ready, click **Run All**
-
-### What Happens During a Run
-
-| Step          | Description                                 |
-| :------------ | :------------------------------------------ |
-| Browser opens | Real browser environment launches           |
-| Steps execute | Each action in the script runs sequentially |
-| Validation    | Assertions check expected outcomes          |
-| Capture       | Screenshots and logs saved for debugging    |
-
-## Step 4: Review Results
-
-Once runs complete, open the **Report** tab for your project.
-
-### Filtering Results
-
-| Filter         | Use Case                         |
-| :------------- | :------------------------------- |
-| **Status**     | Show only passed or failed tests |
-| **Flow name**  | Focus on specific user journeys  |
-| **Date range** | Compare results over time        |
-
-### Investigating Failures
-
-For each failing step, you can see:
-
-| Information       | Purpose                         |
-| :---------------- | :------------------------------ |
-| **Action**        | Exact step that failed          |
-| **Screenshot**    | Visual state at failure time    |
-| **Error message** | Technical details for debugging |
-| **Page URL**      | Where the failure occurred      |
-
-## Next Steps
-
-| Goal                        | Resource                                                                    |
-| :-------------------------- | :-------------------------------------------------------------------------- |
-| Understand the architecture | [How Muggle Test Works](concepts/how-muggle-test-works.md)               |
-| Generate from instructions  | [Generating from Instructions](concepts/generating-from-instructions.md) |
-| Upload requirements docs    | [Uploading PRD Files](concepts/prd-upload.md)                            |
-| Test file upload features   | [Workflow Files](concepts/workflow-files.md)                             |
-| Automate via API            | [Running Tests via API](api/running-tests-via-api.md)                    |
-| Use AI assistants           | [MCP Quickstart](mcp-quickstart.md)                                         |
+[Upload requirements](concepts/prd-upload.md) to propose more journeys or [provide files for an upload test](concepts/workflow-files.md). Once a check is useful on every release, [schedule runs or connect CI](mcp/mcp-cicd-integration.md). You can also [start runs through the API](api/running-tests-via-api.md).

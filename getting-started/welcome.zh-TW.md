@@ -1,52 +1,18 @@
-# 歡迎使用 Muggle Test
+# 先驗證使用者能否完成一件事
 
-Muggle AI（muggle-ai.com）協助你**更快交付，符合你的品味，且不破壞任何東西**。我們打造了一個驗收迴圈：它代你使用你的產品，並讓你的 AI 為任何出錯之處負責，因此你只需審閱已完成的工作。你的品味設定檔會套用到每一個專案、代理程式和平台。我們自己的團隊借助 Muggle Works（我們的 AI 代理程式框架），**每天合併的 pull request 從 3 個增加到 37 個**。
+選擇一個看得見的結果。例如，訪客開啟價格頁後，應該能看到各方案的名稱。Muggle Test 會記錄步驟和螢幕截圖，方便你檢查結果，並在變更後重複測試同一條使用者旅程。
 
-本頁可協助你依照想完成的事，找到合適的文件。
+| 你手邊有 | 從這裡開始 |
+| :--- | :--- |
+| 郵件中的報告或測試連結 | [開啟報告](getting-started/open-a-report.md)，查看已儲存的螢幕截圖，複查修正結果。 |
+| 可從網際網路存取的網站或預覽網址 | [執行一項網站測試](getting-started/quickstart-running-tests.md)，核准一條使用者旅程，在雲端重播一個測試案例。 |
+| 在本機或內部網路執行的應用程式 | [選擇程式設計代理程式](getting-started/mcp-quickstart.md)，在能存取應用程式的電腦上執行瀏覽器。 |
+| 還沒有專案 | [試用範例專案](getting-started/hands-on-workshop.md)，先測試本機網頁，再嘗試修改。 |
 
-## 從這裡開始：選擇你的角色
+已登入？[開啟已儲存的專案](https://muggle-ai.com/muggleTestV0/dashboard/projects)，查看掃描進度或尋找測試。遇到問題時，[從出錯的第一步開始排查](troubleshooting/common-issues.md)。
 
-| 你的角色 | 最佳起點 |
-| :-------- | :------------------ |
-| **開發人員** | [開發人員快速入門](quickstart-by-role.md#developers)——本機測試、CI/CD 整合 |
-| **Vibe Coder** | [Vibe Coder 快速入門](quickstart-by-role.md#vibe-coders)——AI 助理整合、快速驗證 |
-| **產品團隊** | [產品團隊快速入門](quickstart-by-role.md#product-team)——PRD 上傳、報告審閱 |
+## 選擇工作方式
 
-## 快速導覽
+你可以直接在控制台測試公開網站，無須安裝外掛程式。[Muggle Works](getting-started/mcp-quickstart.md) 將程式設計代理程式連接到 Muggle Test，讓你在合併程式碼前驗證變更並查看瀏覽器截圖。
 
-| 如果你想…… | 從這裡開始 |
-| :---------------- | :--------- |
-| 了解 Muggle Test 是什麼 | [Muggle Test 總覽](overview.md) |
-| 執行你的第一批測試 | [快速入門：執行測試](quickstart-running-tests.md) |
-| 測試 localhost 應用程式 | [本機測試安裝與設定](local-testing/setup.md) |
-| 了解架構 | [Muggle Test 的運作方式](concepts/how-muggle-test-works.md) |
-| 透過 API 整合 | [API 總覽](api/api-overview.md) |
-| 使用 AI 助理（MCP） | [MCP 快速入門](mcp-quickstart.md) |
-| 解決問題 | [常見問題](troubleshooting/common-issues.md) |
-
-## 建議閱讀路徑
-
-```mermaid
-flowchart LR
-    A["1. 總覽<br/><i>Muggle Test 是什麼？</i>"] --> B["2. 快速入門<br/><i>執行你的第一批測試</i>"]
-    B --> C{"接下來呢？"}
-    C -->|"深入了解"| D["運作方式"]
-    C -->|"自動化"| E["API 整合"]
-    C -->|"AI 助理"| F["MCP Gateway"]
-
-    style A fill:#e3f2fd
-    style B fill:#e8f5e9
-```
-
-## 文件章節
-
-| 章節 | 內容 |
-| :------------------------- | :--------------------------------------------------------- |
-| **入門** | 新手上路、快速入門指南 |
-| **核心概念** | 架構，以及探索與測試的運作方式 |
-| **使用 MCP 進行遠端測試** | 透過 AI 助理測試預覽、預備與正式環境 |
-| **使用 MCP 進行本機測試** | 直接從你的 AI 助理測試 localhost 應用程式 |
-| **使用 API** | 身分驗證、端點、整合範例 |
-| **疑難排解** | 常見問題與解決方法 |
-
-使用側邊欄的搜尋功能直接跳到主題，或瀏覽左側的各個章節。
+查看[各角色的範例](getting-started/quickstart-by-role.md)或了解 [Muggle Test 的運作方式](getting-started/overview.md)。如需自動化，請參考[持續整合](mcp/mcp-cicd-integration.md)或 [API](api/api-overview.md)。

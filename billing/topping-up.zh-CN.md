@@ -72,5 +72,5 @@
 
 | 主题 | 指南 |
 | :--- | :--- |
-| 余额低于零时如何补足 | [配额与限制](billing/quotas-and-limits.zh-CN.md#overdraft) |
+| 余额低于零时如何补足 | [配额与限制](billing/quotas-and-limits.zh-CN.md#透支) |
 | 套餐赠送额度与购买的 Token | [订阅套餐](billing/subscription-plans.zh-CN.md) |
