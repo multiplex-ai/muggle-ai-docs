@@ -7,7 +7,7 @@ Studio, the browser engine that runs your local tests, calls an AI model to choo
 | Source | Model | Who pays | Status |
 | :----- | :---- | :------- | :----- |
 | Token wallet (default) | Muggle's designated models | Debited from your token wallet | ✅ Available |
-| Local or self-hosted model | Your OpenAI-compatible endpoint | You — nothing is debited from your token wallet | ✅ Available in `@muggleai/works` 5.11.0 and later |
+| Local or self-hosted model | Your OpenAI-compatible endpoint | You for model calls; your token wallet only for advanced feature invocations | ✅ Available in `@muggleai/works` 5.11.0 and later |
 | Your own Anthropic API key | Muggle's designated models, on your key | Anthropic bills you | Not yet released |
 | Claude Pro or Max subscription | — | — | ❌ Not offered — see [FAQ](#faq) |
 
@@ -96,7 +96,8 @@ Your AI assistant can read `preferences.json`. If your endpoint needs a key, set
 
 - **Image check.** Before a run's first model call, Studio sends your model a small image. If that request fails, the run stops.
 - **No cloud fallback.** If your endpoint is unreachable or returns an error, the run fails. Studio never switches to Muggle's models.
-- **Billing.** Calls served by your endpoint are not debited from your token wallet.
+- **Billing.** Calls served by your endpoint are not debited from your token wallet. Besides the backend's agents, the only per-use charges are advanced feature invocations: each CAPTCHA solve that returns a token, test inbox read that returns a message and SMS read on the shared number that returns a message costs 5,000 tokens, whatever the model source ([Subscription Plans](billing/subscription-plans.md)).
+- **Out of tokens.** When your wallet has no tokens left, a step that needs an advanced feature stops, naming the feature, the 5,000 tokens it needs and where to top up. The test's result is inconclusive, not a failure of your app. Steps on your own model are not affected.
 
 ### Data Handling
 
@@ -108,7 +109,7 @@ A local model does not take Muggle Test offline. These still reach Muggle:
 - Your projects and test cases, and the scripts a run records
 - Run results, when you or your AI assistant publish them
 - Usage telemetry from Studio and the Muggle CLI
-- Muggle's test inboxes, phone numbers and captcha solving, when a test uses them
+- Muggle's test inboxes, phone numbers and captcha solving, when a test uses them; each use is an advanced feature invocation
 
 The site you test is reached as usual.
 
@@ -123,7 +124,7 @@ Errors from your endpoint can appear after the prefix `Failed to check or debit 
 | `Model "<id>" does not accept image input: 404 …` | The endpoint does not serve that id | Use an id from `<base URL>/models` |
 | `Model "<id>" does not accept image input` with any other cause | The model has no vision support | Switch to a vision model |
 | Requests time out | Slow model or hardware | Set `MUGGLE_LLM_TIMEOUT_MS` to `300000` |
-| Runs still debit your token wallet | `llmEnv` placed inside `preferences`, `MUGGLE_LLM_PROVIDER` not `local`, or `@muggleai/works` older than 5.11.0 | Run `muggle llm-source` again, or upgrade |
+| Model calls still debit your token wallet | `llmEnv` placed inside `preferences`, `MUGGLE_LLM_PROVIDER` not `local`, or `@muggleai/works` older than 5.11.0 | Run `muggle llm-source` again, or upgrade |
 
 ## FAQ
 
