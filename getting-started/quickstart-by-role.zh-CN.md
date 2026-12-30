@@ -1,101 +1,34 @@
 # 按角色快速入门
 
-选择你的角色，查看借助 Muggle Test 最快获得价值的路径。
+已有报告？[打开已保存的测试](getting-started/open-a-report.md)。还没有网站？[试用示例项目](getting-started/hands-on-workshop.md)。
 
 ## 快速导航
 
 | 角色 | 最适合 | 跳转到 |
 | :--- | :------- | :------ |
-| **开发者** | 本地构建、在 CI/CD 中测试、放心发布 | [开发者指南](#developers) |
-| **Vibe Coder** | 提示词驱动的开发，配合预览网址测试 | [Vibe Coder 指南](#vibe-coders) |
-| **产品团队** | 基于 PRD 生成测试，以及问题分级处理工作流 | [产品团队指南](#product-team) |
+| **开发者** | 本地构建、在 CI/CD 中测试、放心发布 | [开发者指南](#开发者) |
+| **Vibe Coder** | 提示词驱动的开发，配合预览网址测试 | [Vibe Coder 指南](#vibe-coder) |
+| **产品团队** | 基于 PRD 生成测试，以及问题分级处理工作流 | [产品团队指南](#产品团队) |
 
-**常用资源**：[排查失败](#investigating-failures) | [管理已发现的流程](#managing-discovered-flows) | [查看结果](#reviewing-results) | [后续步骤](#next-steps)
+**常用资源**：[排查失败](#排查失败) | [管理已发现的流程](#管理已发现的流程) | [查看结果](#查看结果) | [后续步骤](#后续步骤)
 
 ---
 
 ## 开发者
 
-**你的工作流**：构建功能 → 本地测试 → 修复问题 → 放心发布
-
-### 推荐路径
-
-| 步骤 | 操作 | 指南 |
-| :--- | :----- | :---- |
-| 1 | 为你的 AI 助手安装 Muggle Test Local | [本地测试安装与配置](local-testing/setup.md) |
-| 2 | 编码时测试你的 localhost 应用 | [本地测试示例](local-testing/examples.md) |
-| 3 | 根据测试报告修复问题 | [排查失败](#investigating-failures) |
-| 4 | 为你的预发布环境创建项目 | [运行你的第一批测试](quickstart-running-tests.md) |
-| 5 | 集成到 CI/CD 中，实现自动化回归测试 | [CI/CD 集成](mcp/mcp-cicd-integration.md) |
-
-### 关键工具
-
-- **本地测试**：直接从 Cursor、Claude 或 VS Code 测试 localhost
-- **MCP 集成**：让你的 AI 助手在你编码时运行测试
-- **CI/CD 钩子**：关键用户旅程失败时阻止部署
-
----
+1. [连接编程智能体](getting-started/mcp-quickstart.md)，启动应用。请 Muggle Works 打开本机页面，检查预期标题是否可见。
+2. 查看截图后再修改代码。合并拉取请求前，在更新后的应用上回放同一用例，对比两次运行的结果。
+3. [在预发布环境重复测试](getting-started/quickstart-running-tests.md)，为关键旅程[接入 CI](mcp/mcp-cicd-integration.md)。
 
 ## Vibe Coder
 
-**你的工作流**：用提示词描述功能 → 在云端验证 → 快速修复 → 放心发布
+先确认能否从外网打开预览网址。如果可以，请[在控制台测试预览版](getting-started/quickstart-running-tests.md)。如果是私有预览，请在能访问的电脑上[本地运行](getting-started/mcp-quickstart.md)。
 
-### 推荐路径
-
-| 步骤 | 操作 | 指南 |
-| :--- | :----- | :---- |
-| 1 | 将 Muggle Test 连接到你的 AI 助手 | [MCP 快速入门](mcp-quickstart.md) |
-| 2 | 让你的 AI 测试你的预览网址 | [本地测试示例](local-testing/examples.md) |
-| 3 | 查看报告并修复问题 | [排查失败](#investigating-failures) |
-| 4 | 重新测试，直到检查通过 | 重复第 2 步 |
-
-### 关键工具
-
-- **MCP 技能**：只需说“测试我的应用”，剩下的交给你的 AI 处理
-- **预览网址测试**：支持 Vercel、Netlify、Cloudflare 预览
-- **快速反馈循环**：几分钟内就能出结果，而不是几小时
-
-### 示例提示词
-
-```
-"Test my Vercel preview at https://my-app-abc123.vercel.app"
-
-"Run Muggle Test on my staging site and tell me what's broken"
-
-"Check if the signup flow works on localhost:3000"
-```
-
----
+你可以向智能体提出要求：“打开预览网站，进入价格页，给我一张显示套餐名称的截图。请保持代码不变。”发布新版预览后，先核对目标网址，再回放。
 
 ## 产品团队
 
-**你的工作流**：导入需求 → 生成测试 → 审阅发现的问题 → 分级处理修复
-
-### 推荐路径
-
-| 步骤 | 操作 | 指南 |
-| :--- | :----- | :---- |
-| 1 | 为你的预发布环境创建项目 | [运行你的第一批测试](quickstart-running-tests.md) |
-| 2 | 上传你的 PRD 或需求文档 | [上传 PRD 文件](concepts/prd-upload.md) |
-| 3 | 审阅并批准生成的用户旅程 | [管理已发现的流程](#managing-discovered-flows) |
-| 4 | 运行测试并查看报告 | [查看结果](#reviewing-results) |
-| 5 | 按严重程度对问题分级处理，并分配给开发者 | [排查失败](#investigating-failures) |
-
-### 关键工具
-
-- **PRD 上传**：从现有文档中提取测试场景
-- **AI 生成的用户旅程**：用自然语言描述你想测试的内容
-- **可分享的报告**：将发现的问题导出到 Jira、Linear 或 Slack
-
-### 可上传的内容
-
-| 格式 | 最适合 |
-| :----- | :------- |
-| PDF | 产品规格说明、设计文档 |
-| DOCX | 需求文档、用户故事 |
-| TXT | 纯文本规格说明 |
-
----
+先写出预期结果。例如，访客打开价格页后应看到所有已发布套餐的名称。[运行网站测试](getting-started/quickstart-running-tests.md)或[上传需求文档](concepts/prd-upload.md)，批准相应的旅程。对照预期名称查看最后一张截图。如果有遗漏，检查首个异常步骤，把截图和运行链接分享给负责的同事。
 
 ## 通用参考
 
