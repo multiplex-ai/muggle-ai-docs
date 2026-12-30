@@ -1,6 +1,6 @@
 {
-    "version": "v0.4.2",
-    "lastUpdatedAtUtc": "2026-12-29T00:00:00Z",
+    "version": "v0.5.0",
+    "lastUpdatedAtUtc": "2026-12-30T00:00:00Z",
     "sections": [
         {
             "sectionId": "getting-started",
@@ -13,40 +13,220 @@
             "articles": [
                 {
                     "articleId": "welcome",
-                    "title": "Welcome to Muggle Test",
-                    "summary": "Quick orientation for the docs and recommended starting points.",
+                    "title": "Start here",
+                    "summary": "Start with an emailed report, a website, a coding agent or a sample project.",
                     "relativePath": "getting-started/welcome.md",
                     "order": 0,
                     "tags": ["intro", "welcome"],
                     "translations": {
                         "zh-CN": {
-                            "title": "欢迎使用 Muggle Test",
-                            "summary": "快速了解本文档，以及推荐的入门起点。",
+                            "title": "从这里开始",
+                            "summary": "从邮件报告、网站、编程助手或示例项目开始。",
                             "relativePath": "getting-started/welcome.zh-CN.md"
                         },
                         "zh-TW": {
-                            "title": "歡迎使用 Muggle Test",
-                            "summary": "快速認識本文件，以及建議的起步方向。",
+                            "title": "從這裡開始",
+                            "summary": "從郵件報告、網站、程式助理或範例專案開始。",
                             "relativePath": "getting-started/welcome.zh-TW.md"
+                        }
+                    }
+                },
+                {
+                    "articleId": "open-a-report",
+                    "title": "Open a report and re-check a fix",
+                    "summary": "Sign up, claim a project from an email and rerun a saved test after a fix.",
+                    "relativePath": "getting-started/open-a-report.md",
+                    "order": 1,
+                    "tags": ["report", "claim", "replay", "email"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "打开报告并复查修复结果",
+                            "summary": "注册并领取邮件中的项目，修复后重新运行已保存的测试。",
+                            "relativePath": "getting-started/open-a-report.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "開啟報告並複查修正結果",
+                            "summary": "註冊並領取郵件中的專案，修正後重新執行已儲存的測試。",
+                            "relativePath": "getting-started/open-a-report.zh-TW.md"
+                        }
+                    }
+                },
+                {
+                    "articleId": "quickstart-running-tests",
+                    "title": "Run one website check",
+                    "summary": "Scan a public URL, approve one user journey, replay a test and review screenshots.",
+                    "relativePath": "getting-started/quickstart-running-tests.md",
+                    "order": 2,
+                    "tags": ["quickstart"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "运行一项网站测试",
+                            "summary": "扫描公开网址，批准一条用户旅程，回放测试并查看截图。",
+                            "relativePath": "getting-started/quickstart-running-tests.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "執行一項網站測試",
+                            "summary": "掃描公開網址，核准一條使用者旅程，重播測試並查看螢幕擷取畫面。",
+                            "relativePath": "getting-started/quickstart-running-tests.zh-TW.md"
+                        }
+                    }
+                },
+                {
+                    "articleId": "mcp-quickstart",
+                    "title": "Check a local app with your coding agent",
+                    "summary": "Choose an agent, connect Muggle Works and check localhost without a code change.",
+                    "relativePath": "getting-started/mcp-quickstart.md",
+                    "order": 3,
+                    "tags": ["quickstart", "mcp", "ai"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "用编程助手检查本地应用",
+                            "summary": "选择编程助手，连接 Muggle Works，无需修改代码即可检查 localhost。",
+                            "relativePath": "getting-started/mcp-quickstart.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "用程式助理檢查本機應用程式",
+                            "summary": "選擇程式助理，連接 Muggle Works，無須修改程式碼即可檢查 localhost。",
+                            "relativePath": "getting-started/mcp-quickstart.zh-TW.md"
+                        }
+                    }
+                },
+                {
+                    "articleId": "hands-on-workshop",
+                    "title": "Try the sample project",
+                    "summary": "Use the sample app, compare screenshots and review a pull request.",
+                    "relativePath": "getting-started/hands-on-workshop.md",
+                    "order": 4,
+                    "tags": ["workshop", "quickstart", "muggle-do", "tutorial"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "试用示例项目",
+                            "summary": "使用示例应用，比较截图并审查拉取请求。",
+                            "relativePath": "getting-started/hands-on-workshop.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "試用範例專案",
+                            "summary": "使用範例應用程式，比較畫面並檢閱提取要求。",
+                            "relativePath": "getting-started/hands-on-workshop.zh-TW.md"
+                        }
+                    }
+                },
+                {
+                    "articleId": "install-claude-code",
+                    "title": "Claude Code · Muggle Works setup",
+                    "summary": "Install Muggle Works in Claude Code and check one page.",
+                    "relativePath": "getting-started/install-claude-code.md",
+                    "order": 5,
+                    "tags": ["install", "claude-code", "plugin", "agents"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "Claude Code · 安装 Muggle Works",
+                            "summary": "在 Claude Code 中安装 Muggle Works 并检查一个页面。",
+                            "relativePath": "getting-started/install-claude-code.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "Claude Code · 安裝 Muggle Works",
+                            "summary": "在 Claude Code 中安裝 Muggle Works 並檢查一個頁面。",
+                            "relativePath": "getting-started/install-claude-code.zh-TW.md"
+                        }
+                    }
+                },
+                {
+                    "articleId": "install-codex",
+                    "title": "Codex · Muggle Works setup",
+                    "summary": "Install Muggle Works in Codex and check one page.",
+                    "relativePath": "getting-started/install-codex.md",
+                    "order": 6,
+                    "tags": ["install", "codex", "plugin", "agents"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "Codex · 安装 Muggle Works",
+                            "summary": "在 Codex 中安装 Muggle Works 并检查一个页面。",
+                            "relativePath": "getting-started/install-codex.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "Codex · 安裝 Muggle Works",
+                            "summary": "在 Codex 中安裝 Muggle Works 並檢查一個頁面。",
+                            "relativePath": "getting-started/install-codex.zh-TW.md"
+                        }
+                    }
+                },
+                {
+                    "articleId": "install-cursor",
+                    "title": "Cursor · Muggle Works setup",
+                    "summary": "Install Muggle Works in Cursor and check one page.",
+                    "relativePath": "getting-started/install-cursor.md",
+                    "order": 7,
+                    "tags": ["install", "cursor", "mcp", "agents"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "Cursor · 安装 Muggle Works",
+                            "summary": "在 Cursor 中安装 Muggle Works 并检查一个页面。",
+                            "relativePath": "getting-started/install-cursor.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "Cursor · 安裝 Muggle Works",
+                            "summary": "在 Cursor 中安裝 Muggle Works 並檢查一個頁面。",
+                            "relativePath": "getting-started/install-cursor.zh-TW.md"
+                        }
+                    }
+                },
+                {
+                    "articleId": "install-grok-build",
+                    "title": "Grok Build · Muggle Works setup",
+                    "summary": "Install Muggle Works in Grok Build and check one page.",
+                    "relativePath": "getting-started/install-grok-build.md",
+                    "order": 8,
+                    "tags": ["install", "grok-build", "mcp", "agents"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "Grok Build · 安装 Muggle Works",
+                            "summary": "在 Grok Build 中安装 Muggle Works 并检查一个页面。",
+                            "relativePath": "getting-started/install-grok-build.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "Grok Build · 安裝 Muggle Works",
+                            "summary": "在 Grok Build 中安裝 Muggle Works 並檢查一個頁面。",
+                            "relativePath": "getting-started/install-grok-build.zh-TW.md"
+                        }
+                    }
+                },
+                {
+                    "articleId": "install-other-mcp-clients",
+                    "title": "Windsurf / MCP · Muggle Works setup",
+                    "summary": "Install Muggle Works in Windsurf / MCP and check one page.",
+                    "relativePath": "getting-started/install-other-mcp-clients.md",
+                    "order": 9,
+                    "tags": ["install", "windsurf", "mcp", "agents"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "Windsurf / MCP · 安装 Muggle Works",
+                            "summary": "在 Windsurf / MCP 中安装 Muggle Works 并检查一个页面。",
+                            "relativePath": "getting-started/install-other-mcp-clients.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "Windsurf / MCP · 安裝 Muggle Works",
+                            "summary": "在 Windsurf / MCP 中安裝 Muggle Works 並檢查一個頁面。",
+                            "relativePath": "getting-started/install-other-mcp-clients.zh-TW.md"
                         }
                     }
                 },
                 {
                     "articleId": "quickstart-by-role",
                     "title": "Quickstart by Role",
-                    "summary": "Role-specific guides for Developers, Vibe Coders, and Product Teams.",
+                    "summary": "Choose a customer outcome to verify as a developer, builder or product manager.",
                     "relativePath": "getting-started/quickstart-by-role.md",
-                    "order": 1,
+                    "order": 10,
                     "tags": ["quickstart", "roles", "developers", "vibe-coders", "product"],
                     "translations": {
                         "zh-CN": {
                             "title": "按角色快速入门",
-                            "summary": "面向开发者、Vibe Coder 和产品团队的角色专属指南。",
+                            "summary": "按开发者、创作者或产品经理的工作场景选择验收目标。",
                             "relativePath": "getting-started/quickstart-by-role.zh-CN.md"
                         },
                         "zh-TW": {
                             "title": "依角色快速入門",
-                            "summary": "為開發人員、Vibe Coder 與產品團隊量身打造的指南。",
+                            "summary": "依開發人員、創作者或產品經理的工作情境選擇驗收目標。",
                             "relativePath": "getting-started/quickstart-by-role.zh-TW.md"
                         }
                     }
@@ -56,7 +236,7 @@
                     "title": "Muggle Test Overview",
                     "summary": "High-level introduction to Muggle Test and when to use it.",
                     "relativePath": "getting-started/overview.md",
-                    "order": 2,
+                    "order": 11,
                     "tags": ["intro", "overview"],
                     "translations": {
                         "zh-CN": {
@@ -72,100 +252,24 @@
                     }
                 },
                 {
-                    "articleId": "quickstart-running-tests",
-                    "title": "Quickstart: Running Your First Tests",
-                    "summary": "Step-by-step guide to create a project and run your first test suite.",
-                    "relativePath": "getting-started/quickstart-running-tests.md",
-                    "order": 3,
-                    "tags": ["quickstart"],
-                    "translations": {
-                        "zh-CN": {
-                            "title": "快速入门：运行你的第一批测试",
-                            "summary": "分步指南：创建项目并运行你的第一个测试套件。",
-                            "relativePath": "getting-started/quickstart-running-tests.zh-CN.md"
-                        },
-                        "zh-TW": {
-                            "title": "快速入門：執行你的第一批測試",
-                            "summary": "逐步指南：建立專案並執行你的第一個測試套件。",
-                            "relativePath": "getting-started/quickstart-running-tests.zh-TW.md"
-                        }
-                    }
-                },
-                {
-                    "articleId": "mcp-quickstart",
-                    "title": "MCP Quickstart: AI Assistant Integration",
-                    "summary": "Connect Claude, Cursor, or any MCP client to Muggle Test in 5 minutes.",
-                    "relativePath": "getting-started/mcp-quickstart.md",
-                    "order": 4,
-                    "tags": ["quickstart", "mcp", "ai"],
-                    "translations": {
-                        "zh-CN": {
-                            "title": "MCP 快速入门：集成 AI 助手",
-                            "summary": "5 分钟内将 Claude、Cursor 或任意 MCP 客户端连接到 Muggle Test。",
-                            "relativePath": "getting-started/mcp-quickstart.zh-CN.md"
-                        },
-                        "zh-TW": {
-                            "title": "MCP 快速入門：整合 AI 助理",
-                            "summary": "5 分鐘內將 Claude、Cursor 或任何 MCP 用戶端連接到 Muggle Test。",
-                            "relativePath": "getting-started/mcp-quickstart.zh-TW.md"
-                        }
-                    }
-                },
-                {
-                    "articleId": "install-claude-code",
-                    "title": "Install: Claude Code",
-                    "summary": "Install the Muggle Works plugin in Claude Code, then catch and fix anything broken with /mtest and /mdo.",
-                    "relativePath": "getting-started/install-claude-code.md",
-                    "order": 5,
-                    "tags": ["install", "claude-code", "plugin", "agents"]
-                },
-                {
-                    "articleId": "install-codex",
-                    "title": "Install: Codex",
-                    "summary": "Install the Muggle Works plugin in Codex, then catch and fix anything broken with $muggle:muggle-test and $muggle:muggle-do.",
-                    "relativePath": "getting-started/install-codex.md",
-                    "order": 6,
-                    "tags": ["install", "codex", "plugin", "agents"]
-                },
-                {
-                    "articleId": "install-cursor",
-                    "title": "Install: Cursor",
-                    "summary": "Install Muggle Works for Cursor with npm, then catch and fix anything broken with the muggle-test and muggle-do skills.",
-                    "relativePath": "getting-started/install-cursor.md",
-                    "order": 7,
-                    "tags": ["install", "cursor", "mcp", "agents"]
-                },
-                {
-                    "articleId": "install-grok-build",
-                    "title": "Install: Grok Build",
-                    "summary": "Install Muggle Works for xAI's Grok Build with npm, confirm it with grok mcp doctor, then catch and fix anything broken with the muggle-test and muggle-do skills.",
-                    "relativePath": "getting-started/install-grok-build.md",
-                    "order": 8,
-                    "tags": ["install", "grok-build", "mcp", "agents"]
-                },
-                {
-                    "articleId": "install-other-mcp-clients",
-                    "title": "Install: Windsurf and Other MCP Clients",
-                    "summary": "Register the Muggle MCP server in Windsurf or any MCP client and let your agent use your site in a real browser.",
-                    "relativePath": "getting-started/install-other-mcp-clients.md",
-                    "order": 9,
-                    "tags": ["install", "windsurf", "mcp", "agents"]
-                },
-                {
                     "articleId": "what-you-can-do",
-                    "title": "What You Can Do with Muggle Works",
-                    "summary": "Every task from install to daily use, with the skill or command for each.",
+                    "title": "What you can do with Muggle Works",
+                    "summary": "Find commands to sign in, run checks, build changes and review evidence.",
                     "relativePath": "getting-started/what-you-can-do.md",
-                    "order": 10,
-                    "tags": ["skills", "commands", "workflow", "agents"]
-                },
-                {
-                    "articleId": "hands-on-workshop",
-                    "title": "Hands-On Workshop: Your First Acceptance Loop",
-                    "summary": "Run one real change through the acceptance loop on your laptop, with a paste-ready command for every step.",
-                    "relativePath": "getting-started/hands-on-workshop.md",
-                    "order": 11,
-                    "tags": ["workshop", "quickstart", "muggle-do", "tutorial"]
+                    "order": 12,
+                    "tags": ["skills", "commands", "workflow", "agents"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "使用 Muggle Works 完成任务",
+                            "summary": "查找登录、运行检查、开发功能和查看结果的命令。",
+                            "relativePath": "getting-started/what-you-can-do.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "使用 Muggle Works 完成任務",
+                            "summary": "查找登入、執行檢查、開發功能與查看結果的指令。",
+                            "relativePath": "getting-started/what-you-can-do.zh-TW.md"
+                        }
+                    }
                 }
             ]
         },
@@ -581,11 +685,23 @@
             "articles": [
                 {
                     "articleId": "anthropic-api-key",
-                    "title": "Own Anthropic API Key",
-                    "summary": "Run local tests on Muggle's designated models with your own Anthropic API key, billed by Anthropic instead of your token wallet.",
+                    "title": "Use your Anthropic API key",
+                    "summary": "Set, verify and remove a model key for local runs.",
                     "relativePath": "local-testing/anthropic-api-key.md",
                     "order": 8,
-                    "tags": ["model", "llm", "anthropic", "api-key", "billing", "local"]
+                    "tags": ["model", "llm", "anthropic", "api-key", "billing", "local"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "使用自己的 Anthropic API 密钥",
+                            "summary": "设置、验证和移除本地运行使用的模型密钥。",
+                            "relativePath": "local-testing/anthropic-api-key.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "使用自己的 Anthropic API 金鑰",
+                            "summary": "設定、驗證及移除本機執行使用的模型金鑰。",
+                            "relativePath": "local-testing/anthropic-api-key.zh-TW.md"
+                        }
+                    }
                 },
                 {
                     "articleId": "docker",
@@ -730,19 +846,19 @@
                 {
                     "articleId": "model-sources",
                     "title": "Model Sources",
-                    "summary": "Choose whose AI model runs your local tests — your token wallet or your own local or self-hosted model — and why a Claude subscription is not an option.",
+                    "summary": "Choose who supplies and bills the model for local runs.",
                     "relativePath": "local-testing/model-sources.md",
                     "order": 7,
                     "tags": ["model", "llm", "local-llm", "ollama", "lm-studio", "vllm", "self-hosted", "billing", "local", "local-setup", "claude-code"],
                     "translations": {
                         "zh-CN": {
                             "title": "模型来源",
-                            "summary": "选择由谁的 AI 模型运行你的本地测试（你的 Token 钱包，或你自己的本地或自托管模型），以及为什么不能使用 Claude 订阅。",
+                            "summary": "选择本地运行使用的模型及计费方式。",
                             "relativePath": "local-testing/model-sources.zh-CN.md"
                         },
                         "zh-TW": {
                             "title": "模型來源",
-                            "summary": "選擇由誰的 AI 模型執行你的本機測試（你的 Token 錢包，或你自己的本機或自行託管模型），以及為何無法使用 Claude 訂閱。",
+                            "summary": "選擇本機執行使用的模型及計費方式。",
                             "relativePath": "local-testing/model-sources.zh-TW.md"
                         }
                     }
@@ -812,19 +928,19 @@
                 {
                     "articleId": "subscription-plans",
                     "title": "Subscription Plans",
-                    "summary": "Overview of plan tiers, included tokens, and concurrent workflow limits.",
+                    "summary": "Compare free and paid plans, included tokens and team features.",
                     "relativePath": "billing/subscription-plans.md",
                     "order": 1,
                     "tags": ["billing", "plans", "pricing", "quotas"],
                     "translations": {
                         "zh-CN": {
                             "title": "订阅套餐",
-                            "summary": "套餐档位、包含的 Token 和并发工作流上限概览。",
+                            "summary": "比较免费与付费套餐、所含额度和团队功能。",
                             "relativePath": "billing/subscription-plans.zh-CN.md"
                         },
                         "zh-TW": {
                             "title": "訂閱方案",
-                            "summary": "方案等級、內含 Token 與同時執行工作流程上限總覽。",
+                            "summary": "比較免費與付費方案、內含額度和團隊功能。",
                             "relativePath": "billing/subscription-plans.zh-TW.md"
                         }
                     }
@@ -923,30 +1039,42 @@
                 {
                     "articleId": "common-issues",
                     "title": "Common Issues & Fixes",
-                    "summary": "Answers for the most common setup and runtime problems.",
+                    "summary": "Recover from a blocked scan, sign-in, recording or replay.",
                     "relativePath": "troubleshooting/common-issues.md",
                     "order": 1,
                     "tags": ["troubleshooting", "faq"],
                     "translations": {
                         "zh-CN": {
                             "title": "常见问题与解决方法",
-                            "summary": "最常见的配置和运行问题解答。",
+                            "summary": "解决扫描、登录、录制或回放问题。",
                             "relativePath": "troubleshooting/common-issues.zh-CN.md"
                         },
                         "zh-TW": {
                             "title": "常見問題與解決方法",
-                            "summary": "最常見的設定與執行問題解答。",
+                            "summary": "解決掃描、登入、錄製或重播問題。",
                             "relativePath": "troubleshooting/common-issues.zh-TW.md"
                         }
                     }
                 },
                 {
                     "articleId": "site-not-reachable",
-                    "title": "When Muggle Test Can't Reach Your Site",
-                    "summary": "Test a local or private app with Muggle Works, or point your project at a public address, step by step.",
+                    "title": "When Muggle Test can't reach your site",
+                    "summary": "Fix an unreachable address or check a private site from your computer.",
                     "relativePath": "troubleshooting/site-not-reachable.md",
                     "order": 2,
-                    "tags": ["troubleshooting", "localhost", "project-url", "unreachable"]
+                    "tags": ["troubleshooting", "localhost", "project-url", "unreachable"],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "Muggle Test 无法访问网站时怎么办",
+                            "summary": "修正无法访问的网址或从本机检查内网站点。",
+                            "relativePath": "troubleshooting/site-not-reachable.zh-CN.md"
+                        },
+                        "zh-TW": {
+                            "title": "Muggle Test 無法存取網站時怎麼辦",
+                            "summary": "修正無法存取的網址或從本機檢查內部網站。",
+                            "relativePath": "troubleshooting/site-not-reachable.zh-TW.md"
+                        }
+                    }
                 }
             ]
         }
