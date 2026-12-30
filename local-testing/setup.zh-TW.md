@@ -1,23 +1,23 @@
 # 本機測試安裝與設定
 
-安裝並設定 Muggle Test，測試你的 localhost 應用程式。
+首次執行請先[選擇程式助理](getting-started/mcp-quickstart.md)。本頁供手動設定時查閱。如果外掛程式可用，請跳過全域安裝和手動註冊。
 
 ## 本頁內容
 
 | 章節 | 說明 |
 | :------ | :---------- |
-| [必要條件](#prerequisites) | 開始之前需要準備的項目 |
-| [步驟 1：安裝](#step-1-install) | 安裝套件 |
-| [步驟 2：設定你的 AI 助理](#step-2-configure-your-ai-assistant) | 各平台的 MCP 設定（Claude Code、Cursor、Antigravity） |
-| [步驟 3：重新啟動你的 AI 助理](#step-3-restart-your-ai-assistant) | 載入新的設定 |
-| [步驟 4：驗證連線](#step-4-verify-the-connection) | 確認可正常運作 |
-| [執行你的第一個測試](#running-your-first-test) | 建立專案並進行測試 |
-| [CLI 指令](#cli-commands) | 可用的命令列工具 |
-| [設定選項](#configuration-options) | 環境變數與自訂設定 |
-| [身分驗證](#authentication) | 登入以執行測試 |
-| [資料儲存](#data-storage) | 本機資料的存放位置 |
-| [疑難排解](#troubleshooting) | 常見問題與解決方法 |
-| [後續步驟](#next-steps) | 延伸閱讀 |
+| [必要條件](#必要條件) | 開始之前需要準備的項目 |
+| [步驟 1：安裝](#步驟-1安裝) | 安裝套件 |
+| [步驟 2：設定你的 AI 助理](#步驟-2設定你的-ai-助理) | 各平台的 MCP 設定（Claude Code、Cursor、Antigravity） |
+| [步驟 3：重新啟動你的 AI 助理](#步驟-3重新啟動你的-ai-助理) | 載入新的設定 |
+| [步驟 4：驗證連線](#步驟-4驗證連線) | 確認可正常運作 |
+| [執行你的第一個測試](#執行你的第一個測試) | 建立專案並進行測試 |
+| [CLI 指令](#cli-指令) | 可用的命令列工具 |
+| [設定選項](#設定選項) | 環境變數與自訂設定 |
+| [身分驗證](#身分驗證) | 登入以執行測試 |
+| [資料儲存](#資料儲存) | 本機資料的存放位置 |
+| [疑難排解](#疑難排解) | 常見問題與解決方法 |
+| [後續步驟](#後續步驟) | 延伸閱讀 |
 
 ## 必要條件
 
@@ -29,58 +29,16 @@
 
 ## 步驟 1：安裝
 
-**Claude Code（建議）：**
+只需選擇一份指南。如果已安裝 Muggle Works，直接檢查連線。
 
-```
-/plugin marketplace add https://github.com/multiplex-ai/muggle-ai-works
-/plugin install muggleai@muggle-works
-```
+| 助理 | 檢查連線 |
+| :--- | :--- |
+| [Claude Code](getting-started/install-claude-code.md) | `/muggle:muggle-status` |
+| [Codex](getting-started/install-codex.md) | `$muggle:muggle-status` |
+| [Cursor](getting-started/install-cursor.md) · [Grok Build](getting-started/install-grok-build.md) | `muggle doctor` |
+| [Windsurf 和其他 MCP 用戶端](getting-started/install-other-mcp-clients.md) | 請助理檢查 Muggle 連線。 |
 
-**npm（適用於 Cursor 或只使用 CLI 的情況）：**
-
-```bash
-npm install -g @muggleai/works@latest
-```
-
-安裝期間，套件會自動：
-- 下載對應平台的瀏覽器引擎
-- 設定 Cursor MCP（`~/.cursor/mcp.json`）
-- 將技能同步到 `~/.cursor/skills/`
-
-套件內容：
-
-| 元件 | 用途 |
-| :-------- | :------ |
-| `muggle` | 整合式 MCP 伺服器與 CLI |
-| 瀏覽器引擎 | 以 Electron 為基礎的瀏覽器自動化（依平台下載） |
-| 本機工具 | 約 20 個工具，用於本機執行、檢視結果與發布 |
-| 雲端工具 | 約 80 個工具，用於雲端 E2E 驗收測試與實體管理 |
-
-### 驗證安裝
-
-安裝完成後，請確認一切都已正確設定：
-
-```bash
-muggle doctor
-```
-
-這個指令會檢查：
-- Node.js 版本
-- 瀏覽器引擎是否已安裝
-- 資料目錄狀態
-- 身分驗證狀態
-
-**預期輸出：**
-
-```
-Muggle Doctor
-=============
-✓ Data Directory: Found at ~/.muggle-ai
-✓ Electron App: Installed (v1.0.0)
-✗ Authentication: Not authenticated
-  └─ Run 'muggle login' to authenticate
-✓ Prompt Service URL: https://promptservice.muggle-ai.com
-```
+如需獨立命令列工具，請在終端機執行 `npm install -g @muggleai/works`。使用 `muggle host list` 檢查註冊情形。
 
 ## 步驟 2：設定你的 AI 助理
 
@@ -157,34 +115,20 @@ Muggle Doctor
 
 | 平台 | 驗證方式 |
 | :------- | :------------ |
-| **Claude Code** | 執行 `/muggle:status` |
+| **Claude Code** | 執行 `/muggle:muggle-status` |
 | **Cursor** | 對你的助理說：**「檢查 Muggle Test 的狀態」** |
 | **Antigravity** | 對你的代理程式說：**「檢查 Muggle Test 的狀態」** |
 | **Claude Desktop** | 對你的助理說：**「檢查 Muggle Test 的狀態」** |
 
-你應該會看到一則表示 MCP 已就緒的回應：
-
-```
-Muggle Test Local Status
-======================
-Data Directory: ~/.muggle-ai
-Sessions Directory: ~/.muggle-ai/sessions
-
-Authentication
---------------
-Authenticated: No
-```
-
 ## 執行你的第一個測試
 
-連線成功後，試著建立一個專案：
+1. 在瀏覽器中開啟應用程式，複製完整網址和連接埠。選一個看得到的標題，在助理中開啟專案資料夾。
+2. 核對目標專案和[偏好設定](local-testing/preferences.md)，確認是否發佈結果或傳送到提取要求。依提示在瀏覽器中登入。即使瀏覽器在本機執行，[預設模型](local-testing/model-sources.md)也會使用 Muggle AI 額度。
+3. 替換範例網址和標題，在助理中送出要求。
 
-> 「幫我的應用程式建立一個測試專案，網址是 http://localhost:3000」
+> 請用 Muggle 開啟 http://localhost:3000 ，檢查頁面上是否看得到「歡迎」標題。顯示結果和螢幕擷取畫面，不要修改程式碼。
 
-助理會：
-1. 視需要先讓你登入，再於你的 Muggle Test 帳戶中建立專案
-2. 回傳專案詳細資訊
-3. 準備就緒，讓你新增使用者旅程與測試案例
+檢查單一功能時，在要求前加上 Claude Code 的 `/muggle:muggle-test-feature-local` 或 Codex 的 `$muggle:muggle-test-feature-local`。
 
 ## CLI 指令
 
@@ -212,30 +156,13 @@ Authenticated: No
 | :------- | :------ | :---------- |
 | `LOG_LEVEL` | `info` | 記錄的詳細程度（`debug`、`info`、`warn`、`error`） |
 | `ELECTRON_APP_PATH` | （自動下載） | 瀏覽器引擎執行檔的自訂路徑 |
-| `MCP_API_KEY` | - | 用於雲端功能的 API 金鑰 |
+| `MUGGLE_API_KEY` | - | 用於雲端功能的 API 金鑰 |
 | `PROMPT_SERVICE_BASE_URL` | （正式環境） | 覆寫 Prompt Service 的網址 |
 | `MUGGLE_LLM_*` | - | 以你自己的模型執行本機測試；請參閱[模型來源](local-testing/model-sources.md) |
 
-**自訂設定範例：**
-
-```json
-{
-  "mcpServers": {
-    "muggle": {
-      "command": "muggle",
-      "args": ["serve"],
-      "env": {
-        "LOG_LEVEL": "debug",
-        "MCP_API_KEY": "mai_sk_your_key_here"
-      }
-    }
-  }
-}
-```
-
 ## 身分驗證
 
-本機測試採用**雲端優先**架構：連接 MCP 伺服器不需要任何憑證，但**執行測試必須登入**。測試執行的是儲存在你 Muggle Test 帳戶中的測試案例，因此伺服器會在啟動瀏覽器之前先驗證你的身分。發布結果與使用雲端 E2E 功能同樣需要登入。
+在瀏覽器中登入後即可使用已儲存的專案。無人值守執行 `muggle serve` 時，透過金鑰管理工具提供 `MUGGLE_API_KEY`，或將金鑰透過管線傳入 `muggle login --api-key-stdin`。環境變數優先於已儲存的登入資訊。如果金鑰過期，請移除舊值並重新啟動用戶端，再重新登入。託管閘道使用 `x-api-key` 標頭。請勿在聊天中傳送金鑰或提交到程式碼存放庫。
 
 ### 裝置碼流程
 
@@ -243,20 +170,6 @@ Authenticated: No
 2. 你會收到一個網址和一組裝置碼，請在瀏覽器中開啟
 3. 在瀏覽器中完成登入
 4. 助理會自動輪詢，確認登入是否完成
-
-**流程範例：**
-
-> **你**：「登入 Muggle Test」
->
-> **助理**：請完成身分驗證：
-> - 開啟：`https://login.muggle-ai.com/activate?user_code=ABCD-1234`
-> - 你登入後，我會確認你的身分驗證狀態。
->
-> **你**：「好了，幫我確認是否已登入」
->
-> **助理**：身分驗證成功！已登入為 user@example.com
-
-身分驗證權杖會儲存在本機的 `~/.muggle-ai/auth.json`。
 
 ## 資料儲存
 
