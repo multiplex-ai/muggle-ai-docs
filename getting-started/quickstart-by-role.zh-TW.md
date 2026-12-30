@@ -1,101 +1,34 @@
 # 依角色快速入門
 
-選擇你的角色，看看用 Muggle Test 最快發揮效益的途徑。
+已有報告？[開啟已儲存的測試](getting-started/open-a-report.md)。還沒有網站？[試用範例專案](getting-started/hands-on-workshop.md)。
 
 ## 快速導覽
 
 | 角色 | 最適合 | 前往 |
 | :--- | :------- | :------ |
-| **開發人員** | 在本機建置、在 CI/CD 中測試、安心發布 | [開發人員指南](#developers) |
-| **Vibe Coder** | 以提示詞驅動開發，搭配預覽網址測試 | [Vibe Coder 指南](#vibe-coders) |
-| **產品團隊** | 以 PRD 為基礎產生測試，以及問題分級處理的工作流程 | [產品團隊指南](#product-team) |
+| **開發人員** | 在本機建置、在 CI/CD 中測試、安心發布 | [開發人員指南](#開發人員) |
+| **Vibe Coder** | 以提示詞驅動開發，搭配預覽網址測試 | [Vibe Coder 指南](#vibe-coder) |
+| **產品團隊** | 以 PRD 為基礎產生測試，以及問題分級處理的工作流程 | [產品團隊指南](#產品團隊) |
 
-**常用資源**：[調查失敗原因](#investigating-failures) | [管理已探索的流程](#managing-discovered-flows) | [檢閱結果](#reviewing-results) | [後續步驟](#next-steps)
+**常用資源**：[調查失敗原因](#調查失敗原因) | [管理已探索的流程](#管理已探索的流程) | [檢閱結果](#檢閱結果) | [後續步驟](#後續步驟)
 
 ---
 
 ## 開發人員
 
-**你的工作流程**：開發功能 → 在本機測試 → 修正問題 → 安心發布
-
-### 建議路徑
-
-| 步驟 | 動作 | 指南 |
-| :--- | :----- | :---- |
-| 1 | 為你的 AI 助理安裝 Muggle Test Local | [本機測試安裝與設定](local-testing/setup.md) |
-| 2 | 一邊寫程式，一邊測試你的 localhost 應用程式 | [本機測試範例](local-testing/examples.md) |
-| 3 | 根據測試報告修正問題 | [調查失敗原因](#investigating-failures) |
-| 4 | 為你的預備環境建立專案 | [執行你的第一批測試](quickstart-running-tests.md) |
-| 5 | 整合到 CI/CD，進行自動化迴歸測試 | [CI/CD 整合](mcp/mcp-cicd-integration.md) |
-
-### 主要工具
-
-- **本機測試**：直接從 Cursor、Claude 或 VS Code 測試 localhost
-- **MCP 整合**：讓你的 AI 助理在你寫程式時執行測試
-- **CI/CD 掛鉤**：關鍵使用者旅程失敗時阻擋部署
-
----
+1. [連接程式設計代理程式](getting-started/mcp-quickstart.md)，啟動應用程式。請 Muggle Works 開啟本機網頁，檢查預期標題是否可見。
+2. 查看截圖後再修改程式碼。合併提取要求前，在更新後的應用程式上重播同一案例，比較兩次執行的結果。
+3. [在預備環境重複測試](getting-started/quickstart-running-tests.md)，為關鍵旅程[串接 CI](mcp/mcp-cicd-integration.md)。
 
 ## Vibe Coder
 
-**你的工作流程**：用提示詞描述功能 → 在雲端驗證 → 快速修正 → 安心發布
+先確認能否從外部網路開啟預覽網址。如果可以，請[在控制台測試預覽版](getting-started/quickstart-running-tests.md)。如果是私人預覽，請在能存取的電腦上[於本機執行](getting-started/mcp-quickstart.md)。
 
-### 建議路徑
-
-| 步驟 | 動作 | 指南 |
-| :--- | :----- | :---- |
-| 1 | 將 Muggle Test 連接到你的 AI 助理 | [MCP 快速入門](mcp-quickstart.md) |
-| 2 | 請你的 AI 測試你的預覽網址 | [本機測試範例](local-testing/examples.md) |
-| 3 | 檢閱報告並修正問題 | [調查失敗原因](#investigating-failures) |
-| 4 | 重新測試，直到檢查通過 | 重複步驟 2 |
-
-### 主要工具
-
-- **MCP 技能**：只要說「測試我的應用程式」，其餘的就交給你的 AI 處理
-- **預覽網址測試**：支援 Vercel、Netlify、Cloudflare 預覽
-- **快速回饋循環**：幾分鐘內就有結果，不必等上幾小時
-
-### 範例提示詞
-
-```
-"Test my Vercel preview at https://my-app-abc123.vercel.app"
-
-"Run Muggle Test on my staging site and tell me what's broken"
-
-"Check if the signup flow works on localhost:3000"
-```
-
----
+你可以向代理程式提出要求：「開啟預覽網站，進入價格頁，給我一張顯示方案名稱的截圖。請保持程式碼不變。」發佈新版預覽後，先核對目標網址，再重播。
 
 ## 產品團隊
 
-**你的工作流程**：匯入需求 → 產生測試 → 檢閱發現的問題 → 分級處理修正
-
-### 建議路徑
-
-| 步驟 | 動作 | 指南 |
-| :--- | :----- | :---- |
-| 1 | 為你的預備環境建立專案 | [執行你的第一批測試](quickstart-running-tests.md) |
-| 2 | 上傳你的 PRD 或需求文件 | [上傳 PRD 檔案](concepts/prd-upload.md) |
-| 3 | 檢閱並核准產生的使用者旅程 | [管理已探索的流程](#managing-discovered-flows) |
-| 4 | 執行測試並檢閱報告 | [檢閱結果](#reviewing-results) |
-| 5 | 依嚴重程度分級處理問題，並指派給開發人員 | [調查失敗原因](#investigating-failures) |
-
-### 主要工具
-
-- **PRD 上傳**：從現有文件中擷取測試情境
-- **AI 產生的使用者旅程**：用日常語言描述你想測試的內容
-- **可分享的報告**：將發現的問題匯出到 Jira、Linear 或 Slack
-
-### 可上傳的內容
-
-| 格式 | 最適合 |
-| :----- | :------- |
-| PDF | 產品規格、設計文件 |
-| DOCX | 需求文件、使用者故事 |
-| TXT | 純文字規格 |
-
----
+先寫出預期結果。例如，訪客開啟價格頁後應看到所有已發佈方案的名稱。[執行網站測試](getting-started/quickstart-running-tests.md)或[上傳需求文件](concepts/prd-upload.md)，核准相應的旅程。對照預期名稱查看最後一張截圖。如果有遺漏，檢查第一個異常步驟，將截圖和執行連結分享給負責的同事。
 
 ## 通用參考
 
