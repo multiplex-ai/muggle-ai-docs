@@ -4,6 +4,15 @@ Muggle AI (muggle-ai.com) helps you **ship faster to your taste without breaking
 
 In Muggle Test, the loop uses your web app in a real browser, discovers user flows, turns plain-English descriptions into replayable test scripts, and checks that features like signup, checkout, and dashboards work correctly — with screenshots as evidence.
 
+## Try a first check
+
+| What you have | Where to start |
+| :--- | :--- |
+| A report or test link in your email | [Open your report](getting-started/open-a-report.md) to check the saved screenshots and re-check a fix. |
+| A public website or preview URL | [Run one website check](getting-started/quickstart-running-tests.md) to approve a journey and replay one test in the cloud. |
+| An app on localhost or a private network | [Choose your coding agent](getting-started/mcp-quickstart.md) to run a browser on a computer that can reach your app. |
+| No project yet | [Try the sample project](getting-started/hands-on-workshop.md) to check a local page before changing it. |
+
 ## On This Page
 
 | Section | Description |
