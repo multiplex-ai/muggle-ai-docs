@@ -1,6 +1,6 @@
 {
-    "version": "v0.4.2",
-    "lastUpdatedAtUtc": "2026-12-29T00:00:00Z",
+    "version": "v0.4.3",
+    "lastUpdatedAtUtc": "2026-12-30T00:00:00Z",
     "sections": [
         {
             "sectionId": "getting-started",
@@ -317,6 +317,14 @@
                             "relativePath": "concepts/how-muggle-do-works.zh-TW.md"
                         }
                     }
+                },
+                {
+                    "articleId": "webvoyager-benchmark",
+                    "title": "WebVoyager Benchmark Results",
+                    "summary": "Muggle Test completes 83.0% of WebVoyager tasks on live public websites: the method, results by site, and how to read the numbers.",
+                    "relativePath": "concepts/webvoyager-benchmark.md",
+                    "order": 8,
+                    "tags": ["benchmark", "webvoyager", "results", "browser-agent", "accuracy", "concepts"]
                 }
             ]
         },
