@@ -1,65 +1,53 @@
-# Muggle Test in Claude Code
+# Check a page with Muggle Test in Claude Code
 
-Install the Muggle Works plugin to let Claude Code use your site in a real browser and fix what breaks. The plugin ships the skills, the MCP tools, the browser runner, and the guardrail hooks.
+Install Muggle Works, then check one heading in a real browser. You can start without changing any code.
 
 ## Install
 
+In a terminal, check for Node.js 22 or later.
+
+```bash
+node --version
 ```
-/plugin marketplace add https://github.com/multiplex-ai/muggle-ai-works
+
+Inside Claude Code, run each line separately.
+
+```
+/plugin marketplace add multiplex-ai/muggle-ai-works
 /plugin install muggleai@muggle-works
 ```
 
-## Setup
-
-```bash
-muggle init
-```
-
-`muggle init` explains how the harness works, saves your preferences, and offers to install the pull-request walkthrough check. Then confirm the install is healthy:
+Reload the plugin when prompted or restart Claude Code. In Claude Code, check the connection.
 
 ```
-/mstatus
+/muggle:muggle-status
 ```
 
-If something is broken, run `/mrepair` or `muggle setup --force`.
+Check the runner, MCP server and sign-in status. If the runner or server is unavailable, try `/muggle:muggle-repair`. You can use the plugin without a global `muggle` command.
+
+## Before the first run
+
+1. Start your app and open its folder in your agent. Check that the page opens on your computer. No app yet? [Try the sample project](getting-started/hands-on-workshop.md).
+2. Sign in to Muggle when prompted in the browser. If the app itself requires login, use a [separate test account](how-to/testing-login-wall.md). Keep passwords out of prompts.
+3. Confirm the project and address. Review [preferences](local-testing/preferences.md) for publishing results, screenshots and pull requests. To set preferences in a terminal, run `npx -y @muggleai/works init`. Adding the CI check is optional.
+4. The browser runs on your computer. Model calls use Muggle AI credit by default. Review [model choices](local-testing/model-sources.md) before running.
 
 ## First Test
 
-```
-/mtest
-```
-
-`/mtest` detects your changes (local diff, branch, or PR), maps them to the user flows they affect, and drives a real browser through those flows on localhost or a preview URL. To test one named flow against localhost, use `/mtestlocal`.
-
-## Fixing What Breaks
+Replace the URL and heading with your own. Send the request in the agent.
 
 ```
-/mdo "Add a logout button to the header"
+/muggle:muggle-test-feature-local Open http://localhost:3000 and confirm that the heading “Welcome” is visible. Show the result and screenshot. Leave the code unchanged.
 ```
 
-`/mdo` takes a request from requirements to a pull request: it builds the change, runs the unit tests, runs browser acceptance on the affected flows, repairs failures, and opens the PR with screenshots attached.
+Open the run result and find “Welcome” in the final screenshot. If the page never opened, [check the address and port](troubleshooting/site-not-reachable.md). If the text differs, inspect the first unexpected step. Confirm the expected text before trying again.
 
-## Sign-In
+Once the script is ready, ask your agent to **replay the same saved case**. Compare the two screenshots. You can repeat the check after a change.
 
-The first protected call opens a browser with a verification code. Sign in, and the call continues. Credentials persist in `~/.muggle-ai/`.
+## Check a change or request a build
 
-## Commands
+For an existing diff, use `/muggle:muggle-test` to check affected journeys. To make a change, request a [build](concepts/how-muggle-do-works.md) with `/muggle:muggle-do` and describe the expected result. If a design pull request opens, review and merge it to approve the build. After unit tests, the implementation pull request opens before browser checks finish. Wait for the walkthrough and screenshots.
 
-| Command | What it does |
-| :------ | :----------- |
-| `/m` | Command router and menu |
-| `/mtest` | Change-driven acceptance testing on your diff, PR, or branch |
-| `/mtestlocal` | Test one named flow against localhost |
-| `/mdo` | The full cycle: request to pull request |
-| `/mpr` | Post screenshots and a pass/fail summary to a PR |
-| `/mstatus` | Health check: runner, MCP server, auth |
-| `/mrepair` | Diagnose and fix a broken install |
-| `/mupgrade` | Update to the latest version |
+Update inside Claude Code with `/plugin update muggleai@muggle-works`.
 
-Update the plugin with `/plugin update muggleai@muggle-works`.
-
-## Next Steps
-
-- **[Agent Skills](local-testing/skills.md)** — Every skill and when to use it
-- **[How Muggle Do Works](concepts/how-muggle-do-works.md)** — The build-test-fix cycle
-- **[Common Issues](troubleshooting/common-issues.md)** — Fixes for frequent problems
+[Browse agent skills](local-testing/skills.md) · [Troubleshoot setup](troubleshooting/common-issues.md)
