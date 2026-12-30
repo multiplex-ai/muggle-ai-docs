@@ -4,7 +4,7 @@
 
 ## 设置值
 
-询问你的 AI 助手，或使用 `/muggle:preferences` 技能：
+询问你的 AI 助手，或使用 `/muggle:muggle-preferences` 技能：
 
 > “显示我的 muggle 偏好设置”
 >
@@ -43,7 +43,7 @@
 | `autoUseWorktree` | always / ask / never | ask | 创建 git worktree 来隔离较复杂的工作 |
 | `autoRebase` | always / ask / never | ask | 在启动开发服务器或运行测试之前，变基到默认分支 |
 | `autoCleanup` | always / ask / never | ask | PR 合并后，移除 worktree、删除分支并清理产物 |
-| `autoE2ETest` | always / ask | always | 在每个 `/muggle:do` 周期结束时运行 E2E 验收测试 |
+| `autoE2ETest` | always / ask | always | 在每个 `/muggle:muggle-do` 周期结束时运行 E2E 验收测试 |
 
 ## 重置
 
