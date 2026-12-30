@@ -1,20 +1,29 @@
 # 常见问题与解决方法
 
-本页列出常见问题，以及解决这些问题的快速检查项。
+收到链接后，请[打开已保存的报告](getting-started/open-a-report.md)。首次使用时，可先[运行一项网站测试](getting-started/quickstart-running-tests.md)。如果运行在到达目标功能前停止，无法据此判断该功能有缺陷。
+
+| 你看到的情况 | 处理方法 |
+| :--- | :--- |
+| 扫描无法打开网站 | 检查协议、主机名和端口。[改在本机运行或更正保存的网址](troubleshooting/site-not-reachable.md)。 |
+| 第一步显示登录页 | 设置[测试账户](how-to/testing-login-wall.md)，确认是否支持所需的[双重验证](how-to/testing-two-factor-login.md)或[人机验证](how-to/testing-captcha-wall.md)。请勿在提示词中输入密钥或密码。 |
+| 钱包或套餐限制运行 | 检查当前工作区的[配额](billing/quotas-and-limits.md)和[账单状态](billing/billing-suspension-and-recovery.md)。确认余额不足后，再查看[充值方式](billing/topping-up.md)。 |
+| 录制失败 | 检查起始页、账户和指令，修正后重新生成脚本，再回放。 |
+| 回放失败 | 找到首个异常画面，检查网址和测试数据。如果设置正确且问题可复现，请提供预期结果、实际结果和该步骤的截图。 |
+| 测试通过 | 对照预期画面检查最后一张截图，保留用例以便改动后回放。 |
 
 ## 本页内容
 
 | 章节 | 说明 |
 | :------ | :---------- |
-| [登录一直失败](#login-keeps-failing) | 测试账户和凭据问题 |
-| [网站扫描未发现页面](#pages-not-discovered-by-website-scan) | 扫描结果中缺少流程 |
-| [测试不稳定](#tests-are-flaky) | 时而通过、时而失败 |
-| [API 身份验证错误](#api-authentication-errors) | 401/403 响应 |
-| [测试运行超时](#timeouts-during-test-runs) | 测试卡住或挂起 |
-| [报告未生成](#reports-not-generating) | 报告为空或缺失 |
-| [验证码阻断测试](#captcha-blocking-tests) | 测试过程中出现验证码 |
-| [MCP 与本地测试问题](#mcp--local-testing-issues) | Electron、下载、工具、浏览器、身份验证 |
-| [获取更多帮助](#getting-more-help) | 支持渠道 |
+| [登录一直失败](#登录一直失败) | 测试账户和凭据问题 |
+| [网站扫描未发现页面](#网站扫描未发现页面) | 扫描结果中缺少流程 |
+| [测试不稳定](#测试不稳定) | 时而通过、时而失败 |
+| [API 身份验证错误](#api-身份验证错误) | 401/403 响应 |
+| [测试运行超时](#测试运行超时) | 测试卡住或挂起 |
+| [报告未生成](#报告未生成) | 报告为空或缺失 |
+| [验证码阻断测试](#验证码阻断测试) | 测试过程中出现验证码 |
+| [MCP 与本地测试问题](#mcp-与本地测试问题) | Electron、下载、工具、浏览器、身份验证 |
+| [获取更多帮助](#获取更多帮助) | 支持渠道 |
 
 ## 登录一直失败
 
@@ -115,23 +124,11 @@
 
 ## 验证码阻断测试
 
-**症状：**
-
-- 测试在带有验证码的页面上失败
-- 智能体请求用户人工处理验证码
-
-**诊断与解决方法：**
-
-| 检查项 | 解决方法 |
-| :-------------------------- | :-------------------------------------------------------------------- |
-| 验证码类型是否受支持？ | 查看[自动处理验证码](concepts/automated-captcha-handling.md)，了解支持的类型 |
-| 滑块或音频验证码？ | 目前尚不支持这些类型；可考虑在未启用这些验证码的预发布环境中测试 |
-| 新的验证码实现？ | 联系支持团队，并提供该验证码类型的详细信息 |
-| 频繁触发验证码？ | 你的测试账户可能已被标记；尝试使用新账户，或将 IP 加入白名单 |
-
-**提示：** 如有可能，请在预发布环境中关闭验证码，让测试执行更快、更可靠。
+请保持登录保护开启。[检查支持的验证方式](how-to/testing-captcha-wall.md)，并查看[人机验证指南](concepts/automated-captcha-handling.md)。如果支持的验证方式仍阻断运行，请向支持团队提供运行 ID 和验证类型。
 
 ## MCP 与本地测试问题
+
+先查看[编程智能体指南](getting-started/mcp-quickstart.md)。在 Claude Code 中使用 `/muggle:muggle-status`，在 Codex 中使用 `$muggle:muggle-status`。下文的终端命令适用于全局安装的 CLI。如果只安装了插件，请将 `muggle` 换成 `npx -y @muggleai/works`，例如 `npx -y @muggleai/works doctor`。
 
 ### 找不到 Electron-app
 
@@ -147,7 +144,6 @@
 | 安装是否完成？ | 运行 `muggle doctor` 检查状态 |
 | 下载失败？ | 运行 `muggle setup` 重试 |
 | 网络被拦截？ | 检查防火墙/代理设置 |
-| 使用自定义二进制文件？ | 设置 `ELECTRON_APP_PATH` 环境变量 |
 
 ### 下载失败并返回 404
 
@@ -162,7 +158,6 @@
 | :---- | :------- |
 | 版本是否已发布？ | 查看 [Releases 页面](https://github.com/multiplex-ai/muggle-ai-works/releases) |
 | 版本不匹配？ | 确保包版本与可用的发布版本一致 |
-| 开发版本？ | 从源码构建（参见[安装与配置文档](local-testing/setup.md)） |
 
 ### MCP 工具未显示
 
@@ -175,7 +170,6 @@
 
 | 检查项 | 解决方法 |
 | :---- | :------- |
-| 是否已安装包？ | 运行 `npm list -g @muggleai/works` |
 | 配置是否正确？ | 检查你所用平台配置文件中的 JSON 语法 |
 | 是否已重启客户端？ | 修改配置后重启你的 MCP 客户端 |
 | Node 版本？ | 确保已安装 Node.js 22+ |
@@ -198,19 +192,7 @@
 
 ### 身份验证问题
 
-**症状：**
-
-- “Not authenticated”错误
-- 云端功能不可用
-
-**诊断与解决方法：**
-
-| 检查项 | 解决方法 |
-| :---- | :------- |
-| 身份验证状态？ | 运行 `muggle status` 检查 |
-| 凭据已过期？ | 运行 `muggle login` 重新进行身份验证 |
-| 是否已配置 API 密钥？ | 在你的 MCP 配置中设置 `MCP_API_KEY` |
-| 网络问题？ | 检查防火墙/代理设置 |
+按提示在浏览器中登录 Muggle AI，或运行 `muggle login`。应用的[测试登录](how-to/project-login-method.md)需要单独设置。无人值守运行 `muggle serve` 时，通过密钥管理工具提供 `MUGGLE_API_KEY`，或使用 `muggle login --api-key-stdin`。旧环境变量可能覆盖已保存的登录信息。无法连接时请检查代理和防火墙。[远程网关](mcp/mcp-installation.md)使用 `x-api-key` 请求头。请勿将密钥粘贴到提示词或支持工单中。
 
 ## 获取更多帮助
 
