@@ -1,52 +1,18 @@
-# Welcome to Muggle Test
+# Check one thing a customer should be able to do
 
-Muggle AI (muggle-ai.com) helps you **ship faster to your taste without breaking anything**. We make an acceptance loop that uses your product on your behalf and holds your AI accountable for anything wrong, so you only review finished work. Your taste profile gets applied to every project, agent and platform. Our own team went from **3 to 37 merged pull requests a day** with Muggle Works, our AI agent harness.
+Pick a result you can see. For example, after a visitor opens Pricing, the plan names should be visible. Muggle Test shows the steps and screenshots so you can check the result and repeat the same journey after a change.
 
-This page helps you find the right documentation based on what you're trying to do.
+| What you have | Where to start |
+| :--- | :--- |
+| A report or test link in your email | [Open your report](getting-started/open-a-report.md) to check the saved screenshots and re-check a fix. |
+| A public website or preview URL | [Run one website check](getting-started/quickstart-running-tests.md) to approve a journey and replay one test in the cloud. |
+| An app on localhost or a private network | [Choose your coding agent](getting-started/mcp-quickstart.md) to run a browser on a computer that can reach your app. |
+| No project yet | [Try the sample project](getting-started/hands-on-workshop.md) to check a local page before changing it. |
 
-## Start Here: Choose Your Role
+Already signed in? [Open your saved projects](https://muggle-ai.com/muggleTestV0/dashboard/projects) to continue a scan or find a test. If you get stuck, [find the first step that went wrong](troubleshooting/common-issues.md).
 
-| Your Role | Best Starting Point |
-| :-------- | :------------------ |
-| **Developer** | [Quickstart for Developers](quickstart-by-role.md#developers) — Local testing, CI/CD integration |
-| **Vibe Coder** | [Quickstart for Vibe Coders](quickstart-by-role.md#vibe-coders) — AI assistant integration, fast validation |
-| **Product Team** | [Quickstart for Product Team](quickstart-by-role.md#product-team) — PRD upload, report review |
+## Choose how to work
 
-## Quick Navigation
+You can use the dashboard to test a public site without installing a plugin. [Muggle Works](getting-started/mcp-quickstart.md) connects your coding agent to Muggle Test so you can check a change and review the browser evidence before merging.
 
-| If you want to... | Start here |
-| :---------------- | :--------- |
-| Learn what Muggle Test is | [Muggle Test Overview](overview.md) |
-| Get your first tests running | [Quickstart: Running Tests](quickstart-running-tests.md) |
-| Test localhost apps | [Local Testing Setup](local-testing/setup.md) |
-| Understand the architecture | [How Muggle Test Works](concepts/how-muggle-test-works.md) |
-| Integrate via API | [API Overview](api/api-overview.md) |
-| Use AI assistants (MCP) | [MCP Quickstart](mcp-quickstart.md) |
-| Fix a problem | [Common Issues](troubleshooting/common-issues.md) |
-
-## Recommended Reading Path
-
-```mermaid
-flowchart LR
-    A["1. Overview<br/><i>What is Muggle Test?</i>"] --> B["2. Quickstart<br/><i>Run your first tests</i>"]
-    B --> C{"What's next?"}
-    C -->|"Deeper understanding"| D["How It Works"]
-    C -->|"Automate"| E["API Integration"]
-    C -->|"AI Assistants"| F["MCP Gateway"]
-
-    style A fill:#e3f2fd
-    style B fill:#e8f5e9
-```
-
-## Documentation Sections
-
-| Section                    | Contents                                                   |
-| :------------------------- | :--------------------------------------------------------- |
-| **Getting Started**        | Onboarding, quickstart guides                              |
-| **Concepts**               | Architecture, how discovery and testing work               |
-| **Remote Testing with MCP**| Test preview, staging, and production via AI assistants    |
-| **Local Testing with MCP** | Test localhost apps directly from your AI assistant        |
-| **API**                    | Authentication, endpoints, integration examples            |
-| **Troubleshooting**        | Common issues and solutions                                |
-
-Use the sidebar search to jump directly to topics, or browse sections on the left.
+See [examples by role](getting-started/quickstart-by-role.md) or [how Muggle Test works](getting-started/overview.md). For automation, start with [continuous integration](mcp/mcp-cicd-integration.md) or the [API](api/api-overview.md).
