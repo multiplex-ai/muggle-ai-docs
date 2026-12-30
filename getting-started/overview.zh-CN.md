@@ -4,13 +4,22 @@ Muggle AI（muggle-ai.com）帮助你**更快交付，符合你的品味，且�
 
 在 Muggle Test 中，这个闭环会在真实浏览器中使用你的 Web 应用，发现用户流程，根据自然语言描述生成可回放的测试脚本，并检查注册、结账、仪表盘等功能是否正常运行——同时提供截图作为证据。
 
+## 试着运行一项测试
+
+| 你手头有 | 从这里开始 |
+| :--- | :--- |
+| 邮件中的报告或测试链接 | [打开报告](getting-started/open-a-report.md)，查看保存的截图，复查修复结果。 |
+| 可从公网访问的网站或预览网址 | [运行一项网站测试](getting-started/quickstart-running-tests.md)，批准一条用户旅程，在云端回放一个测试用例。 |
+| 在本机或内网上运行的应用 | [选择编程智能体](getting-started/mcp-quickstart.md)，在能访问应用的电脑上运行浏览器。 |
+| 还没有项目 | [试用示例项目](getting-started/hands-on-workshop.md)，先测试本地页面，再尝试修改。 |
+
 ## 本页内容
 
 | 章节 | 说明 |
 | :------ | :---------- |
-| [何时使用 Muggle Test](#when-to-use-muggle-test) | Muggle Test 能发挥作用的场景 |
-| [你将获得什么](#what-you-get) | 自动发现的流程、测试脚本、报告 |
-| [如何融入你的工作流](#how-it-fits-into-your-workflow) | 开发、预发布和生产环境 |
+| [何时使用 Muggle Test](#何时使用-muggle-test) | Muggle Test 能发挥作用的场景 |
+| [你将获得什么](#你将获得什么) | 自动发现的流程、测试脚本、报告 |
+| [如何融入你的工作流](#如何融入你的工作流) | 开发、预发布和生产环境 |
 
 ## 何时使用 Muggle Test
 
