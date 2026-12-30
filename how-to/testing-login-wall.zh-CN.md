@@ -27,7 +27,7 @@ Muggle Test 可以完成通过邮件、身份验证器应用和短信发送的 2
 | 仅支持 SSO 登录 | 让 Muggle Test 指向允许密码登录的预发布环境 |
 | 账户被锁定或已过期 | 重置或重新创建测试账户 |
 
-如果登录一直失败，请参见[登录一直失败](troubleshooting/common-issues.md#login-keeps-failing)。
+如果登录一直失败，请参见[登录一直失败](troubleshooting/common-issues.md#登录一直失败)。
 
 ## 相关内容
 
