@@ -1,6 +1,8 @@
 # Local Testing Examples
 
-Common testing scenarios and example prompts for Muggle Test local testing.
+> Use Muggle to open http://localhost:3000 and check that the heading “Welcome” is visible. Show the result and screenshot. Leave the code unchanged.
+
+Use a [dedicated test account](how-to/testing-login-wall.md) for protected pages. Keep real passwords out of prompts.
 
 ## On This Page
 
@@ -407,7 +409,7 @@ After a local run, ask:
 
 > "Publish my last test run to the cloud"
 
-The agent calls `muggle-local-publish-test-script` to upload the generated script, links it to the test case, and returns a dashboard `viewUrl`. Publishing is also built into the `/muggle:test` and `/muggle:test-feature-local` skills.
+The agent calls `muggle-local-publish-test-script` to upload the generated script, links it to the test case, and returns a dashboard `viewUrl`. Publishing is also built into the `/muggle:muggle-test` and `/muggle:muggle-test-feature-local` skills.
 
 See **[Agent Skills](skills.md)** for installation instructions.
 
