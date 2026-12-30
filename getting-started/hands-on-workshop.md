@@ -1,11 +1,14 @@
 # Hands-On Workshop: Your First Acceptance Loop
 
-Run one real change through Muggle AI's acceptance loop on your own laptop: your coding agent builds the change, Muggle Test uses it in a real browser, and you review the evidence on a pull request. Every step below is a command you can paste as is.
+**SEAMATE attendees** can [follow the Fieldnotes exercise](#seamate-workshop) with just a browser.
+
+To work on your own product or the sample company website, follow Steps 1–5. Your agent makes a change, Muggle Test checks the result in a browser, and you review the evidence.
 
 ## On This Page
 
 | Section | Description |
 | :------ | :---------- |
+| [SEAMATE workshop](#seamate-workshop) | Try signup, save a check and set your AI ground rules |
 | [Before You Start](#before-you-start) | What your laptop needs |
 | [Step 1: Install Muggle Works](#step-1-install-muggle-works) | One command per coding agent |
 | [Step 2: Start a Project](#step-2-start-a-project) | Your own app, or our sample site |
@@ -134,6 +137,50 @@ Then decide: would you approve it?
 | The browser can't open your app | Open the exact address yourself; for localhost, check the app is still running on that port |
 | The project you were invited to is missing | Sign in with the email that received the invitation |
 | The run is inconclusive | Read the last step and its screenshot, fix the setup or the expected result, and run one case again |
+
+## SEAMATE workshop
+
+**Start with [Fieldnotes](https://multiplex-ai.github.io/muggle-workshop/).** You only need a browser. The app uses a sample address and a simulated inbox. No email leaves the page.
+
+1. Leave the sample address in place and select **Create account**.
+2. Select **Verify email** in the inbox. A new customer should reach **Dashboard** without signing in again.
+3. Save a screenshot of the next page. Which heading did you see? Choose **Start over** to try again.
+
+### Run the same check with Muggle Test
+
+Open your workshop project in Studio on your laptop. Check the website address against `https://multiplex-ai.github.io/muggle-workshop/`. Select the signup case in your test plan. If you need a case, use the instructions below or ask a facilitator to help you add one.
+
+> Use the sample address. Select Create account, then Verify email in the demo inbox. Show me the next page. Pass only if Dashboard opens without another sign-in.
+
+Run the check locally and open the report. The shared demo deliberately returns to **Sign in**. Save the check so you can run it again. If you're using your own product, choose one customer task and write down the result you expect before you run the check.
+
+### Make a change in your own copy
+
+Skip this section if you're following along in a browser. To make the fix, install Muggle Works using [Step 1](#step-1-install-muggle-works), then return here. You'll also need Git, Node.js 22 or later and a GitHub account.
+
+1. [Create a copy of Fieldnotes](https://github.com/multiplex-ai/muggle-workshop/generate) under your own GitHub account. Name the repository `my-fieldnotes`. Leave **Include all branches** unchecked.
+2. Replace `YOUR-USERNAME` with your GitHub username and run the commands in a terminal.
+
+```sh
+git clone https://github.com/YOUR-USERNAME/my-fieldnotes.git
+cd my-fieldnotes
+git switch -c fix/verification
+node server.mjs
+```
+
+Keep the terminal open. Visit [your local copy](http://127.0.0.1:4173/) and open the `my-fieldnotes` folder in your coding agent. Sign in to Muggle AI when prompted and select your project. Start Muggle Do with `/muggle:muggle-do` in Claude Code or `$muggle:muggle-do` in Codex. In Cursor, ask the agent to use Muggle Do. Give your agent this request.
+
+> At http://127.0.0.1:4173/ select Create account and then Verify email in the simulated inbox. Capture the result. If Sign in appears, fix only the redirect and repeat the check. Show me Dashboard, then select Save walk and confirm it changes to Walk saved. Open a pull request against main in my own my-fieldnotes repository with the before and after screenshots. Leave the pull request open for review.
+
+### Review the result and save your rules
+
+Compare your screenshot or report with the [before and after example](https://github.com/multiplex-ai/muggle-workshop/pull/1). Check the first page the customer saw after verification. The shared site keeps the original behavior, so use your local address to check your fix.
+
+Save a starter taste profile with three rules. Adapt the examples for your product and share them with your agent.
+
+- **Customer experience** — After email verification, take the customer straight to their dashboard.
+- **Evidence** — Before calling the task complete, show me the page the customer reached.
+- **Permission** — Ask me before promising a customer that I'll follow up.
 
 ## Next Steps
 
