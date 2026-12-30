@@ -1,6 +1,6 @@
 # Quickstart by Role
 
-Choose your role to see the fastest path to value with Muggle Test.
+Already have a report? [Open the saved tests](getting-started/open-a-report.md). To start without a site, [try the sample project](getting-started/hands-on-workshop.md).
 
 ## Quick Navigation
 
@@ -16,86 +16,19 @@ Choose your role to see the fastest path to value with Muggle Test.
 
 ## Developers
 
-**Your workflow:** Build features → Test locally → Fix issues → Release with confidence
-
-### Recommended Path
-
-| Step | Action | Guide |
-| :--- | :----- | :---- |
-| 1 | Install Muggle Test Local for your AI assistant | [Local Testing Setup](local-testing/setup.md) |
-| 2 | Test your localhost app while coding | [Local Testing Examples](local-testing/examples.md) |
-| 3 | Fix issues from the test report | [Investigating Failures](#investigating-failures) |
-| 4 | Create a project for your staging environment | [Running Your First Tests](quickstart-running-tests.md) |
-| 5 | Integrate into CI/CD for automated regression | [CI/CD Integration](mcp/mcp-cicd-integration.md) |
-
-### Key Tools
-
-- **Local testing**: Test localhost directly from Cursor, Claude, or VS Code
-- **MCP integration**: Let your AI assistant run tests as you code
-- **CI/CD hooks**: Block deploys when critical journeys fail
-
----
+1. [Connect your coding agent](getting-started/mcp-quickstart.md) and start your app. Ask Muggle Works to open a page on localhost and verify a heading you expect.
+2. Check the screenshot, then make your change. Before merging the pull request, replay the saved case against the updated app and compare both runs.
+3. [Repeat on staging](getting-started/quickstart-running-tests.md) and [add a CI check](mcp/mcp-cicd-integration.md) for the journey your team relies on.
 
 ## Vibe Coders
 
-**Your workflow:** Prompt for features → Validate in cloud → Fix quickly → Publish with confidence
+Check whether your preview URL opens outside your network. If so, [test the preview in the dashboard](getting-started/quickstart-running-tests.md). For a private preview, [run locally](getting-started/mcp-quickstart.md) on a computer with access.
 
-### Recommended Path
-
-| Step | Action | Guide |
-| :--- | :----- | :---- |
-| 1 | Connect Muggle Test to your AI assistant | [MCP Quickstart](mcp-quickstart.md) |
-| 2 | Ask your AI to test your preview URL | [Local Testing Examples](local-testing/examples.md) |
-| 3 | Review the report and fix issues | [Investigating Failures](#investigating-failures) |
-| 4 | Re-test until checks pass | Repeat step 2 |
-
-### Key Tools
-
-- **MCP skills**: Just say "test my app" and your AI handles the rest
-- **Preview URL testing**: Works with Vercel, Netlify, Cloudflare previews
-- **Fast feedback loop**: Results in minutes, not hours
-
-### Example Prompts
-
-```
-"Test my Vercel preview at https://my-app-abc123.vercel.app"
-
-"Run Muggle Test on my staging site and tell me what's broken"
-
-"Check if the signup flow works on localhost:3000"
-```
-
----
+Try asking your agent, “Open my preview, follow Pricing, and show me a screenshot with the plan names. Leave the code unchanged.” After publishing a new preview, check the target URL before replaying.
 
 ## Product Team
 
-**Your workflow:** Import requirements → Generate tests → Review findings → Triage fixes
-
-### Recommended Path
-
-| Step | Action | Guide |
-| :--- | :----- | :---- |
-| 1 | Create a project for your staging environment | [Running Your First Tests](quickstart-running-tests.md) |
-| 2 | Upload your PRD or requirements document | [Uploading PRD Files](concepts/prd-upload.md) |
-| 3 | Review and approve generated use cases | [Managing Discovered Flows](#managing-discovered-flows) |
-| 4 | Run tests and review the report | [Review Results](#reviewing-results) |
-| 5 | Triage issues by severity and assign to developers | [Investigating Failures](#investigating-failures) |
-
-### Key Tools
-
-- **PRD upload**: Extract test scenarios from your existing documentation
-- **AI-generated use cases**: Describe what you want to test in plain language
-- **Shareable reports**: Export findings to Jira, Linear, or Slack
-
-### What You Can Upload
-
-| Format | Best For |
-| :----- | :------- |
-| PDF | Product specs, design docs |
-| DOCX | Requirements documents, user stories |
-| TXT | Plain text specifications |
-
----
+Write the expected outcome first. For example, a visitor who opens Pricing should see every published plan name. [Run a website check](getting-started/quickstart-running-tests.md) or [upload requirements](concepts/prd-upload.md) and approve the matching journey. Compare the last screenshot with the expected names. If any are missing, check the first unexpected step and share its screenshot and run link with the responsible teammate.
 
 ## Common Reference
 
