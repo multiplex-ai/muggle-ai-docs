@@ -12,7 +12,7 @@ Muggle Test detects CAPTCHAs during a run and solves the common types automatica
 
 When a challenge can't be solved automatically, the run pauses and asks for help rather than failing silently.
 
-> 💡 On staging, disable CAPTCHA where you can — runs are faster and more reliable. Keep it enabled in production tests to validate the real user experience.
+> Keep CAPTCHA enabled. Use an authorized test environment and check the first blocked step if the browser cannot continue.
 
 For the full behavior, supported types, fallback flow, and limitations, see [Automated CAPTCHA Handling](concepts/automated-captcha-handling.md).
 
