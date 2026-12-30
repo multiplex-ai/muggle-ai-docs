@@ -27,7 +27,7 @@ Muggle Test 可以完成透過電子郵件、驗證器應用程式和簡訊傳�
 | 僅支援 SSO 登入 | 將 Muggle Test 指向允許密碼登入的預備環境 |
 | 帳戶遭鎖定或已過期 | 重設或重新建立測試帳戶 |
 
-如果登入一直失敗，請參閱[登入一直失敗](troubleshooting/common-issues.md#login-keeps-failing)。
+如果登入一直失敗，請參閱[登入一直失敗](troubleshooting/common-issues.md#登入一直失敗)。
 
 ## 相關內容
 
