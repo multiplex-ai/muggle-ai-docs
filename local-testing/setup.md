@@ -1,6 +1,6 @@
 # Local Testing Setup
 
-Install and configure Muggle Test to test your localhost applications.
+For a first run, [choose your coding agent](getting-started/mcp-quickstart.md). Use this reference for manual setup. If your plugin works, skip the global install and manual registration.
 
 ## On This Page
 
@@ -29,58 +29,16 @@ Install and configure Muggle Test to test your localhost applications.
 
 ## Step 1: Install
 
-**Claude Code (recommended):**
+Follow one guide. If Muggle Works is already installed, check the connection and skip installation.
 
-```
-/plugin marketplace add https://github.com/multiplex-ai/muggle-ai-works
-/plugin install muggleai@muggle-works
-```
+| Agent | Check the connection |
+| :--- | :--- |
+| [Claude Code](getting-started/install-claude-code.md) | `/muggle:muggle-status` |
+| [Codex](getting-started/install-codex.md) | `$muggle:muggle-status` |
+| [Cursor](getting-started/install-cursor.md) · [Grok Build](getting-started/install-grok-build.md) | `muggle doctor` |
+| [Windsurf and other MCP clients](getting-started/install-other-mcp-clients.md) | Ask the assistant to check the Muggle connection. |
 
-**npm (for Cursor or CLI-only use):**
-
-```bash
-npm install -g @muggleai/works@latest
-```
-
-During installation, the package automatically:
-- Downloads the platform-specific browser engine
-- Configures Cursor MCP (`~/.cursor/mcp.json`)
-- Syncs skills to `~/.cursor/skills/`
-
-The package includes:
-
-| Component | Purpose |
-| :-------- | :------ |
-| `muggle` | Unified MCP server and CLI |
-| Browser Engine | Electron-based browser automation (downloaded per-platform) |
-| Local Tools | ~20 tools for local execution, results, and publishing |
-| Cloud Tools | ~80 tools for cloud E2E acceptance testing and entity management |
-
-### Verify Installation
-
-After installation, verify everything is set up correctly:
-
-```bash
-muggle doctor
-```
-
-This checks:
-- Node.js version
-- Browser engine installation
-- Data directory status
-- Authentication status
-
-**Expected output:**
-
-```
-Muggle Doctor
-=============
-✓ Data Directory: Found at ~/.muggle-ai
-✓ Electron App: Installed (v1.0.0)
-✗ Authentication: Not authenticated
-  └─ Run 'muggle login' to authenticate
-✓ Prompt Service URL: https://promptservice.muggle-ai.com
-```
+For the standalone CLI, run `npm install -g @muggleai/works` in a terminal. Use `muggle host list` to check registration.
 
 ## Step 2: Configure Your AI Assistant
 
@@ -157,34 +115,20 @@ Restart your MCP client (Cursor, Antigravity, or Claude Desktop) to load the new
 
 | Platform | How to verify |
 | :------- | :------------ |
-| **Claude Code** | Run `/muggle:status` |
+| **Claude Code** | Run `/muggle:muggle-status` |
 | **Cursor** | Ask your assistant: **"Check the Muggle Test status"** |
 | **Antigravity** | Ask your agent: **"Check the Muggle Test status"** |
 | **Claude Desktop** | Ask your assistant: **"Check the Muggle Test status"** |
 
-You should see a response indicating the MCP is ready:
-
-```
-Muggle Test Local Status
-======================
-Data Directory: ~/.muggle-ai
-Sessions Directory: ~/.muggle-ai/sessions
-
-Authentication
---------------
-Authenticated: No
-```
-
 ## Running Your First Test
 
-Once connected, try creating a project:
+1. Open the app in your browser. Copy its exact address, including the port. Pick a visible heading and open the project folder in your agent.
+2. Review the target project and [preferences](local-testing/preferences.md) for publishing results or posting to a pull request. Sign in through the browser when prompted. The [default model](local-testing/model-sources.md) uses Muggle AI credit even when the browser runs locally.
+3. Replace the example address and heading. Send the request in your agent.
 
-> "Create a test project for my app at http://localhost:3000"
+> Use Muggle to open http://localhost:3000 and check that the heading “Welcome” is visible. Show the result and screenshot. Leave the code unchanged.
 
-The assistant will:
-1. Sign you in if needed, then create the project in your Muggle Test account
-2. Return the project details
-3. Be ready for you to add use cases and test cases
+For a single feature, prefix the request with `/muggle:muggle-test-feature-local` in Claude Code or `$muggle:muggle-test-feature-local` in Codex.
 
 ## CLI Commands
 
@@ -212,30 +156,13 @@ You can customize behavior with environment variables in your MCP config:
 | :------- | :------ | :---------- |
 | `LOG_LEVEL` | `info` | Logging verbosity (`debug`, `info`, `warn`, `error`) |
 | `ELECTRON_APP_PATH` | (auto-downloaded) | Custom path to browser engine executable |
-| `MCP_API_KEY` | - | API key for cloud features |
+| `MUGGLE_API_KEY` | - | API key for cloud features |
 | `PROMPT_SERVICE_BASE_URL` | (production) | Override the prompt service URL |
 | `MUGGLE_LLM_*` | - | Run local tests on your own model; see [Model Sources](local-testing/model-sources.md) |
 
-**Example with custom settings:**
-
-```json
-{
-  "mcpServers": {
-    "muggle": {
-      "command": "muggle",
-      "args": ["serve"],
-      "env": {
-        "LOG_LEVEL": "debug",
-        "MCP_API_KEY": "mai_sk_your_key_here"
-      }
-    }
-  }
-}
-```
-
 ## Authentication
 
-Local testing is **cloud-first**: connecting the MCP server needs no credentials, but **running a test requires signing in**. Tests execute the test cases stored in your Muggle Test account, so the server authenticates you before launching the browser. Sign-in is also required to publish results and to use cloud E2E features.
+Sign in through the browser to use your saved projects. For unattended runs with `muggle serve`, supply `MUGGLE_API_KEY` through a secret manager or pipe a key into `muggle login --api-key-stdin`. An environment key overrides the saved login. Remove an expired value and restart the client before signing in again. The hosted gateway uses the `x-api-key` header. Keep keys out of chat and version control.
 
 ### Device Code Flow
 
@@ -243,20 +170,6 @@ Local testing is **cloud-first**: connecting the MCP server needs no credentials
 2. You'll receive a URL and code to open in your browser
 3. Complete login in your browser
 4. The assistant polls for completion automatically
-
-**Example flow:**
-
-> **You**: "Log in to Muggle Test"
->
-> **Assistant**: Please complete authentication:
-> - Open: `https://login.muggle-ai.com/activate?user_code=ABCD-1234`
-> - After logging in, I'll confirm your authentication.
->
-> **You**: "Done, check if I'm logged in"
->
-> **Assistant**: Authentication successful! Logged in as user@example.com
-
-Authentication tokens are stored locally at `~/.muggle-ai/auth.json`.
 
 ## Data Storage
 
