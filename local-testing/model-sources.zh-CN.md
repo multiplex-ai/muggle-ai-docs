@@ -7,7 +7,7 @@ Studio 是运行你本地测试的浏览器引擎，它会调用 AI 模型来选
 | 来源 | 模型 | 付费方 | 状态 |
 | :----- | :---- | :------- | :----- |
 | Token 钱包（默认） | Muggle 指定的模型 | 从你的 Token 钱包中扣除 | ✅ 可用 |
-| 本地或自托管模型 | 你的 OpenAI 兼容端点 | 你自己——不会从你的 Token 钱包中扣除任何费用 | ✅ 在 `@muggleai/works` 5.11.0 及更高版本中可用 |
+| 本地或自托管模型 | 你的 OpenAI 兼容端点 | 模型调用由你自己承担；Token 钱包仅支付高级功能调用 | ✅ 在 `@muggleai/works` 5.11.0 及更高版本中可用 |
 | 你自己的 Anthropic API 密钥 | Muggle 指定的模型，使用你的密钥 | 由 Anthropic 向你收费 | 尚未发布 |
 | Claude Pro 或 Max 订阅 | — | — | ❌ 不提供——参见[常见问题](#faq) |
 
@@ -96,7 +96,8 @@ muggle llm-source --use local-model --base-url http://localhost:11434/v1 --model
 
 - **图像检查。** 在一次运行首次调用模型之前，Studio 会向你的模型发送一张小图片。如果该请求失败，运行就会停止。
 - **不回退到云端。** 如果你的端点无法访问或返回错误，运行就会失败。Studio 绝不会切换到 Muggle 的模型。
-- **计费。** 由你的端点处理的调用不会从你的 Token 钱包中扣费。
+- **计费。** 由你的端点处理的调用不会从你的 Token 钱包中扣费。除后端智能体外，唯一按次计费的是高级功能调用：每次返回令牌的 CAPTCHA 验证、每次返回邮件的测试收件箱读取、每次在共享号码上返回短信的读取，各计 5,000 Token，与模型来源无关（[订阅套餐](billing/subscription-plans.md)）。
+- **Token 用完。** 钱包中没有 Token 时，需要高级功能的步骤会停止，并说明所需的功能、5,000 Token 以及充值位置。该测试结果为无法判定，而不是你的应用出错。使用你自己模型的步骤不受影响。
 
 ### 数据处理
 
@@ -108,7 +109,7 @@ muggle llm-source --use local-model --base-url http://localhost:11434/v1 --model
 - 你的项目和测试用例，以及运行所记录的脚本
 - 运行结果（当你或你的 AI 助手发布它们时）
 - 来自 Studio 和 Muggle CLI 的使用遥测数据
-- Muggle 的测试收件箱、电话号码和验证码识别（当测试用到它们时）
+- Muggle 的测试收件箱、电话号码和验证码识别（当测试用到它们时）；每次使用都是一次高级功能调用
 
 你所测试的网站照常访问。
 
@@ -123,7 +124,7 @@ muggle llm-source --use local-model --base-url http://localhost:11434/v1 --model
 | `Model "<id>" does not accept image input: 404 …` | 端点不提供该 ID | 使用 `<base URL>/models` 中列出的 ID |
 | `Model "<id>" does not accept image input`，且为其他原因 | 该模型不支持视觉输入 | 换用视觉模型 |
 | 请求超时 | 模型或硬件速度慢 | 将 `MUGGLE_LLM_TIMEOUT_MS` 设为 `300000` |
-| 运行仍从你的 Token 钱包扣费 | `llmEnv` 被放在了 `preferences` 内部、`MUGGLE_LLM_PROVIDER` 不是 `local`，或 `@muggleai/works` 版本低于 5.11.0 | 重新运行 `muggle llm-source`，或升级 |
+| 模型调用仍从你的 Token 钱包扣费 | `llmEnv` 被放在了 `preferences` 内部、`MUGGLE_LLM_PROVIDER` 不是 `local`，或 `@muggleai/works` 版本低于 5.11.0 | 重新运行 `muggle llm-source`，或升级 |
 
 ## 常见问题
 

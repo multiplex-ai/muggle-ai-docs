@@ -15,6 +15,7 @@ For current pricing, see the [pricing page](https://muggle-ai.com/#pricing) or t
 | **Shared team workspace** | — | — | — | Yes |
 | **CI/CD Integration** | — | — | Yes | Yes |
 | **Token Purchases** | Yes ($5/M) | Yes ($5/M) | Yes ($5/M) | Prepaid ($5/M, from $100) |
+| **Advanced feature invocations** | 5,000 tokens each | 5,000 tokens each | 5,000 tokens each | 5,000 tokens each |
 
 ## Concurrent Workflows
 
@@ -46,6 +47,22 @@ The token allocation in your plan is credited to your wallet's **grant balance**
 ### Purchased token packages
 
 If you need more tokens than your plan grants, you can buy a one-off token package on the billing page. **Tokens you buy this way never expire** and are tracked in a separate balance from your plan grant. They survive plan changes, renewals, and downgrades.
+
+## Advanced Feature Invocations
+
+Three Muggle cloud services a test can use are available on every plan and charged per invocation at one price: **5,000 tokens**, whatever the model source, including your own model.
+
+| Advanced feature | One invocation |
+| :--------------- | :------------- |
+| CAPTCHA solving | One solve that returns a token |
+| Test inbox read | One read that returns a message |
+| SMS read | One read on the shared phone number that returns a message |
+
+- **Only a successful invocation is charged.** A solve that returns no token and a read that finds no message are not charged.
+- **Grant tokens are spent first.** The one-time 2M signup grant covers 400 invocations, and Starter's 1.5M a month covers 300.
+- **Each charge is itemized.** A run's cost details list `Advanced feature invocation — <feature>` with the count, and the billing history in **Billing** shows them per feature per day.
+- **Plan prices stay the same.** There is no other fee for testing on your own model.
+- **An empty wallet stops only the paid service.** A step that needs an advanced feature when no tokens are left stops, naming the feature, the 5,000 tokens it needs and where to top up. The test is inconclusive, not a failure of your app. See [Model Sources](local-testing/model-sources.md).
 
 ## Upgrading Your Plan
 
