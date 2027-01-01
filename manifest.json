@@ -1,6 +1,6 @@
 {
-    "version": "v0.4.3",
-    "lastUpdatedAtUtc": "2026-12-30T00:00:00Z",
+    "version": "v0.4.4",
+    "lastUpdatedAtUtc": "2026-12-31T00:00:00Z",
     "sections": [
         {
             "sectionId": "getting-started",
@@ -325,6 +325,14 @@
                     "relativePath": "concepts/webvoyager-benchmark.md",
                     "order": 8,
                     "tags": ["benchmark", "webvoyager", "results", "browser-agent", "accuracy", "concepts"]
+                },
+                {
+                    "articleId": "muggle-brain",
+                    "title": "What Is a Muggle Brain?",
+                    "summary": "Your own knowledge base for AI agents: why you need one, where to keep it, and how to set it up.",
+                    "relativePath": "concepts/muggle-brain.md",
+                    "order": 9,
+                    "tags": ["muggle-brain", "knowledge-base", "decisions", "design-docs", "concepts"]
                 }
             ]
         },
