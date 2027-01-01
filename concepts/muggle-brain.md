@@ -4,6 +4,15 @@ A Muggle Brain is your own knowledge base, kept where both you and your AI agent
 
 It isn't something Muggle AI hosts. You choose the place and you own the files.
 
+```mermaid
+flowchart LR
+    You([You]) -->|ask for work| Agent[Your AI agent]
+    Brain[("Your Muggle Brain<br/>map, decisions, designs")] -->|past decisions| Agent
+    Agent -->|drafts new ones| Brain
+    You -->|approve| Brain
+    Agent -->|builds| Product[Your product]
+```
+
 ## Why You Need One
 
 AI agents make a lot of decisions quickly, and most of the reasoning disappears when the chat ends.
@@ -19,6 +28,14 @@ AI agents make a lot of decisions quickly, and most of the reasoning disappears 
 ## Brain, Taste, and Repository Instructions
 
 They answer different questions, so keep them separate.
+
+```mermaid
+flowchart LR
+    Brain[("Muggle Brain<br/>what we decided, and why")] --> Agent[Your AI agent]
+    Taste["Muggle Taste<br/>how I like work done"] --> Agent
+    Repo["Repository instructions<br/>how to work in this code"] --> Agent
+    Agent --> Work[Finished work]
+```
 
 | Where | Question it answers | Example |
 | :-- | :-- | :-- |
