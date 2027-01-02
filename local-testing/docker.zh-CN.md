@@ -97,7 +97,7 @@ works 安装过程会下载该 works 版本所固定的 Studio 发布版本并�
 ```bash
 export MUGGLE_API_KEY=mai_sk_...
 export ANTHROPIC_API_KEY=sk-ant-...
-claude -p "Use the muggle tools to replay every recorded test in project <project-id>, publish each run, and report each result." \
+claude -p "Use the muggle tools to replay every recorded test in project <project-id> and report each result." \
   --mcp-config muggle-mcp.json \
   --allowedTools "mcp__muggle"
 ```
@@ -128,7 +128,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           npm install --global @anthropic-ai/claude-code
-          claude -p "Use the muggle tools to replay every recorded test in project <project-id>, publish each run, and report each result." \
+          claude -p "Use the muggle tools to replay every recorded test in project <project-id> and report each result." \
             --mcp-config muggle-mcp.json --allowedTools "mcp__muggle"
 ```
 
@@ -136,7 +136,7 @@ jobs:
 
 ## 费用与结果
 
-容器中的运行属于本地运行：除非你设置了其他[模型来源](model-sources.md)，否则它会像在你自己计算机上的运行一样，从你组织的 Token 钱包中扣费。运行的步骤和截图通过 `muggle-remote-local-run-upload` 工具发布后，才会进入 Muggle 控制台中的项目，因此请让你的智能体发布每次运行。容器退出后，其本地运行数据就会消失；如需保留，请在 `/home/studio/.muggle-ai` 挂载一个卷。
+容器中的运行属于本地运行：除非你设置了其他[模型来源](model-sources.md)，否则它会像在你自己计算机上的运行一样，从你组织的 Token 钱包中扣费。Studio 会把每次完成的运行连同步骤和截图上传到 Muggle 控制台中的项目。容器退出后，其本地运行数据就会消失；如需保留，请在 `/home/studio/.muggle-ai` 挂载一个卷。
 
 ## 故障排除
 

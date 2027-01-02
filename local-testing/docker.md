@@ -97,7 +97,7 @@ An agent CLI can drive the container from a script with no person present. With 
 ```bash
 export MUGGLE_API_KEY=mai_sk_...
 export ANTHROPIC_API_KEY=sk-ant-...
-claude -p "Use the muggle tools to replay every recorded test in project <project-id>, publish each run, and report each result." \
+claude -p "Use the muggle tools to replay every recorded test in project <project-id> and report each result." \
   --mcp-config muggle-mcp.json \
   --allowedTools "mcp__muggle"
 ```
@@ -128,7 +128,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           npm install --global @anthropic-ai/claude-code
-          claude -p "Use the muggle tools to replay every recorded test in project <project-id>, publish each run, and report each result." \
+          claude -p "Use the muggle tools to replay every recorded test in project <project-id> and report each result." \
             --mcp-config muggle-mcp.json --allowedTools "mcp__muggle"
 ```
 
@@ -136,7 +136,7 @@ Store `MUGGLE_API_KEY` as a repository secret. GitHub masks it in logs.
 
 ## Costs and Results
 
-A run in the container is a local run: it bills your organization's token wallet as a run on your own machine does, unless you set a different [model source](model-sources.md). A run's steps and screenshots reach the project in the Muggle dashboard when they are published with the `muggle-remote-local-run-upload` tool, so ask your agent to publish each run. When the container exits, its local run data is gone; mount a volume at `/home/studio/.muggle-ai` to keep it.
+A run in the container is a local run: it bills your organization's token wallet as a run on your own machine does, unless you set a different [model source](model-sources.md). Studio uploads each finished run, with its steps and screenshots, to the project in the Muggle dashboard. When the container exits, its local run data is gone; mount a volume at `/home/studio/.muggle-ai` to keep it.
 
 ## Troubleshooting
 
